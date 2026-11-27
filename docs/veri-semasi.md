@@ -5,7 +5,7 @@ Her satır bir olaydır (JSON Lines).
 
 | Alan | Tür | Zorunlu | Açıklama |
 |------|-----|---------|----------|
-| `schema_version` | string | hayır | Şema sürümü (ör. `0.1.0`) |
+| `schema_version` | string | hayır | Şema sürümü (ör. `0.2.0`) |
 | `event_id` | string | evet | Olayın benzersiz kimliği |
 | `group_id` | string | evet | Sızıntı denetimi için grup (aynı maç/pozisyon). Bölme bu alana göre yapılır |
 | `source` | string | evet | Veri kaynağı (`mvfoul`, `independent` …) |
@@ -18,6 +18,8 @@ Her satır bir olaydır (JSON Lines).
 | `label.offence` | enum | evet | `offence`, `no_offence`, `between` |
 | `label.action` | enum | hayır | `tackling`, `standing_tackling`, `high_leg`, `holding`, `pushing`, `elbowing`, `challenge`, `dive`, `handball` |
 | `label.severity` | enum | hayır | `none`, `no_card`, `yellow`, `red` |
+| `source_info` | nesne | hayır | Kaynak bilgisi: `match`, `competition`, `date`, `minute`, `url` (internet klipleri için; video paylaşılmaz) |
+| `annotator` | string | hayır | Etiketleyen kişi |
 | `rule_refs` | string dizisi | hayır | İlgili kural maddeleri (ör. `IFAB_Law12_1`) |
 | `notes` | string | hayır | Serbest not |
 

@@ -1,25 +1,38 @@
 """Masaüstü uygulama giriş noktası (PySide6). Kurulum: ``pip install -e .[app]``.
 
-Planlanan kısayollar: B = başlangıç, T = temas, S = bitiş işaretleme.
+Kullanım::
+
+    faul-analizi                     # boş pencere, Ctrl+O ile video aç
+    faul-analizi aci1.mp4 aci2.mp4   # açıları doğrudan aç (en fazla 3)
+
+Kısayollar için ``faul_analizi.app.oynatici`` modülüne bakın.
 """
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv if argv is None else argv
     try:
-        from PySide6.QtWidgets import QApplication, QLabel, QMainWindow
-    except ImportError:
-        print("PySide6 bulunamadı. Kurmak için: pip install -e .[app]", file=sys.stderr)
+        from PySide6.QtWidgets import QApplication
+
+        from faul_analizi.app.oynatici import Inceleme
+    except ImportError as exc:
+        print(f"PySide6 bulunamadı ({exc}). Kurmak için: pip install -e .[app]", file=sys.stderr)
         return 1
 
-    app = QApplication(sys.argv)
-    window = QMainWindow()
-    window.setWindowTitle("Faul Analizi - Hakem Karar Destek")
-    window.setCentralWidget(QLabel("Henüz video yüklenmedi."))
-    window.resize(1280, 720)
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    app = QApplication(argv)
+    app.setApplicationName("Faul Analizi")
+    window = Inceleme()
+    videos = [Path(a) for a in argv[1:] if Path(a).is_file()]
+    if videos:
+        window.load_videos(videos)
     window.show()
     return app.exec()
 
