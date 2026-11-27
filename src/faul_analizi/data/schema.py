@@ -10,7 +10,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 
 ACTION_CLASSES = [
     "tackling",
@@ -68,6 +68,18 @@ EVENT_SCHEMA: dict[str, Any] = {
                 "severity": {"enum": SEVERITY_CLASSES},
             },
         },
+        "source_info": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "match": {"type": "string"},
+                "competition": {"type": "string"},
+                "date": {"type": "string"},
+                "minute": {"type": "string"},
+                "url": {"type": "string"},
+            },
+        },
+        "annotator": {"type": "string"},
         "rule_refs": {"type": "array", "items": {"type": "string"}},
         "notes": {"type": "string"},
     },

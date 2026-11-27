@@ -90,6 +90,28 @@ ruff check .
 pytest -q
 ```
 
+## İnceleme aracı
+
+Klipleri açıp B / T / S ile işaretlemek ve etiketlemek için:
+
+```bash
+pip install -e ".[app]"
+faul-analizi                                  # Ctrl+O ile 1-3 açı seç
+faul-analizi data/internet/aci1.mp4 data/internet/aci2.mp4
+```
+
+| Kısayol | İşlev |
+|---------|-------|
+| Boşluk | Oynat / duraklat |
+| ← / → | Bir kare geri / ileri (Shift ile 1 sn) |
+| 1 / 2 / 3 | Açı seç |
+| B / T / S | Seçili açıda başlangıç / temas / son |
+| H | Açıları temas anına hizala |
+| Ctrl+S / Ctrl+N | Kaydet / yeni pozisyon |
+
+Kayıtlar `labels/internet_pozisyonlar.jsonl` dosyasına eklenir. Videoları `data/internet/` altına koyun;
+böylece dosyaya kişisel klasör yolu değil, `internet/klip.mp4` gibi göreli yol yazılır.
+
 ## Veri
 
 - SoccerNet-MVFoul **NDA** imzalanmasını gerektirir; parola SoccerNet tarafından verilir.

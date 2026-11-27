@@ -1,0 +1,493 @@
+"""Çok açılı inceleme ve etiketleme penceresi (PySide6).
+
+Kısayollar:
+    Boşluk        oynat / duraklat
+    ← / →         bir kare geri / ileri   (Shift ile 1 saniye)
+    1 / 2 / 3     açı seç
+    B / T / S     seçili açıda başlangıç / temas / son işaretle
+    H             temas anına hizalamayı aç / kapat
+    Ctrl+O        video aç   ·   Ctrl+S  kaydet   ·   Ctrl+N  yeni pozisyon
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from PySide6.QtCore import QSettings, Qt, QTimer, QUrl
+from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
+from PySide6.QtMultimediaWidgets import QVideoWidget
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QFileDialog,
+    QFormLayout,
+    QFrame,
+    QGridLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPlainTextEdit,
+    QPushButton,
+    QSlider,
+    QSplitter,
+    QVBoxLayout,
+    QWidget,
+)
+
+from faul_analizi.app import olay
+
+VIDEO_FILTER = "Videolar (*.mp4 *.mkv *.avi *.mov *.webm);;Tüm dosyalar (*)"
+SPEEDS = [("0.25×", 0.25), ("0.5×", 0.5), ("1×", 1.0), ("2×", 2.0)]
+DRIFT_MS = 60
+
+
+def fmt_ms(ms: int | None) -> str:
+    if ms is None:
+        return "—"
+    s, msr = divmod(int(ms), 1000)
+    m, s = divmod(s, 60)
+    return f"{m:02d}:{s:02d}.{msr:03d}"
+
+
+class VideoPane(QFrame):
+    """Tek bir kamera açısı: video, oynatıcı ve işaret bilgisi."""
+
+    def __init__(self, index: int, path: Path, on_select) -> None:
+        super().__init__()
+        self.index = index
+        self.marks = olay.ViewMarks(path=path, fps=olay.probe_fps(path))
+        self._on_select = on_select
+
+        self.video = QVideoWidget()
+        self.video.setMinimumSize(320, 180)
+        self.audio = QAudioOutput()
+        self.audio.setMuted(True)
+        self.player = QMediaPlayer()
+        self.player.setAudioOutput(self.audio)
+        self.player.setVideoOutput(self.video)
+        self.player.setSource(QUrl.fromLocalFile(str(path)))
+
+        self.title = QLabel()
+        self.title.setTextFormat(Qt.TextFormat.PlainText)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.addWidget(self.title)
+        layout.addWidget(self.video, 1)
+        self.video.installEventFilter(self)
+        self.set_selected(False)
+        self.refresh()
+
+    def eventFilter(self, obj, event):  # noqa: N802 (Qt adı)
+        if event.type() == event.Type.MouseButtonPress:
+            self._on_select(self.index)
+        return False
+
+    def mousePressEvent(self, event):  # noqa: N802
+        self._on_select(self.index)
+        super().mousePressEvent(event)
+
+    def set_selected(self, selected: bool) -> None:
+        color = "#2f81f7" if selected else "#444"
+        self.setStyleSheet(f"VideoPane {{ border: 3px solid {color}; border-radius: 4px; }}")
+
+    def refresh(self) -> None:
+        m = self.marks
+        self.title.setText(
+            f"Açı {self.index + 1} · {m.path.name} · {m.fps:.2f} fps   "
+            f"B {fmt_ms(m.start_ms)}   T {fmt_ms(m.contact_ms)}   S {fmt_ms(m.end_ms)}"
+        )
+
+    @property
+    def frame_ms(self) -> float:
+        return 1000.0 / self.marks.fps
+
+    def close_media(self) -> None:
+        self.player.stop()
+        self.player.setSource(QUrl())
+
+
+class Inceleme(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle("Faul Analizi · İnceleme ve Etiketleme")
+        self.resize(1400, 820)
+        self.settings = QSettings("var-karar-destek", "inceleme")
+        self.panes: list[VideoPane] = []
+        self.selected = 0
+        self.offsets: list[int] = []
+        self._slider_dragging = False
+
+        self.grid_host = QWidget()
+        self.grid = QGridLayout(self.grid_host)
+        self.placeholder = QLabel("Video açmak için Ctrl+O (en fazla 3 açı).")
+        self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.grid.addWidget(self.placeholder, 0, 0)
+
+        splitter = QSplitter()
+        splitter.addWidget(self._build_video_side())
+        splitter.addWidget(self._build_label_panel())
+        splitter.setStretchFactor(0, 4)
+        splitter.setStretchFactor(1, 1)
+        self.setCentralWidget(splitter)
+
+        self.sync_timer = QTimer(self)
+        self.sync_timer.setInterval(250)
+        self.sync_timer.timeout.connect(self._correct_drift)
+        self.ui_timer = QTimer(self)
+        self.ui_timer.setInterval(40)
+        self.ui_timer.timeout.connect(self._update_position_ui)
+        self.ui_timer.start()
+
+        self._shortcuts()
+        self.statusBar().showMessage("Hazır.")
+
+    # ---------- arayüz ----------
+    def _build_video_side(self) -> QWidget:
+        side = QWidget()
+        v = QVBoxLayout(side)
+        v.addWidget(self.grid_host, 1)
+
+        self.slider = QSlider(Qt.Orientation.Horizontal)
+        self.slider.sliderPressed.connect(lambda: setattr(self, "_slider_dragging", True))
+        self.slider.sliderReleased.connect(self._slider_released)
+        self.slider.sliderMoved.connect(self._seek_all)
+        self.time_label = QLabel("00:00.000 / 00:00.000")
+        row1 = QHBoxLayout()
+        row1.addWidget(self.slider, 1)
+        row1.addWidget(self.time_label)
+        v.addLayout(row1)
+
+        row2 = QHBoxLayout()
+        b_open = QPushButton("Video aç…")
+        b_open.clicked.connect(self.open_videos)
+        self.b_play = QPushButton("Oynat")
+        self.b_play.clicked.connect(self.toggle_play)
+        b_prev = QPushButton("◀ Kare")
+        b_prev.clicked.connect(lambda: self.step(-1))
+        b_next = QPushButton("Kare ▶")
+        b_next.clicked.connect(lambda: self.step(1))
+        self.speed = QComboBox()
+        for name, _ in SPEEDS:
+            self.speed.addItem(name)
+        self.speed.setCurrentIndex(2)
+        self.speed.currentIndexChanged.connect(self._apply_speed)
+        self.align = QCheckBox("Temasa hizala (H)")
+        self.align.toggled.connect(self._recompute_offsets)
+        for w in (b_open, self.b_play, b_prev, b_next, QLabel("Hız:"), self.speed, self.align):
+            row2.addWidget(w)
+        row2.addStretch(1)
+        for kind, text in (("B", "B başlangıç"), ("T", "T temas"), ("S", "S son")):
+            b = QPushButton(text)
+            b.clicked.connect(lambda _=False, k=kind: self.mark(k))
+            row2.addWidget(b)
+        v.addLayout(row2)
+        return side
+
+    def _build_label_panel(self) -> QWidget:
+        panel = QWidget()
+        v = QVBoxLayout(panel)
+
+        karar = QGroupBox("Karar")
+        f = QFormLayout(karar)
+        self.c_offence = self._combo(olay.OFFENCE_TR)
+        self.c_action = self._combo(olay.ACTION_TR)
+        self.c_severity = self._combo(olay.SEVERITY_TR)
+        f.addRow("Faul mü?*", self.c_offence)
+        f.addRow("Müdahale türü", self.c_action)
+        f.addRow("Şiddet", self.c_severity)
+        v.addWidget(karar)
+
+        kaynak = QGroupBox("Kaynak (video depoya girmez)")
+        f2 = QFormLayout(kaynak)
+        self.e_match = QLineEdit(placeholderText="Galatasaray - Fenerbahçe")
+        self.e_comp = QLineEdit(placeholderText="Süper Lig 2025-26")
+        self.e_date = QLineEdit(placeholderText="2026-03-14")
+        self.e_minute = QLineEdit(placeholderText="67")
+        self.e_url = QLineEdit(placeholderText="https://…")
+        for name, w in (
+            ("Maç", self.e_match),
+            ("Organizasyon", self.e_comp),
+            ("Tarih", self.e_date),
+            ("Dakika", self.e_minute),
+            ("Bağlantı", self.e_url),
+        ):
+            f2.addRow(name, w)
+        v.addWidget(kaynak)
+
+        diger = QGroupBox("Diğer")
+        f3 = QFormLayout(diger)
+        self.e_annotator = QLineEdit(self.settings.value("annotator", "", str))
+        self.e_notes = QPlainTextEdit()
+        self.e_notes.setPlaceholderText("Kural maddesi, tartışmalı noktalar…")
+        self.e_notes.setMaximumHeight(90)
+        default_out = self.settings.value("labels_file", str(olay.default_labels_file()), str)
+        self.e_out = QLineEdit(default_out)
+        b_out = QPushButton("…")
+        b_out.setFixedWidth(30)
+        b_out.clicked.connect(self._choose_out)
+        out_row = QHBoxLayout()
+        out_row.addWidget(self.e_out, 1)
+        out_row.addWidget(b_out)
+        f3.addRow("Etiketleyen", self.e_annotator)
+        f3.addRow("Not", self.e_notes)
+        f3.addRow("Etiket dosyası", out_row)
+        v.addWidget(diger)
+
+        b_save = QPushButton("Kaydet (Ctrl+S)")
+        b_save.clicked.connect(self.save)
+        b_new = QPushButton("Yeni pozisyon (Ctrl+N)")
+        b_new.clicked.connect(self.new_event)
+        v.addWidget(b_save)
+        v.addWidget(b_new)
+        self.count_label = QLabel()
+        v.addWidget(self.count_label)
+        v.addStretch(1)
+        self._update_count()
+        return panel
+
+    @staticmethod
+    def _combo(mapping: dict[str, str]) -> QComboBox:
+        c = QComboBox()
+        c.addItem("— seçin —", None)
+        for tr, value in mapping.items():
+            c.addItem(tr, value)
+        return c
+
+    def _shortcuts(self) -> None:
+        def sc(key, fn):
+            QShortcut(QKeySequence(key), self, activated=fn)
+
+        sc(Qt.Key.Key_Space, self.toggle_play)
+        sc(Qt.Key.Key_Left, lambda: self.step(-1))
+        sc(Qt.Key.Key_Right, lambda: self.step(1))
+        sc("Shift+Left", lambda: self.step_ms(-1000))
+        sc("Shift+Right", lambda: self.step_ms(1000))
+        for i in range(olay.MAX_VIEWS):
+            sc(str(i + 1), lambda i=i: self.select(i))
+        for k in "BTS":
+            sc(k, lambda k=k: self.mark(k))
+        sc("H", self.align.toggle)
+        sc(QKeySequence.StandardKey.Open, self.open_videos)
+        sc(QKeySequence.StandardKey.Save, self.save)
+        sc(QKeySequence.StandardKey.New, self.new_event)
+
+    # ---------- video ----------
+    def open_videos(self) -> None:
+        start = self.settings.value("last_dir", str(olay.default_data_dir()), str)
+        files, _ = QFileDialog.getOpenFileNames(
+            self, "Açıları seçin (en fazla 3)", start, VIDEO_FILTER
+        )
+        if files:
+            self.load_videos([Path(p) for p in files])
+
+    def load_videos(self, paths: list[Path]) -> None:
+        if len(paths) > olay.MAX_VIEWS:
+            self.statusBar().showMessage(f"İlk {olay.MAX_VIEWS} video açıldı.", 5000)
+            paths = paths[: olay.MAX_VIEWS]
+        self._clear_panes()
+        self.placeholder.hide()
+        self.settings.setValue("last_dir", str(paths[0].parent))
+        for i, p in enumerate(paths):
+            pane = VideoPane(i, p, self.select)
+            pane.player.durationChanged.connect(self._update_slider_range)
+            self.panes.append(pane)
+            self.grid.addWidget(pane, i // 2, i % 2)
+        self._apply_speed()
+        self.select(0)
+        self._recompute_offsets()
+        self.statusBar().showMessage(f"{len(paths)} açı yüklendi. Temas anını T ile işaretleyin.")
+
+    def _clear_panes(self) -> None:
+        self.pause()
+        for pane in self.panes:
+            pane.close_media()
+            self.grid.removeWidget(pane)
+            pane.deleteLater()
+        self.panes = []
+        self.offsets = []
+
+    @property
+    def master(self) -> VideoPane | None:
+        return self.panes[self.selected] if self.panes else None
+
+    def select(self, idx: int) -> None:
+        if idx >= len(self.panes):
+            return
+        self.selected = idx
+        for p in self.panes:
+            p.set_selected(p.index == idx)
+        self._update_slider_range()
+
+    def is_playing(self) -> bool:
+        m = self.master
+        return bool(m) and m.player.playbackState() == QMediaPlayer.PlaybackState.PlayingState
+
+    def toggle_play(self) -> None:
+        if self.is_playing():
+            self.pause()
+        else:
+            self.play()
+
+    def play(self) -> None:
+        if not self.panes:
+            return
+        self._sync_to_master()
+        for p in self.panes:
+            p.player.play()
+        self.sync_timer.start()
+        self.b_play.setText("Duraklat")
+
+    def pause(self) -> None:
+        self.sync_timer.stop()
+        for p in self.panes:
+            p.player.pause()
+        self.b_play.setText("Oynat")
+        self._sync_to_master()
+
+    def step(self, frames: int) -> None:
+        if self.master:
+            self.step_ms(round(frames * self.master.frame_ms))
+
+    def step_ms(self, delta: int) -> None:
+        m = self.master
+        if not m:
+            return
+        self.pause()
+        self._seek_all(max(0, m.player.position() + delta))
+
+    def _seek_all(self, master_ms: int) -> None:
+        if not self.panes:
+            return
+        positions = olay.synced_positions(int(master_ms), self.selected, self.offsets)
+        for p, pos in zip(self.panes, positions, strict=True):
+            p.player.setPosition(pos)
+
+    def _sync_to_master(self) -> None:
+        if self.master:
+            self._seek_all(self.master.player.position())
+
+    def _correct_drift(self) -> None:
+        m = self.master
+        if not m:
+            return
+        target = olay.synced_positions(m.player.position(), self.selected, self.offsets)
+        for p, pos in zip(self.panes, target, strict=True):
+            if p is not m and abs(p.player.position() - pos) > DRIFT_MS:
+                p.player.setPosition(pos)
+
+    def _apply_speed(self) -> None:
+        rate = SPEEDS[self.speed.currentIndex()][1]
+        for p in self.panes:
+            p.player.setPlaybackRate(rate)
+
+    def _recompute_offsets(self) -> None:
+        views = [p.marks for p in self.panes]
+        self.offsets = olay.alignment_offsets(views) if self.align.isChecked() else [0] * len(views)
+        self._sync_to_master()
+        if self.align.isChecked() and self.panes:
+            if sum(p.marks.contact_ms is not None for p in self.panes) < 2:
+                self.statusBar().showMessage("Hizalama için en az iki açıda T işaretleyin.", 5000)
+            else:
+                self.statusBar().showMessage("Açılar temas anına hizalandı.", 3000)
+
+    def _slider_released(self) -> None:
+        self._slider_dragging = False
+        self._seek_all(self.slider.value())
+
+    def _update_slider_range(self, *_):
+        if self.master:
+            self.slider.setRange(0, max(0, self.master.player.duration()))
+
+    def _update_position_ui(self) -> None:
+        m = self.master
+        if not m:
+            return
+        pos = m.player.position()
+        if not self._slider_dragging:
+            self.slider.blockSignals(True)
+            self.slider.setValue(pos)
+            self.slider.blockSignals(False)
+        frame = olay.ms_to_frame(pos, m.marks.fps)
+        self.time_label.setText(f"{fmt_ms(pos)} / {fmt_ms(m.player.duration())}  · kare {frame}")
+
+    # ---------- işaret ve kayıt ----------
+    def mark(self, kind: str) -> None:
+        m = self.master
+        if not m:
+            return
+        m.marks.mark(kind, m.player.position())
+        m.refresh()
+        if kind == "T":
+            self._recompute_offsets()
+        name = {"B": "Başlangıç", "T": "Temas", "S": "Son"}[kind]
+        self.statusBar().showMessage(
+            f"Açı {m.index + 1}: {name} = {fmt_ms(m.player.position())}", 3000
+        )
+
+    def _draft(self) -> olay.EventDraft:
+        return olay.EventDraft(
+            views=[p.marks for p in self.panes],
+            offence=self.c_offence.currentData(),
+            action=self.c_action.currentData(),
+            severity=self.c_severity.currentData(),
+            source_info={
+                "match": self.e_match.text(),
+                "competition": self.e_comp.text(),
+                "date": self.e_date.text(),
+                "minute": self.e_minute.text(),
+                "url": self.e_url.text(),
+            },
+            notes=self.e_notes.toPlainText(),
+            annotator=self.e_annotator.text(),
+        )
+
+    def save(self) -> None:
+        draft = self._draft()
+        problems = olay.check_draft(draft)
+        if problems:
+            QMessageBox.warning(self, "Eksik bilgi", "\n".join(problems))
+            return
+        event = olay.build_event(draft, olay.default_data_dir())
+        out = Path(self.e_out.text().strip() or olay.default_labels_file())
+        try:
+            olay.append_event(event, out)
+        except (OSError, ValueError) as exc:
+            QMessageBox.critical(self, "Kaydedilemedi", str(exc))
+            return
+        self.settings.setValue("annotator", self.e_annotator.text())
+        self.settings.setValue("labels_file", str(out))
+        self._update_count()
+        self.statusBar().showMessage(f"Kaydedildi: {event['event_id']} → {out}", 8000)
+
+    def new_event(self) -> None:
+        self._clear_panes()
+        self.placeholder.show()
+        for c in (self.c_offence, self.c_action, self.c_severity):
+            c.setCurrentIndex(0)
+        for e in (self.e_minute, self.e_url):
+            e.clear()  # maç, organizasyon ve tarih aynı maçtan sonraki pozisyon için kalır
+        self.e_notes.clear()
+        self.statusBar().showMessage("Yeni pozisyon. Maç bilgisi korundu.", 4000)
+
+    def _choose_out(self) -> None:
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Etiket dosyası", self.e_out.text(), "JSON Lines (*.jsonl)"
+        )
+        if path:
+            self.e_out.setText(path)
+            self._update_count()
+
+    def _update_count(self) -> None:
+        try:
+            n = len(olay.read_events(Path(self.e_out.text())))
+        except (OSError, ValueError):
+            n = 0
+        self.count_label.setText(f"Bu dosyada {n} pozisyon var.")
+
+    def closeEvent(self, event):  # noqa: N802
+        self._clear_panes()
+        super().closeEvent(event)
