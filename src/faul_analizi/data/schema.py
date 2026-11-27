@@ -10,7 +10,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-SCHEMA_VERSION = "0.2.0"
+SCHEMA_VERSION = "0.3.0"
 
 ACTION_CLASSES = [
     "tackling",
@@ -25,7 +25,15 @@ ACTION_CLASSES = [
 ]
 
 OFFENCE_CLASSES = ["offence", "no_offence", "between"]
-SEVERITY_CLASSES = ["none", "no_card", "yellow", "red"]
+SEVERITY_CLASSES = [
+    "none",
+    "no_card",
+    "borderline_no_yellow",
+    "yellow",
+    "borderline_yellow_red",
+    "red",
+]
+MAX_VIEWS = 4
 SPLITS = ["train", "val", "test", "independent"]
 
 EVENT_SCHEMA: dict[str, Any] = {
@@ -43,7 +51,7 @@ EVENT_SCHEMA: dict[str, Any] = {
         "views": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 3,
+            "maxItems": MAX_VIEWS,
             "items": {
                 "type": "object",
                 "required": ["view_id", "path"],
@@ -55,6 +63,8 @@ EVENT_SCHEMA: dict[str, Any] = {
                     "contact_frame": {"type": "integer", "minimum": 0},
                     "start_frame": {"type": "integer", "minimum": 0},
                     "end_frame": {"type": "integer", "minimum": 0},
+                    "camera_type": {"type": "string"},
+                    "replay_speed": {"type": "number", "exclusiveMinimum": 0},
                 },
             },
         },
@@ -66,6 +76,7 @@ EVENT_SCHEMA: dict[str, Any] = {
                 "offence": {"enum": OFFENCE_CLASSES},
                 "action": {"enum": ACTION_CLASSES},
                 "severity": {"enum": SEVERITY_CLASSES},
+                "handball": {"type": "boolean"},
             },
         },
         "source_info": {

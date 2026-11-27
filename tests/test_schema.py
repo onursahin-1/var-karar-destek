@@ -28,7 +28,7 @@ def test_missing_group_id():
 
 
 def test_too_many_views():
-    views = [{"view_id": i, "path": f"c{i}.mp4"} for i in range(4)]
+    views = [{"view_id": i, "path": f"c{i}.mp4"} for i in range(5)]
     assert not is_valid(_event(views=views))
 
 
