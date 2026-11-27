@@ -213,6 +213,31 @@ def read_events(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+ANGLE_RE = re.compile(r"^(?P<prefix>.+?)_aci\d+", re.IGNORECASE)
+VIDEO_EXTS = {".mp4", ".mkv", ".avi", ".mov", ".webm"}
+
+
+def sibling_angles(path: Path) -> list[Path]:
+    """Aynı pozisyonun diğer açılarını bulur (``<ad>_aci1…``, ``<ad>_aci2…``).
+
+    Dosya adı bu kalıpta değilse yalnızca dosyanın kendisini döndürür.
+    """
+    path = Path(path)
+    m = ANGLE_RE.match(path.stem)
+    if not m:
+        return [path]
+    prefix = m.group("prefix").lower()
+    found = [
+        p
+        for p in path.parent.iterdir()
+        if p.is_file()
+        and p.suffix.lower() in VIDEO_EXTS
+        and (mm := ANGLE_RE.match(p.stem))
+        and mm.group("prefix").lower() == prefix
+    ]
+    return sorted(found, key=lambda p: p.name.lower())[:MAX_VIEWS] or [path]
+
+
 def default_data_dir() -> Path:
     return Path(os.environ.get("DATA_DIR", "data"))
 

@@ -90,3 +90,23 @@ def test_append_rejects_invalid(tmp_path):
 
 def test_slugify_turkish():
     assert olay.slugify("Beşiktaş - Göztepe İzmir") == "besiktas_goztepe_izmir"
+
+
+def test_sibling_angles(tmp_path):
+    for name in (
+        "gs_fb_dk67_aci1_yayin.mp4",
+        "gs_fb_dk67_aci2_var.mp4",
+        "gs_fb_dk67_aci3_yakin.MP4",
+        "gs_fb_dk70_aci1_yayin.mp4",
+        "gs_fb_dk67_notlar.md",
+    ):
+        (tmp_path / name).write_bytes(b"")
+    got = [p.name for p in olay.sibling_angles(tmp_path / "gs_fb_dk67_aci2_var.mp4")]
+    assert got == [
+        "gs_fb_dk67_aci1_yayin.mp4",
+        "gs_fb_dk67_aci2_var.mp4",
+        "gs_fb_dk67_aci3_yakin.MP4",
+    ]
+    other = tmp_path / "baska.mp4"
+    other.write_bytes(b"")
+    assert olay.sibling_angles(other) == [other]

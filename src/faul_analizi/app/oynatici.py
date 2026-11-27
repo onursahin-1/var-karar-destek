@@ -163,7 +163,12 @@ class Inceleme(QMainWindow):
 
         row2 = QHBoxLayout()
         b_open = QPushButton("Video aç…")
+        b_open.setToolTip(
+            "Tek dosya seçerseniz aynı pozisyonun diğer açıları (_aci1, _aci2…) da açılır."
+        )
         b_open.clicked.connect(self.open_videos)
+        b_add = QPushButton("Açı ekle…")
+        b_add.clicked.connect(self.add_view)
         self.b_play = QPushButton("Oynat")
         self.b_play.clicked.connect(self.toggle_play)
         b_prev = QPushButton("◀ Kare")
@@ -177,7 +182,16 @@ class Inceleme(QMainWindow):
         self.speed.currentIndexChanged.connect(self._apply_speed)
         self.align = QCheckBox("Temasa hizala (H)")
         self.align.toggled.connect(self._recompute_offsets)
-        for w in (b_open, self.b_play, b_prev, b_next, QLabel("Hız:"), self.speed, self.align):
+        for w in (
+            b_open,
+            b_add,
+            self.b_play,
+            b_prev,
+            b_next,
+            QLabel("Hız:"),
+            self.speed,
+            self.align,
+        ):
             row2.addWidget(w)
         row2.addStretch(1)
         for kind, text in (("B", "B başlangıç"), ("T", "T temas"), ("S", "S son")):
@@ -281,8 +295,36 @@ class Inceleme(QMainWindow):
         files, _ = QFileDialog.getOpenFileNames(
             self, "Açıları seçin (en fazla 3)", start, VIDEO_FILTER
         )
-        if files:
-            self.load_videos([Path(p) for p in files])
+        if not files:
+            return
+        paths = [Path(p) for p in files]
+        if len(paths) == 1:
+            siblings = olay.sibling_angles(paths[0])
+            if len(siblings) > 1:
+                paths = siblings
+        self.load_videos(paths)
+
+    def add_view(self) -> None:
+        if len(self.panes) >= olay.MAX_VIEWS:
+            self.statusBar().showMessage(f"En fazla {olay.MAX_VIEWS} açı açılabilir.", 5000)
+            return
+        start = self.settings.value("last_dir", str(olay.default_data_dir()), str)
+        path, _ = QFileDialog.getOpenFileName(self, "Açı ekle", start, VIDEO_FILTER)
+        if not path:
+            return
+        if not self.panes:
+            self.load_videos([Path(path)])
+            return
+        self.pause()
+        i = len(self.panes)
+        pane = VideoPane(i, Path(path), self.select)
+        pane.player.durationChanged.connect(self._update_slider_range)
+        self.panes.append(pane)
+        self.grid.addWidget(pane, i // 2, i % 2)
+        self._apply_speed()
+        self._recompute_offsets()
+        self.select(i)
+        self.statusBar().showMessage(f"Açı {i + 1} eklendi; işaretler korundu.", 4000)
 
     def load_videos(self, paths: list[Path]) -> None:
         if len(paths) > olay.MAX_VIEWS:
