@@ -167,7 +167,7 @@ def convert_action(
 
     event: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "event_id": f"mvfoul_{split_dir}_{action_key}",
+        "event_id": f"mvfoul_{split}_{action_key}",
         "group_id": group_id,
         "source": SOURCE,
         "split": split,
@@ -259,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
         events = convert_annotations(args.mvfoul_root, split, fps=args.fps, contact_frame=contact)
         out = args.out_dir / f"{SPLIT_MAP[split]}.jsonl"
         n = write_jsonl(events, out)
-        print(f"{split}: {n} olay -> {out}")
+        print(f"{SPLIT_MAP[split]}: {n} olay -> {out}")
         print(json.dumps(summarize(events), ensure_ascii=False, indent=2))
         all_events.extend(events)
 

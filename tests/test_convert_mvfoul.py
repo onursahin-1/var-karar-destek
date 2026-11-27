@@ -100,6 +100,7 @@ def test_handball_flag_and_valid_split():
     ev = convert_action("5", _action(split="valid", Handball="Handball"), "valid")
     assert ev["label"]["handball"] is True
     assert ev["split"] == "val"
+    assert ev["event_id"] == "mvfoul_val_5"
     assert ev["views"][0]["path"].startswith("SoccerNet/mvfouls/valid/")
 
 
