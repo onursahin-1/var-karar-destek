@@ -1,0 +1,39 @@
+# Ortak Olay Şeması
+
+Tanım: `src/faul_analizi/data/schema.py` (`EVENT_SCHEMA`, JSON Schema 2020-12).
+Her satır bir olaydır (JSON Lines).
+
+| Alan | Tür | Zorunlu | Açıklama |
+|------|-----|---------|----------|
+| `schema_version` | string | hayır | Şema sürümü (ör. `0.1.0`) |
+| `event_id` | string | evet | Olayın benzersiz kimliği |
+| `group_id` | string | evet | Sızıntı denetimi için grup (aynı maç/pozisyon). Bölme bu alana göre yapılır |
+| `source` | string | evet | Veri kaynağı (`mvfoul`, `independent` …) |
+| `split` | enum | evet | `train`, `val`, `test`, `independent` |
+| `views` | dizi (1–3) | evet | Kamera açıları |
+| `views[].view_id` | int | evet | Açı numarası (0 = ana yayın) |
+| `views[].path` | string | evet | `DATA_DIR`'e göre göreli video yolu (POSIX ayırıcı `/`) |
+| `views[].fps` | number | hayır | Kare hızı |
+| `views[].start_frame` / `contact_frame` / `end_frame` | int | hayır | B / T / S işaretleri |
+| `label.offence` | enum | evet | `offence`, `no_offence`, `between` |
+| `label.action` | enum | hayır | `tackling`, `standing_tackling`, `high_leg`, `holding`, `pushing`, `elbowing`, `challenge`, `dive`, `handball` |
+| `label.severity` | enum | hayır | `none`, `no_card`, `yellow`, `red` |
+| `rule_refs` | string dizisi | hayır | İlgili kural maddeleri (ör. `IFAB_Law12_1`) |
+| `notes` | string | hayır | Serbest not |
+
+## Örnek
+
+```json
+{
+  "schema_version": "0.1.0",
+  "event_id": "train_0001",
+  "group_id": "mvfoul_action_0",
+  "source": "mvfoul",
+  "split": "train",
+  "views": [
+    {"view_id": 0, "path": "mvfoul/train/action_0/clip_0.mp4", "fps": 25, "contact_frame": 75},
+    {"view_id": 1, "path": "mvfoul/train/action_0/clip_1.mp4", "fps": 25}
+  ],
+  "label": {"offence": "offence", "action": "tackling", "severity": "yellow"}
+}
+```

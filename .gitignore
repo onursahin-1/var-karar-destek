@@ -1,0 +1,83 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Sanal ortamlar ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Veri (NDA kapsamında, asla commit edilmez) ---
+data/*
+!data/README.md
+!data/.gitkeep
+
+# --- Büyük / ikili dosyalar ---
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# --- Deney çıktıları ---
+outputs/
+runs/
+wandb/
+lightning_logs/
+checkpoints/
+mlruns/
+
+# --- Gizli bilgiler ---
+.env
+*.env
+!.env.example
+secrets/
+*.pem
+*.key
+credentials*.json
+*NDA*.pdf
+*nda*.pdf
+
+# --- Jupyter ---
+.ipynb_checkpoints/

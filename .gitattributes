@@ -1,0 +1,32 @@
+* text=auto eol=lf
+
+# Windows betikleri CRLF kalmalı
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# İkili dosyalar
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.mp4  binary
+*.mkv  binary
+*.avi  binary
+*.mov  binary
+*.zip  binary
+*.tar  binary
+*.gz   binary
+*.7z   binary
+*.npy  binary
+*.npz  binary
+*.pt   binary
+*.pth  binary
+*.ckpt binary
+*.safetensors binary
+*.onnx binary
+*.docx binary
+*.xlsx binary
+*.pptx binary

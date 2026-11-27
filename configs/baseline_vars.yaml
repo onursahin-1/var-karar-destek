@@ -1,0 +1,30 @@
+# İP-2: VARS temel modeli yeniden üretim yapılandırması (örnek)
+experiment: vars_baseline_mvit_v2_s
+seeds: [0, 1, 2]
+
+data:
+  root: ${DATA_DIR}/mvfoul   # .env içindeki DATA_DIR
+  events: ${DATA_DIR}/events # ortak şemadaki JSON olaylar
+  num_views: 2               # eğitimde örneklenen açı sayısı
+  frames_per_clip: 16
+  start_frame: 63
+  end_frame: 87
+  fps: 17
+  resolution: [224, 398]
+
+model:
+  backbone: mvit_v2_s
+  pretrained: true
+  pooling: attention   # max | mean | attention
+
+train:
+  epochs: 30
+  batch_size: 4
+  lr: 5.0e-5
+  weight_decay: 1.0e-3
+  num_workers: 4
+  device: auto         # auto | cuda | mps | cpu
+
+eval:
+  metrics: [balanced_accuracy, accuracy]
+  output_dir: outputs/vars_baseline
