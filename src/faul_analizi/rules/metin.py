@@ -42,7 +42,8 @@ SAYFA_BASLIGI_RE = re.compile(r"^\s*\d{0,3}\s*(?:Oyun Kurallar[ıi]|Laws of the 
 SAYFA_KURAL_RE = re.compile(r"\|\s*(?:Kural|Law)\s+(\d{1,2})\s*\|")
 SAYFA_AYRACI = "\f"
 CUMLE_RE = re.compile(r"(?<=[.!?;:])\s+(?=[\"“(]?[A-ZÇĞİÖŞÜ0-9•])|\s*•\s*")
-BAGLAR = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "�": "fi"}
+# TFF PDF'inde "fi" bağ harfi U+FFFD + "i" olarak çıkıyor ("\ufffdiziksel"), bu yüzden "f".
+BAGLAR = {"\ufb01": "fi", "\ufb02": "fl", "\ufb00": "ff", "\ufffd": "f"}
 
 
 def metni_oku(path: Path) -> str:

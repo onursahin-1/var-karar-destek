@@ -69,7 +69,7 @@ PDF_GIBI = "\f".join(
         + "\n113",
         # sayfa 3: aynı bölüm sürer, sonra yeni bölüm; bozuk fi bağ harfi
         "114Oyun Kuralları 202 6/2 7 | Kural 12 | Faul ve Fena Hareketler\n"
-        "Rakibe \ufffdziksel temas devam eder.\n4. Disiplin Cezaları\n"
+        "Rakibe \ufffdiziksel temas devam eder.\n4. Disiplin Cezaları\n"
         "Pervasız müdahale ihtar gerektirir. • Aşırı güç ihraç gerektirir.",
         # sayfa 4: değişiklik özeti, kural numarasız başlık
         "150Oyun Kuralları 202 6/2 7 | Kural Değişiklikleri\nKural 12 – Faul ve Fena Hareketler\n"
@@ -79,7 +79,7 @@ PDF_GIBI = "\f".join(
 
 
 def test_pdf_sayfa_basliklari():
-    parcalar = metin.parcala(PDF_GIBI.replace("\ufffd", "fi"), "TFF", kural=12, max_kelime=60)
+    parcalar = metin.parcala(PDF_GIBI.replace("\ufffd", "f"), "TFF", kural=12, max_kelime=60)
     maddeler = sorted({p.article for p in parcalar})
     assert maddeler == [
         "Kural 12 › 1. Direkt Serbest Vuruş",
@@ -95,7 +95,7 @@ def test_pdf_sayfa_basliklari():
 
 def test_bag_harfi_onarimi(tmp_path):
     f = tmp_path / "k.txt"
-    f.write_text("\ufffdziksel \ufb01ziksel", encoding="utf-8")
+    f.write_text("\ufffdiziksel \ufb01ziksel", encoding="utf-8")
     assert metin.metni_oku(f) == "fiziksel fiziksel"
 
 

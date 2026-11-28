@@ -91,22 +91,24 @@ DURAK = set(
     ]
 )
 
+# Türkçe çekimler F5 kökte birleşmeyebilir ("tutma" / "tutar"), bu yüzden kısa
+# fiillerin metinde geçen biçimleri de eklenir.
 ACTION_SORGU = {
-    "tackling": "kayarak müdahale rakibe müdahale dikkatsiz pervasız aşırı güç",
-    "standing_tackling": "ayakta müdahale rakibe tekme atma çelme takma dikkatsiz pervasız",
-    "high_leg": "yüksek ayak tehlikeli oynama rakibin güvenliğini tehlikeye atma tekme",
-    "holding": "rakibi tutma formasından çekme engelleme",
-    "pushing": "rakibi itme",
-    "elbowing": "dirsek vurma şiddetli hareket rakibe vurma",
-    "challenge": "omuz omuza mücadele rakibe hücum etme çarpma",
-    "dive": "hakemi aldatma girişimi faul yapılmış gibi davranma sportmenliğe aykırı",
-    "handball": "elle oynama topa el veya kol ile dokunma",
+    "tackling": "kayarak müdahale rakibe müdahale eder dikkatsiz pervasız aşırı güç",
+    "standing_tackling": "rakibe müdahale eder tekme atar çelme takar dikkatsiz pervasız",
+    "high_leg": "tehlikeli şekilde oynama tehlikeli oyun ayak yüksek tekme atar",
+    "holding": "rakibini tutar tutma tutması formasından çeker",
+    "pushing": "rakibini iter itme iterse",
+    "elbowing": "dirsek vurur vurma şiddetli hareket rakibe vurur",
+    "challenge": "rakibine hücum eder çarpar omuz",
+    "dive": "hakemi aldatma girişimi faul yapılmış gibi rol yapma sportmenlik dışı",
+    "handball": "elle oynama topa elle dokunma el veya kol",
 }
 KARAR_SORGU = {
     "no_offence": "",
-    "offence_no_card": "direkt serbest vuruş penaltı vuruşu",
-    "offence_yellow": "ihtar sarı kart sportmenliğe aykırı davranış pervasız",
-    "offence_red": "oyundan ihraç kırmızı kart ciddi faul aşırı güç şiddetli hareket",
+    "offence_no_card": "direkt serbest vuruş",
+    "offence_yellow": "ihtar sarı kart sportmenlik dışı davranış pervasız",
+    "offence_red": "oyundan ihraç kırmızı kart ciddi faullü oyun aşırı güç şiddetli hareket",
 }
 
 
