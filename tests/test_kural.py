@@ -57,6 +57,55 @@ def test_parcala_kural_ve_bolumler():
     assert not metin._baslik_mi("1. Oyuncu topu elle oynarsa direkt serbest vuruş verilir.")
 
 
+PDF_GIBI = "\f".join(
+    [
+        # sayfa 1: başka kural, içinde Kural 12'ye cümle içi atıf
+        "40Oyun Kuralları 202 6/2 7 | Kural 5 | Hakem\n1. Hakemin yetkisi\n"
+        "Kural 12.4 ve VAR protokolü hakeme yol gösterir.\n40",
+        # sayfa 2: Kural 12 başlangıcı; başlık parça parça, paragraf boşluksuz
+        "12\nKural\n12\n113Oyun Kuralları 202 6/2 7 | Kural 12 | Faul ve Fena Hareketler\n"
+        "1. Direkt Serbest Vuruş\n"
+        + " ".join(f"Cümle {i} rakibe pervasız müdahale anlatır." for i in range(30))
+        + "\n113",
+        # sayfa 3: aynı bölüm sürer, sonra yeni bölüm; bozuk fi bağ harfi
+        "114Oyun Kuralları 202 6/2 7 | Kural 12 | Faul ve Fena Hareketler\n"
+        "Rakibe \ufffdziksel temas devam eder.\n4. Disiplin Cezaları\n"
+        "Pervasız müdahale ihtar gerektirir. • Aşırı güç ihraç gerektirir.",
+        # sayfa 4: değişiklik özeti, kural numarasız başlık
+        "150Oyun Kuralları 202 6/2 7 | Kural Değişiklikleri\nKural 12 – Faul ve Fena Hareketler\n"
+        "4. Disiplin cezaları\nAçıklama metni.",
+    ]
+)
+
+
+def test_pdf_sayfa_basliklari():
+    parcalar = metin.parcala(PDF_GIBI.replace("\ufffd", "fi"), "TFF", kural=12, max_kelime=60)
+    maddeler = sorted({p.article for p in parcalar})
+    assert maddeler == [
+        "Kural 12 › 1. Direkt Serbest Vuruş",
+        "Kural 12 › 4. Disiplin Cezaları",
+    ]
+    direkt = [p for p in parcalar if "Direkt" in p.article]
+    assert len(direkt) >= 4 and all(len(p.text.split()) <= 60 for p in direkt)
+    assert "fiziksel" in direkt[-1].text  # sayfa 3'teki devam aynı bölümde
+    assert not any("Oyun Kuralları" in p.text or "113" in p.text.split() for p in parcalar)
+    hepsi = metin.parcala(PDF_GIBI, "TFF")
+    assert {p.article.split(" › ")[0] for p in hepsi} == {"Kural 5", "Kural 12"}
+
+
+def test_bag_harfi_onarimi(tmp_path):
+    f = tmp_path / "k.txt"
+    f.write_text("\ufffdziksel \ufb01ziksel", encoding="utf-8")
+    assert metin.metni_oku(f) == "fiziksel fiziksel"
+
+
+def test_cumle_ici_atif_kural_baslatmaz():
+    assert metin.KURAL_RE.match("Kural 12 – Faul ve Fena Hareketler")
+    assert metin.KURAL_RE.match("KURAL 12")
+    assert not metin.KURAL_RE.match("Kural 12.4 ve VAR protokolünde")
+    assert not metin.KURAL_RE.match("Kural 12’yi (Faul ve Fena Hareketler) dikkate")
+
+
 def test_tum_kurallar_ve_kayit(tmp_path):
     parcalar = metin.parcala(ORNEK, "ORNEK")
     assert any(p.article.startswith("Kural 11") for p in parcalar)

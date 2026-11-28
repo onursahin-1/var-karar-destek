@@ -11,11 +11,15 @@ Kullanım::
 
 Bölme kuralları (sezgisel, metin düzenine göre ayarlanabilir):
 
-- ``KURAL 12`` / ``Kural 12`` satırı yeni kuralı başlatır; ``--kural`` verilirse
-  yalnızca o kuralın metni alınır.
+- PDF'te sayfa başlığı (``… Oyun Kuralları 2026/27 | Kural 12 | Faul ve …``) varsa her
+  sayfanın kuralı başlıktan okunur; başlıkta kural numarası olmayan sayfalar
+  (değişiklik özeti, VAR protokolü) alınmaz. Başlıksız düz metinde ``Kural 12`` /
+  ``Kural 12 – Başlık`` satırı yeni kuralı başlatır (``Kural 12.4 ve …`` gibi cümle
+  içi atıflar başlatmaz). ``--kural`` verilirse yalnızca o kural alınır.
 - ``1. Direkt serbest vuruş`` gibi kısa, numaralı satırlar bölüm başlığıdır.
-- Bölüm içindeki paragraflar en fazla ``max_kelime`` kelimelik parçalara toplanır;
-  her parça başlık yolunu (``Kural 12 › 3. Disiplin …``) taşır.
+- Bölüm metni cümle / madde işareti sınırlarından en fazla ``max_kelime`` kelimelik
+  parçalara bölünür; her parça başlık yolunu (``Kural 12 › 4. Disiplin …``) taşır.
+- Tek başına sayfa numaraları atılır, bozuk "fi"/"fl" bağ harfleri onarılır.
 """
 
 from __future__ import annotations
@@ -29,39 +33,72 @@ from pathlib import Path
 
 from faul_analizi.rules.retrieval import RuleChunk
 
-KURAL_RE = re.compile(r"^\s*(?:KURAL|Kural|LAW|Law)\s+(\d{1,2})\b\s*[-–:.]?\s*(.*)$")
+# Yalnızca başlık satırı: "Kural 12" veya "Kural 12 – Faul ve ..."; "Kural 12.4 ve VAR ..."
+# ya da "Kural 12'yi ..." gibi cümle içi atıflar kural başlatmaz.
+KURAL_RE = re.compile(r"^\s*(?:KURAL|Kural|LAW|Law)\s+(\d{1,2})\s*(?:[-–—:]\s*(.{0,70}))?$")
 BOLUM_RE = re.compile(r"^\s*(\d{1,2})\.\s+(\S.{0,80})$")
+# PDF sayfa başlığı: "113Oyun Kuralları 202 6/2 7 | Kural 12 | Faul ve Fena Hareketler"
+SAYFA_BASLIGI_RE = re.compile(r"^\s*\d{0,3}\s*(?:Oyun Kurallar[ıi]|Laws of the Game)\b.*\|")
+SAYFA_KURAL_RE = re.compile(r"\|\s*(?:Kural|Law)\s+(\d{1,2})\s*\|")
+SAYFA_AYRACI = "\f"
+CUMLE_RE = re.compile(r"(?<=[.!?;:])\s+(?=[\"“(]?[A-ZÇĞİÖŞÜ0-9•])|\s*•\s*")
+BAGLAR = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "�": "fi"}
 
 
 def metni_oku(path: Path) -> str:
-    """PDF (``pypdf`` gerekir) veya düz metin dosyasını okur."""
+    """PDF (``pypdf`` gerekir) veya düz metin dosyasını okur.
+
+    PDF sayfaları ``\\f`` ile ayrılır (sayfa başlığından kural numarası okunur). PDF'ten
+    bozuk çıkan "fi"/"fl" bağ harfleri onarılır (TFF PDF'inde "fi" U+FFFD olarak çıkıyor).
+    """
     path = Path(path)
     if path.suffix.lower() == ".pdf":
         try:
             from pypdf import PdfReader
         except ImportError as exc:  # pragma: no cover - ortam bağımlı
             raise SystemExit("PDF okumak için: pip install -e .[kural]") from exc
-        return "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
-    return path.read_text(encoding="utf-8")
+        text = SAYFA_AYRACI.join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
+    else:
+        text = path.read_text(encoding="utf-8")
+    for k, v in BAGLAR.items():
+        text = text.replace(k, v)
+    return text
 
 
-def _paragraflar(satirlar: Iterable[str]) -> list[str]:
-    """Boş satırla ayrılan paragrafları birleştirir; satır sonu tirelerini onarır."""
-    out, cur = [], []
+def _birlestir(satirlar: Iterable[str]) -> str:
+    """Satırları tek metne birleştirir; satır sonu tirelerini onarır."""
+    out: list[str] = []
     for s in satirlar:
         s = s.strip()
         if not s:
-            if cur:
-                out.append(" ".join(cur))
-                cur = []
             continue
-        if cur and cur[-1].endswith("-") and s[:1].islower():
-            cur[-1] = cur[-1][:-1] + s
+        if out and out[-1].endswith("-") and s[:1].islower():
+            out[-1] = out[-1][:-1] + s
         else:
-            cur.append(s)
-    if cur:
-        out.append(" ".join(cur))
-    return [re.sub(r"\s+", " ", p) for p in out]
+            out.append(s)
+    return re.sub(r"\s+", " ", " ".join(out)).strip()
+
+
+def _paketle(metin: str, max_kelime: int) -> list[str]:
+    """Metni cümle / madde işareti sınırlarından en fazla ``max_kelime`` kelimelik
+    parçalara toplar; tek başına sınırı aşan cümle kelime sayısına göre bölünür."""
+    birimler: list[str] = []
+    for c in CUMLE_RE.split(metin):
+        kelimeler = c.split()
+        for i in range(0, len(kelimeler), max_kelime):
+            if kelimeler[i : i + max_kelime]:
+                birimler.append(" ".join(kelimeler[i : i + max_kelime]))
+    parcalar, buf, n = [], [], 0
+    for b in birimler:
+        k = len(b.split())
+        if buf and n + k > max_kelime:
+            parcalar.append(" ".join(buf))
+            buf, n = [], 0
+        buf.append(b)
+        n += k
+    if buf:
+        parcalar.append(" ".join(buf))
+    return parcalar
 
 
 def _baslik_mi(satir: str) -> re.Match[str] | None:
@@ -75,52 +112,79 @@ def _baslik_mi(satir: str) -> re.Match[str] | None:
     return m
 
 
+def _gurultu_mu(satir: str) -> bool:
+    """Sayfa numarası gibi tek başına sayı olan satırlar."""
+    return bool(re.fullmatch(r"\s*\d{1,3}\s*", satir))
+
+
 def parcala(
     metin: str,
     kaynak: str,
     kural: int | None = None,
     max_kelime: int = 120,
 ) -> list[RuleChunk]:
-    """Metni kural › bölüm › paragraf düzeyinde ``RuleChunk`` listesine böler."""
+    """Metni kural › bölüm › cümle grubu düzeyinde ``RuleChunk`` listesine böler.
+
+    Metinde "Oyun Kuralları … | Kural N | …" sayfa başlıkları varsa (TFF/IFAB PDF'i)
+    her sayfanın kuralı başlıktan okunur ve başlıklar atılır; başlığında kural numarası
+    olmayan sayfalar (değişiklik özeti, VAR protokolü, sözlük) dışarıda kalır. Sayfa
+    başlığı yoksa (düz metin) ``Kural N`` başlık satırları kullanılır.
+    """
+    sayfalar = metin.split(SAYFA_AYRACI)
+    baslik_kipi = any(SAYFA_BASLIGI_RE.match(x) for x in metin.splitlines())
     bloklar: list[tuple[str, str, list[str]]] = []  # (kural, bölüm, satırlar)
     aktif_kural, aktif_bolum, satirlar = "", "", []
 
     def kapat():
-        if satirlar and (kural is None or aktif_kural == f"Kural {kural}"):
+        if satirlar and aktif_kural and (kural is None or aktif_kural == f"Kural {kural}"):
             bloklar.append((aktif_kural, aktif_bolum, list(satirlar)))
         satirlar.clear()
 
-    for satir in metin.splitlines():
-        m = KURAL_RE.match(satir)
-        if m and len(satir.strip()) <= 80:
-            kapat()
-            aktif_kural, aktif_bolum = f"Kural {int(m.group(1))}", ""
-            continue
-        b = _baslik_mi(satir)
-        if b and aktif_kural:
-            kapat()
-            aktif_bolum = f"{b.group(1)}. {b.group(2).strip()}"
-            continue
-        satirlar.append(satir)
+    for sayfa in sayfalar:
+        satir_listesi = sayfa.splitlines()
+        if baslik_kipi:
+            no = None
+            for satir in satir_listesi:
+                if SAYFA_BASLIGI_RE.match(satir):
+                    m = SAYFA_KURAL_RE.search(satir)
+                    no = f"Kural {int(m.group(1))}" if m else ""
+                    break
+            if no is not None and no != aktif_kural:
+                kapat()
+                aktif_kural, aktif_bolum = no, ""
+        for satir in satir_listesi:
+            if baslik_kipi and SAYFA_BASLIGI_RE.match(satir):
+                continue
+            if _gurultu_mu(satir):
+                continue
+            if not baslik_kipi:
+                m = KURAL_RE.match(satir)
+                if m:
+                    kapat()
+                    aktif_kural, aktif_bolum = f"Kural {int(m.group(1))}", ""
+                    continue
+            b = _baslik_mi(satir)
+            if b and aktif_kural:
+                kapat()
+                aktif_bolum = f"{b.group(1)}. {b.group(2).strip()}"
+                continue
+            satirlar.append(satir)
     kapat()
 
-    parcalar: list[RuleChunk] = []
-    sayac: dict[str, int] = {}
+    # Aynı (kural, bölüm) birden çok sayfaya yayılmışsa birleştir
+    birlesik: dict[tuple[str, str], list[str]] = {}
     for k, bolum, sat in bloklar:
+        birlesik.setdefault((k, bolum), []).extend(sat)
+
+    parcalar: list[RuleChunk] = []
+    for (k, bolum), sat in birlesik.items():
         madde = " › ".join(x for x in (k, bolum) if x)
-        if not madde:
-            continue
         kimlik_kok = re.sub(r"\W+", "-", f"{kaynak}-{k}-{bolum.split('.')[0]}").strip("-")
-        buf: list[str] = []
-        for p in _paragraflar(sat) + [None]:
-            if p is not None and len(" ".join(buf + [p]).split()) <= max_kelime:
-                buf.append(p)
-                continue
-            if buf:
-                n = sayac.get(kimlik_kok, 0) + 1
-                sayac[kimlik_kok] = n
-                parcalar.append(RuleChunk(f"{kimlik_kok}-p{n}", kaynak, madde, " ".join(buf)))
-            buf = [p] if p is not None else []
+        govde = _birlestir(sat)
+        if not bolum and len(govde.split()) < 8:
+            continue  # kural kapak sayfasındaki başlık kırıntıları ("Kural", "Faul ve" …)
+        for n, metin_parca in enumerate(_paketle(govde, max_kelime), 1):
+            parcalar.append(RuleChunk(f"{kimlik_kok}-p{n}", kaynak, madde, metin_parca))
     return parcalar
 
 
