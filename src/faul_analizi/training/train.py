@@ -197,7 +197,7 @@ def train_one_seed(cfg: dict[str, Any], seed: int, out_dir: Path, *, smoke: bool
                 scaler.update()
                 opt.zero_grad(set_to_none=True)
                 sched.step()
-            running += float(loss)
+            running += float(loss.detach())
             n += 1
         val = evaluate(model, loaders["val"], device, amp_dtype)
         rec = {"epoch": epoch + 1, "train_loss": round(running / max(n, 1), 4), **_summary(val)}
