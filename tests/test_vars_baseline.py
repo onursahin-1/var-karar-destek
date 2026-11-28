@@ -140,3 +140,22 @@ def test_train_smoke_end_to_end(tmp_path, monkeypatch):
     assert 0.0 <= res["test"]["leaderboard"] <= 1.0
     assert (tmp_path / "out" / "seed0" / "metrics.json").exists()
     assert len(json.loads((tmp_path / "out" / "seed0" / "test_predictions.json").read_text())) == 4
+
+
+def test_default_reader_reads_real_mp4(tmp_path):
+    av = pytest.importorskip("av")
+    import numpy as np
+
+    path = tmp_path / "clip.mp4"
+    with av.open(str(path), "w") as c:
+        s = c.add_stream("libx264", rate=25)
+        s.width, s.height, s.pix_fmt = 64, 48, "yuv420p"
+        for i in range(10):
+            frame = av.VideoFrame.from_ndarray(np.full((48, 64, 3), i * 20, np.uint8), "rgb24")
+            for pkt in s.encode(frame):
+                c.mux(pkt)
+        for pkt in s.encode():
+            c.mux(pkt)
+    x = vd.default_reader(path)
+    assert x.shape == (10, 48, 64, 3)
+    assert x.dtype == torch.uint8

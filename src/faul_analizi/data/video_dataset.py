@@ -55,11 +55,19 @@ def frame_indices(start: int, end: int, n: int) -> np.ndarray:
 
 
 def default_reader(path: Path) -> torch.Tensor:
-    """Videoyu (T, H, W, C) uint8 tensör olarak okur (torchvision + PyAV)."""
-    from torchvision.io import read_video
+    """Videoyu (T, H, W, C) uint8 tensör olarak okur (doğrudan PyAV).
 
-    frames, _, _ = read_video(str(path), pts_unit="sec", output_format="THWC")
-    return frames
+    torchvision 0.26 ``read_video``'yu kaldırdığı için sürümden bağımsız PyAV kullanılır.
+    """
+    import av
+
+    with av.open(str(path)) as container:
+        stream = container.streams.video[0]
+        stream.thread_type = "AUTO"
+        frames = [f.to_ndarray(format="rgb24") for f in container.decode(stream)]
+    if not frames:
+        raise ValueError(f"Video okunamadı veya boş: {path}")
+    return torch.from_numpy(np.stack(frames))
 
 
 class MVFoulClips(Dataset):
