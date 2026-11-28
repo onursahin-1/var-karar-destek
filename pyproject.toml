@@ -29,6 +29,7 @@ dependencies = [
 [project.optional-dependencies]
 ml = ["torch>=2.7", "torchvision>=0.22", "av>=12", "SoccerNet>=0.1.60"]
 app = ["PySide6>=6.6"]
+kural = ["pypdf>=4"]
 dev = ["pytest>=8.0", "ruff>=0.5", "pre-commit>=3.6"]
 
 [project.scripts]
