@@ -22,6 +22,22 @@ python scripts/benchmark_cpu.py --checkpoint outputs/vars_baseline_mvit_v2_s/see
 - Ön işleme eğitimle aynı fonksiyondur (`preprocess_clip`), aralarında fark oluşmaz.
 - Kalibrasyon sıcaklığı (#12) kontrol noktasına `temperature` olarak yazılırsa kullanılır.
 
+## Hedef donanım: onur'un bilgisayarı (28 Kasım 2026)
+
+Intel Core i7-13620H (10 çekirdek), torch 2.11.0+cu128, CPU'da, 3 açı, 5 ölçümün ortancası:
+
+| Senaryo | Okuma | Ön işleme | Model | Toplam | Hedef |
+|---|---|---|---|---|---|
+| Gerçek MVFoul klipleri (test/action_2, temas 75) | 0,08 | 0,02 | 1,65 | **1,75 sn** | geçti |
+| 720p sentetik, 10 iş parçacığı | 0,54 | 0,08 | 1,69 | **2,31 sn** | geçti |
+| 1080p sentetik, 10 iş parçacığı | 1,04 | 0,16 | 1,79 | **3,00 sn** | geçti |
+| 720p sentetik, 4 iş parçacığı | 0,48 | 0,12 | 1,93 | **2,54 sn** | geçti |
+
+- Hedefin yaklaşık yarısında kalıyor; 4 iş parçacığına düşünce de geçiyor.
+- 720p → 1080p farkı neredeyse tamamen video okumasından; model süresi değişmiyor.
+- 4 iş parçacıklı ölçümde ilk iki tekrar daha yavaştı (model ~2,9 sn), sonra 1,9 sn'de
+  sabitlendi (ısınma etkisi). Uygulama açılışta bir ısınma çıkarımı yapmalı.
+
 ## İlk ölçüm: bulut sanal makinesi (28 Kasım 2026)
 
 4 çekirdekli x86_64 sanal makine, torch 2.15 (CPU), 3 açı, 3 ölçümün ortancası:
@@ -43,6 +59,7 @@ Sonuçlar:
 
 ## Sıradaki ölçümler
 
-- [ ] onur'un bilgisayarı (i7-13620H) — asıl hedef donanım
+- [x] onur'un bilgisayarı (i7-13620H) — asıl hedef donanım
 - [ ] Ekipteki bir Mac (Apple Silicon)
-- [ ] Eğitilmiş modelle (`--checkpoint`) ve gerçek MVFoul / TFF klipleriyle
+- [x] Gerçek MVFoul klipleriyle
+- [ ] Eğitilmiş modelle (`--checkpoint`) ve TFF klipleriyle
