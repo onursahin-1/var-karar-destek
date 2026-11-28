@@ -1,30 +1,36 @@
-# İP-2: VARS temel modeli yeniden üretim yapılandırması (örnek)
+# İP-2: VARS temel modeli yeniden üretim yapılandırması
+# Çalıştırma: python -m faul_analizi.training.train --config configs/baseline_vars.yaml
 experiment: vars_baseline_mvit_v2_s
 seeds: [0, 1, 2]
 
 data:
-  root: ${DATA_DIR}/mvfoul   # .env içindeki DATA_DIR
-  events: ${DATA_DIR}/events # ortak şemadaki JSON olaylar
-  num_views: 2               # eğitimde örneklenen açı sayısı
+  root: ${DATA_DIR}                    # .env içindeki DATA_DIR (varsayılan: data)
+  events: ${DATA_DIR}/processed/mvfoul # convert_mvfoul çıktısı: {train,val,test}.jsonl
+  num_views: 2                         # eğitimde rastgele seçilen açı sayısı (VARS)
+  max_views: 4                         # değerlendirmede kullanılan en fazla açı
   frames_per_clip: 16
-  start_frame: 63
+  start_frame: 63                      # 25 fps klipte faul anı ~75. kare
   end_frame: 87
-  fps: 17
-  resolution: [224, 398]
+  size: 224
 
 model:
   backbone: mvit_v2_s
-  pretrained: true
-  pooling: attention   # max | mean | attention
+  pretrained: true                     # Kinetics-400 ağırlıkları
+  pooling: attention                   # max | mean | attention
 
 train:
   epochs: 30
-  batch_size: 4
+  batch_size: 2                        # 8 GB VRAM için
+  grad_accum: 3                        # etkin batch 6 (VARS)
+  eval_batch_size: 2
   lr: 5.0e-5
   weight_decay: 1.0e-3
+  warmup_steps: 100
+  class_weights: true                  # faul / faul değil dengesizliği için (#7)
+  amp: true                            # karma duyarlık (CUDA)
   num_workers: 4
-  device: auto         # auto | cuda | mps | cpu
+  device: auto                         # auto | cuda | mps | cpu
 
 eval:
-  metrics: [balanced_accuracy, accuracy]
-  output_dir: outputs/vars_baseline
+  metrics: [balanced_accuracy]
+  output_dir: outputs
