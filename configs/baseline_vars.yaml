@@ -22,7 +22,7 @@ train:
   epochs: 30
   batch_size: 2                        # 8 GB VRAM için
   grad_accum: 3                        # etkin batch 6 (VARS)
-  eval_batch_size: 2
+  eval_batch_size: 1                   # 4 açıda bellek 7,7 / 8 GB idi; pay için 1
   lr: 5.0e-5
   weight_decay: 1.0e-3
   warmup_steps: 100
