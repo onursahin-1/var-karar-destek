@@ -70,6 +70,71 @@ def default_reader(path: Path) -> torch.Tensor:
     return torch.from_numpy(np.stack(frames))
 
 
+def read_window(path: Path, start: int, end: int) -> torch.Tensor:
+    """Videonun yalnızca ``[start, end)`` karelerini (T, H, W, C) uint8 olarak okur.
+
+    Uzun yayın kliplerinde tüm videoyu çözmemek için başlangıca yakın bir anahtar
+    kareye atlar (seek) ve ``end`` karesine gelince durur. Kare numarası, karenin
+    zaman damgası ve akışın kare hızından hesaplanır.
+    """
+    import av
+
+    start = max(0, int(start))
+    with av.open(str(path)) as container:
+        stream = container.streams.video[0]
+        stream.thread_type = "AUTO"
+        rate = float(stream.average_rate or stream.guessed_rate or 25)
+        tb = stream.time_base
+        t0 = stream.start_time or 0
+        if start > rate and tb:
+            target = int((start / rate - 1.0) / tb) + t0
+            container.seek(target, stream=stream, backward=True, any_frame=False)
+        frames, counter = [], 0
+        for frame in container.decode(stream):
+            idx = counter if frame.pts is None else round(float((frame.pts - t0) * tb) * rate)
+            counter += 1
+            if idx < start:
+                continue
+            if idx >= end:
+                break
+            frames.append(frame.to_ndarray(format="rgb24"))
+    if not frames:
+        raise ValueError(f"İstenen kare aralığı videoda yok: {path} [{start}, {end})")
+    return torch.from_numpy(np.stack(frames))
+
+
+def preprocess_clip(
+    frames: torch.Tensor,
+    idx: np.ndarray,
+    size: int = 224,
+    *,
+    flip: bool = False,
+    x0: float = 0.5,
+) -> torch.Tensor:
+    """(T, H, W, C) uint8 kareleri model girdisine (C, T, size, size) çevirir.
+
+    Kısa kenar ``size`` olacak şekilde ölçekler, ``x0`` konumundan (0 sol, 0,5 orta,
+    1 sağ) kare kırpar, isteğe bağlı yatay çevirir ve Kinetics normalizasyonu uygular.
+    Eğitim ve çıkarım aynı fonksiyonu kullanır; böylece ikisi arasında fark oluşmaz.
+    """
+    idx = np.clip(idx, 0, len(frames) - 1)
+    x = frames[idx].permute(3, 0, 1, 2).float() / 255.0  # C, T, H, W
+    _, _, h, w = x.shape
+    if h != size:
+        new_w = max(size, round(w * size / h))
+        x = torch.nn.functional.interpolate(
+            x, size=(size, new_w), mode="bilinear", align_corners=False
+        )
+        w = new_w
+    left = int(round((w - size) * x0))
+    x = x[..., :size, left : left + size]
+    if flip:
+        x = x.flip(-1)
+    mean = torch.tensor(KINETICS_MEAN).view(3, 1, 1, 1)
+    std = torch.tensor(KINETICS_STD).view(3, 1, 1, 1)
+    return (x - mean) / std
+
+
 class MVFoulClips(Dataset):
     def __init__(
         self,
@@ -98,8 +163,6 @@ class MVFoulClips(Dataset):
         self.max_views = max_views
         self.reader = reader
         self.rng = random.Random(seed)
-        self.mean = torch.tensor(KINETICS_MEAN).view(3, 1, 1, 1)
-        self.std = torch.tensor(KINETICS_STD).view(3, 1, 1, 1)
 
     def __len__(self) -> int:
         return len(self.items)
@@ -111,21 +174,7 @@ class MVFoulClips(Dataset):
         return np.bincount([a for _, _, a in self.items], minlength=len(VARS_ACTIONS)).tolist()
 
     def _clip(self, path: Path, flip: bool, x0: float) -> torch.Tensor:
-        frames = self.reader(path)
-        idx = np.clip(self.idx, 0, len(frames) - 1)
-        x = frames[idx].permute(3, 0, 1, 2).float() / 255.0  # C, T, H, W
-        _, _, h, w = x.shape
-        if h != self.size:
-            new_w = max(self.size, round(w * self.size / h))
-            x = torch.nn.functional.interpolate(
-                x, size=(self.size, new_w), mode="bilinear", align_corners=False
-            )
-            w = new_w
-        left = int(round((w - self.size) * x0))
-        x = x[..., : self.size, left : left + self.size]
-        if flip:
-            x = x.flip(-1)
-        return (x - self.mean) / self.std
+        return preprocess_clip(self.reader(path), self.idx, self.size, flip=flip, x0=x0)
 
     def __getitem__(self, i: int) -> dict[str, Any]:
         ev, off, act = self.items[i]

@@ -159,3 +159,69 @@ def test_default_reader_reads_real_mp4(tmp_path):
     x = vd.default_reader(path)
     assert x.shape == (10, 48, 64, 3)
     assert x.dtype == torch.uint8
+
+
+def _write_mp4(path, n=40, w=64, h=48, fps=25):
+    av = pytest.importorskip("av")
+    import numpy as np
+
+    with av.open(str(path), "w") as c:
+        s = c.add_stream("libx264", rate=fps)
+        s.width, s.height, s.pix_fmt = w, h, "yuv420p"
+        for i in range(n):
+            img = np.full((h, w, 3), (i * 6) % 256, np.uint8)
+            for pkt in s.encode(av.VideoFrame.from_ndarray(img, "rgb24")):
+                c.mux(pkt)
+        for pkt in s.encode():
+            c.mux(pkt)
+
+
+def test_read_window_returns_requested_frames(tmp_path):
+    path = tmp_path / "w.mp4"
+    _write_mp4(path, n=80)
+    x = vd.read_window(path, 50, 62)
+    assert x.shape[0] == 12
+    full = vd.default_reader(path)
+    assert torch.allclose(x.float().mean(), full[50:62].float().mean(), atol=2.0)
+    assert vd.read_window(path, 75, 100).shape[0] == 5  # video sonunda kısalır
+
+
+def test_preprocess_matches_dataset(tmp_path):
+    frames = fake_reader(None)
+    idx = vd.frame_indices(63, 87, 16)
+    x = vd.preprocess_clip(frames, idx, 224)
+    assert x.shape == (3, 16, 224, 224)
+
+
+def test_predictor_end_to_end(tmp_path):
+    from faul_analizi.inference.predictor import Predictor, Tahmin
+
+    paths = []
+    for i in range(3):
+        p = tmp_path / f"a{i}.mp4"
+        _write_mp4(p, n=40)
+        paths.append(p)
+    pred = Predictor(vb.VARSModel(TinyBackbone()), size=32, threshold=0.99)
+    r = pred.predict(paths, contact_frames=20)
+    assert isinstance(r, Tahmin)
+    assert abs(sum(r.offence_probs.values()) - 1) < 1e-4
+    assert len(r.action_probs) == 8
+    assert r.inceleme_gerekli  # eşik 0,99, rastgele model emin değil
+    assert set(r.sureler) == {"okuma", "onisleme", "model", "toplam"}
+    text = r.ozet()
+    assert "Öneri:" in text and "Temas anı: 00:00.80" in text
+    with pytest.raises(ValueError):
+        pred.predict(paths * 2)
+
+
+def test_predictor_from_checkpoint(tmp_path, monkeypatch):
+    from faul_analizi.inference.predictor import Predictor
+
+    monkeypatch.setattr(vb, "build_backbone", lambda *a, **k: TinyBackbone())
+    model = vb.VARSModel(TinyBackbone())
+    cfg = {"model": {"pooling": "attention"}, "data": {"size": 32}}
+    torch.save({"model": model.state_dict(), "config": cfg, "temperature": 2.0}, tmp_path / "b.pt")
+    p = Predictor.from_checkpoint(tmp_path / "b.pt")
+    assert p.temperature == 2.0 and p.size == 32
+    off, act = p.predict_tensor(torch.randn(2, 3, 16, 32, 32))
+    assert off.shape == (4,) and act.shape == (8,)
