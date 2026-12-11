@@ -183,9 +183,16 @@ def sorgu_metni(tur: str, karar: str, ek: str = "") -> str:
 
 
 def oner(dizin: KuralDizini, tahmin: Any, k: int = 3, ek: str = "") -> list[RuleChunk]:
-    """``Tahmin`` nesnesi veya ``{"tur", "karar"}`` sözlüğü için madde önerisi."""
-    tur = tahmin["tur"] if isinstance(tahmin, dict) else tahmin.tur
-    karar = tahmin["karar"] if isinstance(tahmin, dict) else tahmin.karar
+    """``Tahmin`` nesnesi veya ``{"tur", "karar"}`` sözlüğü için madde önerisi.
+
+    Tahmin kapsam dışıysa (elle oynama) ``kural_tur`` "handball" olur; o zaman karar ne
+    olursa olsun elle oynama maddeleri önerilir.
+    """
+    get = tahmin.get if isinstance(tahmin, dict) else lambda a, d=None: getattr(tahmin, a, d)
+    tur = get("kural_tur") or get("tur")
+    karar = get("karar")
+    if tur == "handball":
+        return [c for c, _ in dizin.ara(sorgu_metni(tur, "", ek), k)]
     if karar == "no_offence":
         return []
     return [c for c, _ in dizin.ara(sorgu_metni(tur, karar, ek), k)]

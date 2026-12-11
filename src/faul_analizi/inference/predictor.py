@@ -41,6 +41,10 @@ ACTION_NAME_TR = {v: k for k, v in ACTION_TR.items()}
 ONCE, SONRA = 12, 12
 MAX_VIEWS = 4
 
+#: Model elle oynama için eğitilmedi (MVFoul'da 24 örnek). Bu pozisyonlarda karar hakeme
+#: bırakılır ve ilgili kural maddesi gösterilir.
+ELLE_OYNAMA_KURAL = {"rule_ref": "IFAB_Law12_1", "madde": "Kural 12.1 › Topu elle oynama"}
+
 
 @dataclass
 class Tahmin:
@@ -51,6 +55,10 @@ class Tahmin:
     esik: float
     sureler: dict[str, float] = field(default_factory=dict)
     temas_sn: float | None = None
+    #: Tür güveni bunun altındaysa pozisyon modelin kapsamı dışında sayılır (kalibrasyon).
+    tur_esik: float = 0.0
+    #: Kullanıcı pozisyonu "elle oynama" olarak işaretlediyse True.
+    elle_oynama: bool = False
 
     @property
     def karar(self) -> str:
@@ -73,9 +81,26 @@ class Tahmin:
         return 1.0 - self.offence_probs["no_offence"]
 
     @property
+    def kapsam_disi(self) -> bool:
+        """Pozisyon modelin eğitildiği müdahale türlerinden biri gibi görünmüyor.
+
+        Elle oynama işaretlenmişse ya da tür güveni ``tur_esik``'in altındaysa True.
+        """
+        return self.elle_oynama or self.tur_guven < self.tur_esik
+
+    @property
     def inceleme_gerekli(self) -> bool:
-        """Güven eşiğin altındaysa karar hakeme bırakılır (seçici tahmin, #12)."""
-        return self.karar_guven < self.esik
+        """Güven düşükse ya da pozisyon kapsam dışıysa karar hakeme bırakılır (#12)."""
+        return self.karar_guven < self.esik or self.kapsam_disi
+
+    @property
+    def kural_tur(self) -> str:
+        """Kural maddesi önerisinde kullanılacak tür (kapsam dışıysa elle oynama)."""
+        return "handball" if self.kapsam_disi else self.tur
+
+    @property
+    def kural_refs(self) -> list[str]:
+        return [ELLE_OYNAMA_KURAL["rule_ref"]] if self.kapsam_disi else []
 
     def ozet(self) -> str:
         """Analiz panelinde gösterilecek kısa Türkçe özet."""
@@ -83,6 +108,12 @@ class Tahmin:
         if self.temas_sn is not None:
             dk, sn = divmod(self.temas_sn, 60)
             satirlar.append(f"Temas anı: {int(dk):02d}:{sn:05.2f}")
+        if self.elle_oynama:
+            satirlar.append(
+                "Elle oynama pozisyonu: model bu tür için eğitilmedi, karar önerisi verilmez."
+            )
+            satirlar.append(f"İnceleme gerekli. İlgili kural: {ELLE_OYNAMA_KURAL['madde']}.")
+            return "\n".join(satirlar)
         satirlar.append(
             f"Müdahale türü: {ACTION_NAME_TR.get(self.tur, self.tur)} (%{self.tur_guven * 100:.0f})"
         )
@@ -90,7 +121,13 @@ class Tahmin:
             f"Öneri: {OFFENCE_SEVERITY_TR[self.karar]} (güven %{self.karar_guven * 100:.0f}); "
             f"faul olasılığı %{self.faul_olasiligi * 100:.0f}"
         )
-        if self.inceleme_gerekli:
+        if self.kapsam_disi:
+            satirlar.append(
+                f"Müdahale türü belirlenemedi (güven %{self.tur_guven * 100:.0f}): pozisyon "
+                "modelin kapsamı dışında olabilir (ör. elle oynama)."
+            )
+            satirlar.append(f"İnceleme gerekli. Bakılacak kural: {ELLE_OYNAMA_KURAL['madde']}.")
+        elif self.inceleme_gerekli:
             satirlar.append("Güven düşük: karar hakem incelemesine bırakılmalı.")
         return "\n".join(satirlar)
 
@@ -102,6 +139,10 @@ class Tahmin:
             "tur_guven": round(self.tur_guven, 4),
             "faul_olasiligi": round(self.faul_olasiligi, 4),
             "inceleme_gerekli": self.inceleme_gerekli,
+            "kapsam_disi": self.kapsam_disi,
+            "elle_oynama": self.elle_oynama,
+            "kural_tur": self.kural_tur,
+            "kural_refs": self.kural_refs,
             "offence_probs": {k: round(v, 4) for k, v in self.offence_probs.items()},
             "action_probs": {k: round(v, 4) for k, v in self.action_probs.items()},
             "sureler": self.sureler,
@@ -119,15 +160,19 @@ class Predictor:
         frames_per_clip: int = 16,
         temperature: float = 1.0,
         threshold: float = 0.6,
+        action_threshold: float = 0.0,
+        resize: int | None = None,
         device: str | torch.device = "cpu",
         reader: Callable[[Path, int, int], torch.Tensor] = read_window,
     ):
         self.device = torch.device(device)
         self.model = model.to(self.device).eval()
         self.size = size
+        self.resize = resize
         self.idx = frame_indices(0, ONCE + SONRA, frames_per_clip)
         self.temperature = float(temperature)
         self.threshold = float(threshold)
+        self.action_threshold = float(action_threshold)
         self.reader = reader
 
     @classmethod
@@ -143,23 +188,25 @@ class Predictor:
 
         ``quantize``: doğrusal katmanları int8'e çevirir (dinamik nicemleme). Hızı
         artırabilir, doğruluğu biraz düşürebilir; kullanmadan önce testte ölçülmeli.
-        Kontrol noktasında ``temperature`` varsa (kalibrasyon, #12) kullanılır.
+        Kontrol noktasında ``temperature``, ``threshold`` ve ``action_threshold`` varsa
+        (``uncertainty.kalibre``) kullanılır. Dönüştürülmüş VARS ağırlıkları da
+        (``models.vars_orijinal``) aynı yolla yüklenir.
         """
-        from faul_analizi.models.vars_baseline import build_model
+        from faul_analizi.models.vars_baseline import load_checkpoint
 
         if threads:
             torch.set_num_threads(threads)
-        state = torch.load(path, map_location="cpu", weights_only=False)
-        cfg = dict(state.get("config", {}))
-        cfg["model"] = {**cfg.get("model", {}), "pretrained": False}
-        model = build_model(cfg)
-        model.load_state_dict(state["model"])
+        model, cfg, state = load_checkpoint(path, "cpu")
         if quantize:
             model = quantize_linear(model)
         data = cfg.get("data", {})
         kwargs.setdefault("size", data.get("size", 224))
         kwargs.setdefault("frames_per_clip", data.get("frames_per_clip", 16))
+        kwargs.setdefault("resize", data.get("resize"))
         kwargs.setdefault("temperature", state.get("temperature", 1.0))
+        for key in ("threshold", "action_threshold"):
+            if key in state:
+                kwargs.setdefault(key, state[key])
         return cls(model, **kwargs)
 
     def load_clips(
@@ -172,7 +219,7 @@ class Predictor:
             t0 = time.perf_counter()
             frames = self.reader(Path(path), contact - ONCE, contact + SONRA)
             t1 = time.perf_counter()
-            clips.append(preprocess_clip(frames, self.idx, self.size))
+            clips.append(preprocess_clip(frames, self.idx, self.size, resize=self.resize))
             t_read += t1 - t0
             t_prep += time.perf_counter() - t1
         return torch.stack(clips), {"okuma": t_read, "onisleme": t_prep}
@@ -190,11 +237,14 @@ class Predictor:
         paths: Sequence[str | Path],
         contact_frames: Sequence[int] | int = 75,
         fps: float | None = 25.0,
+        *,
+        elle_oynama: bool = False,
     ) -> Tahmin:
         """1–4 açının videosundan karar önerisi üretir.
 
         ``contact_frames``: her açı için temas karesi (uygulamada T işareti); tek sayı
-        verilirse tüm açılara uygulanır.
+        verilirse tüm açılara uygulanır. ``elle_oynama``: kullanıcı pozisyonu elle oynama
+        olarak işaretlediyse sonuç "inceleme gerekli + Kural 12.1" olur.
         """
         if not 1 <= len(paths) <= MAX_VIEWS:
             raise ValueError(f"1 ile {MAX_VIEWS} arasında açı gerekir, {len(paths)} verildi.")
@@ -210,6 +260,8 @@ class Predictor:
             offence_probs=dict(zip(VARS_CLASSES, off.tolist(), strict=True)),
             action_probs=dict(zip(VARS_ACTIONS, act.tolist(), strict=True)),
             esik=self.threshold,
+            tur_esik=self.action_threshold,
+            elle_oynama=elle_oynama,
             sureler={k: round(v, 3) for k, v in sureler.items()},
             temas_sn=contact_frames[0] / fps if fps else None,
         )
