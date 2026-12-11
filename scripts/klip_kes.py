@@ -38,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cozunurluk", default="720p", choices=["720p", "224p"])
     args = p.parse_args(argv)
 
+    from dotenv import load_dotenv
+
+    load_dotenv()  # HF_TOKEN (.env)
     rows = sn.csv_oku(args.aday)
     if not 1 <= args.satir <= len(rows):
         print(f"Satır 1 ile {len(rows)} arasında olmalı.", file=sys.stderr)
@@ -60,6 +63,15 @@ def main(argv: list[str] | None = None) -> int:
         )
     except (FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
+        return 1
+    except PermissionError as e:
+        print(
+            "Hugging Face video indirmeyi reddetti. SoccerNet/SoccerNet_raw_HQ sayfasından "
+            "erişim iste (https://huggingface.co/datasets/SoccerNet/SoccerNet_raw_HQ), "
+            "onaylanınca .env'deki HF_TOKEN ya da `hf auth login` ile tekrar dene.\n"
+            f"Ayrıntı: {e}",
+            file=sys.stderr,
+        )
         return 1
     for y in yazilan:
         print(f"Yazıldı: {y}")

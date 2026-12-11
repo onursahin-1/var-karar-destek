@@ -149,3 +149,12 @@ def test_klip_kes_video_yoksa_anlasilir_hata(tmp_path):
     with pytest.raises(FileNotFoundError, match="--indir"):
         sn.satir_kes(row, tmp_path)
     assert sn.klip_adi(1, 406_077, 1) == "1_06-46_aci1.mp4"
+
+
+def test_yari_damgalardan_cikarilir():
+    olaylar = [
+        sn.MVFoulOlay(MAC, "train", 401_000, None),  # 2. yarıdaki faule 1 sn
+        sn.MVFoulOlay(MAC, "train", 700_000, None),  # yakında damga yok
+    ]
+    assert sn.yari_cikar(olaylar, _etiketler()) == 1
+    assert [o.yari for o in olaylar] == [2, None]

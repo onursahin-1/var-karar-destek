@@ -123,6 +123,37 @@ def mvfoul_oku(mvfoul_root: Path) -> list[MVFoulOlay]:
     return olaylar
 
 
+def yari_cikar(
+    olaylar: list[MVFoulOlay],
+    etiketler: Mapping[str, Mapping[str, Any]],
+    pencere_ms: int = 3000,
+) -> int:
+    """MVFoul'da yarı bilgisi yok; olayın yarısını SoccerNet-v2 damgalarından çıkarır.
+
+    MVFoul olayları SoccerNet-v2 faul damgalarından üretildi. Canlı yayın klibinin zamanına
+    ±``pencere_ms`` içinde faul/kart damgası yalnızca bir yarıda varsa yarı odur. Döndürür:
+    yarısı bulunan olay sayısı (yerinde günceller).
+    """
+    hedef = {"Foul", "Yellow card", "Red card", "Yellow->red card", "Penalty", "Direct free-kick"}
+    konumlar: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    for mac, data in etiketler.items():
+        for a in data.get("annotations", []):
+            if a.get("label") in hedef:
+                try:
+                    konumlar[mac].append(_yari_konum(a))
+                except (KeyError, ValueError):
+                    continue
+    bulunan = 0
+    for o in olaylar:
+        if o.yari is not None or o.konum_ms is None:
+            continue
+        yarilar = {y for y, t in konumlar.get(o.mac, []) if abs(t - o.konum_ms) <= pencere_ms}
+        if len(yarilar) == 1:
+            o.yari = yarilar.pop()
+            bulunan += 1
+    return bulunan
+
+
 class MVFoulDizini:
     """Maç → bölüm ve maç → olay zamanları."""
 

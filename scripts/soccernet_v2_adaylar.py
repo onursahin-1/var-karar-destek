@@ -42,6 +42,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--indir", action="store_true", help="eksik etiket dosyalarını indir")
     args = p.parse_args(argv)
 
+    from dotenv import load_dotenv
+
+    load_dotenv()  # HF_TOKEN
     if args.indir:
         print(f"Etiketler indiriliyor → {args.etiketler}")
         sn.etiketleri_indir(args.etiketler, ("Labels-v2.json", "Labels-cameras.json"))
@@ -58,11 +61,13 @@ def main(argv: list[str] | None = None) -> int:
     mvfoul = None
     olaylar = sn.mvfoul_oku(args.mvfoul_root)
     if olaylar:
+        cikarilan = sn.yari_cikar(olaylar, etiketler)
         mvfoul = sn.MVFoulDizini(olaylar, int(args.yakin_sn * 1000))
         yarili = sum(o.yari is not None for o in olaylar)
         print(
-            f"MVFoul: {len(olaylar)} olay, {len(mvfoul.split)} maç "
-            f"(yarısı bilinen olay: {yarili}; bilinmeyenlerde iki yarıya da bakılır)"
+            f"MVFoul: {len(olaylar)} olay, {len(mvfoul.split)} maç; yarısı bilinen olay: "
+            f"{yarili} (damgalardan çıkarılan: {cikarilan}). Bilinmeyenlerde iki yarıya da "
+            "bakılır."
         )
     else:
         print(f"MVFoul ek açıklamaları bulunamadı ({args.mvfoul_root}); mvfoul_* boş kalacak.")
