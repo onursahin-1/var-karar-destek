@@ -236,3 +236,11 @@ def test_ayni_klipten_iki_pozisyon_ayri_kayit(tmp_path):
     olay.upsert_event(ev1, out)
     olay.upsert_event(ev2, out)
     assert len(olay.read_events(out)) == 2
+
+
+def test_ayni_saniyede_iki_internet_pozisyonu_ayri(tmp_path):
+    d = _draft(tmp_path)
+    ev1 = olay.build_event(d, tmp_path / "data", now=NOW)
+    d.views[0].mark("T", 9000)
+    ev2 = olay.build_event(d, tmp_path / "data", now=NOW)
+    assert ev1["event_id"] != ev2["event_id"]

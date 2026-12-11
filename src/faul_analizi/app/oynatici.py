@@ -417,13 +417,24 @@ class Inceleme(QMainWindow):
         else:
             self.play()
 
+    def _linked(self) -> bool:
+        """Açılar yalnızca temasa hizalıyken (en az iki T) birlikte hareket eder.
+
+        Hizalama kapalıyken her açı bağımsızdır: tek videodan iki açı (canlı +
+        tekrar) işaretlenirken birinde gezinmek diğerini kaydırmaz.
+        """
+        return (
+            self.align.isChecked() and sum(p.marks.contact_ms is not None for p in self.panes) >= 2
+        )
+
     def play(self) -> None:
         if not self.panes:
             return
         self._sync_to_master()
-        for p in self.panes:
+        for p in self.panes if self._linked() else [self.master]:
             p.player.play()
-        self.sync_timer.start()
+        if self._linked():
+            self.sync_timer.start()
         self.b_play.setText("Duraklat")
 
     def pause(self) -> None:
@@ -447,17 +458,20 @@ class Inceleme(QMainWindow):
     def _seek_all(self, master_ms: int) -> None:
         if not self.panes:
             return
+        if not self._linked():
+            self.master.player.setPosition(max(0, int(master_ms)))
+            return
         positions = olay.synced_positions(int(master_ms), self.selected, self.offsets)
         for p, pos in zip(self.panes, positions, strict=True):
             p.player.setPosition(pos)
 
     def _sync_to_master(self) -> None:
-        if self.master:
+        if self.master and self._linked():
             self._seek_all(self.master.player.position())
 
     def _correct_drift(self) -> None:
         m = self.master
-        if not m:
+        if not m or not self._linked():
             return
         target = olay.synced_positions(m.player.position(), self.selected, self.offsets)
         for p, pos in zip(self.panes, target, strict=True):
@@ -571,8 +585,11 @@ class Inceleme(QMainWindow):
         self.settings.setValue("annotator", self.e_annotator.text())
         self.settings.setValue("labels_file", str(out))
         self.settings.setValue("source", source)
-        # Yeni kayıttan sonra düzenleme moduna geçilmez: aynı videoda sıradaki pozisyon
-        # yeni satır olur. Ctrl+E ile açılan olay ise kaydedildikten sonra da düzenlenir.
+        # Yeni kayıttan sonra düzenleme moduna geçilmez ve işaretler temizlenir: aynı
+        # videodaki sıradaki pozisyon temiz başlar ve yeni satır olur. Ctrl+E ile
+        # açılan olay ise kaydedildikten sonra da düzenlenebilir.
+        if self.editing_id is None:
+            self._clear_marks()
         self._update_count()
         where = {
             "train": "eğitim",
@@ -585,9 +602,17 @@ class Inceleme(QMainWindow):
             note = " (maç MVFoul'da bu bölümde olduğu için)"
         self.statusBar().showMessage(
             f"{'Güncellendi' if updated else 'Kaydedildi'}: {event['event_id']} → "
-            f"{where.get(split, split)}{note} · {out}",
+            f"{where.get(split, split)}{note} · {out}"
+            + ("" if updated else " · işaretler temizlendi, sıradaki pozisyonu işaretleyin"),
             10000,
         )
+
+    def _clear_marks(self) -> None:
+        self.align.setChecked(False)
+        for p in self.panes:
+            p.marks.start_ms = p.marks.contact_ms = p.marks.end_ms = None
+            p.refresh()
+        self._recompute_offsets()
 
     def open_saved(self) -> None:
         out = Path(self.e_out.text().strip() or olay.default_labels_file())

@@ -247,12 +247,16 @@ def build_event(
     if group_id:
         group = group_id
     if event_id is None:
-        if source == "soccernet_v2" and draft.views:
-            v0 = draft.views[0]
-            temas = v0.frame(v0.contact_ms)  # aynı klipte birden çok pozisyon olabilir
+        # Temas karesi kimliğe girer: aynı videoda birden çok pozisyon olabilir
+        v0 = draft.views[0] if draft.views else None
+        temas = v0.frame(v0.contact_ms) if v0 else None
+        if source == "soccernet_v2" and v0:
             event_id = f"{group}_{slugify(v0.path.stem)}_{temas}"
         else:
-            event_id = f"{group}_{slugify(info.get('minute', ''))}_{now.strftime('%Y%m%d%H%M%S')}"
+            parcalar = [group, slugify(info.get("minute", ""))]
+            if temas is not None:
+                parcalar.append(f"k{temas}")
+            event_id = "_".join(parcalar + [now.strftime("%Y%m%d%H%M%S")])
 
     views = []
     for i, v in enumerate(draft.views[:MAX_VIEWS]):
