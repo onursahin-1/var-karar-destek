@@ -7,6 +7,7 @@ Kısayollar:
     B / T / S     seçili açıda başlangıç / temas / son işaretle
     H             temas anına hizalamayı aç / kapat
     Ctrl+O        video aç   ·   Ctrl+S  kaydet   ·   Ctrl+N  yeni pozisyon
+    Ctrl+E        kayıtlı olayı aç ve düzenle
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
+    QInputDialog,
     QLabel,
     QLineEdit,
     QMainWindow,
@@ -120,6 +122,8 @@ class Inceleme(QMainWindow):
         self.selected = 0
         self.offsets: list[int] = []
         self._slider_dragging = False
+        self.editing_id: str | None = None  # düzenlenen kayıtlı olay
+        self._mvfoul_splits: dict[str, str] = {}
 
         self.grid_host = QWidget()
         self.grid = QGridLayout(self.grid_host)
@@ -217,6 +221,19 @@ class Inceleme(QMainWindow):
 
         kaynak = QGroupBox("Kaynak (video depoya girmez)")
         f2 = QFormLayout(kaynak)
+        self.c_source = QComboBox()
+        for tr, value in olay.SOURCE_TR.items():
+            self.c_source.addItem(tr, value)
+        self._set_combo(self.c_source, self.settings.value("source", "soccernet_v2", str))
+        self.c_split = QComboBox()
+        for tr, value in olay.SPLIT_TR.items():
+            self.c_split.addItem(tr, value)
+        self.c_split.setToolTip(
+            "Eklenen veri varsayılan olarak eğitime girer. SoccerNet-v2 maçı MVFoul'da "
+            "başka bir bölümdeyse o bölüm kullanılır (sızıntı olmasın diye)."
+        )
+        f2.addRow("Veri kaynağı", self.c_source)
+        f2.addRow("Kullanım", self.c_split)
         self.e_match = QLineEdit(placeholderText="Galatasaray - Fenerbahçe")
         self.e_comp = QLineEdit(placeholderText="Süper Lig 2025-26")
         self.e_date = QLineEdit(placeholderText="2026-03-14")
@@ -239,6 +256,10 @@ class Inceleme(QMainWindow):
         self.e_notes.setPlaceholderText("Kural maddesi, tartışmalı noktalar…")
         self.e_notes.setMaximumHeight(90)
         default_out = self.settings.value("labels_file", str(olay.default_labels_file()), str)
+        if (
+            Path(default_out).name == "internet_pozisyonlar.jsonl"
+        ):  # eski dosya ek_olaylar'a taşındı
+            default_out = str(olay.default_labels_file())
         self.e_out = QLineEdit(default_out)
         b_out = QPushButton("…")
         b_out.setFixedWidth(30)
@@ -255,13 +276,25 @@ class Inceleme(QMainWindow):
         b_save.clicked.connect(self.save)
         b_new = QPushButton("Yeni pozisyon (Ctrl+N)")
         b_new.clicked.connect(self.new_event)
+        b_open = QPushButton("Kayıtlı olayı aç / düzenle (Ctrl+E)")
+        b_open.clicked.connect(self.open_saved)
+        self.edit_label = QLabel()
+        self.edit_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.edit_label.setWordWrap(True)
         v.addWidget(b_save)
         v.addWidget(b_new)
+        v.addWidget(b_open)
+        v.addWidget(self.edit_label)
         self.count_label = QLabel()
         v.addWidget(self.count_label)
         v.addStretch(1)
         self._update_count()
         return panel
+
+    @staticmethod
+    def _set_combo(combo: QComboBox, value) -> None:
+        i = combo.findData(value)
+        combo.setCurrentIndex(max(0, i))
 
     @staticmethod
     def _combo(mapping: dict[str, str]) -> QComboBox:
@@ -288,6 +321,7 @@ class Inceleme(QMainWindow):
         sc(QKeySequence.StandardKey.Open, self.open_videos)
         sc(QKeySequence.StandardKey.Save, self.save)
         sc(QKeySequence.StandardKey.New, self.new_event)
+        sc("Ctrl+E", self.open_saved)
 
     # ---------- video ----------
     def open_videos(self) -> None:
@@ -297,6 +331,7 @@ class Inceleme(QMainWindow):
         )
         if not files:
             return
+        self._set_editing(None)
         paths = [Path(p) for p in files]
         if len(paths) == 1:
             siblings = olay.sibling_angles(paths[0])
@@ -487,25 +522,119 @@ class Inceleme(QMainWindow):
             annotator=self.e_annotator.text(),
         )
 
+    def _mvfoul(self) -> dict[str, str]:
+        if not self._mvfoul_splits:  # veri sonradan dönüştürülmüş olabilir
+            self._mvfoul_splits = olay.load_mvfoul_splits(olay.default_mvfoul_dir())
+        return self._mvfoul_splits
+
+    def _set_editing(self, event_id: str | None) -> None:
+        self.editing_id = event_id
+        self.edit_label.setText(f"Düzenleniyor: {event_id}" if event_id else "")
+
     def save(self) -> None:
         draft = self._draft()
         problems = olay.check_draft(draft)
         if problems:
             QMessageBox.warning(self, "Eksik bilgi", "\n".join(problems))
             return
-        event = olay.build_event(draft, olay.default_data_dir())
+        source = self.c_source.currentData()
+        data_dir = olay.default_data_dir()
         out = Path(self.e_out.text().strip() or olay.default_labels_file())
         try:
-            olay.append_event(event, out)
+            mvfoul = self._mvfoul() if source == "soccernet_v2" else None
+            group, split = olay.resolve_source(
+                source, draft.views, data_dir, mvfoul, self.c_split.currentData()
+            )
+            event = olay.build_event(
+                draft,
+                data_dir,
+                source=source,
+                split=split,
+                group_id=group,
+                event_id=self.editing_id,
+            )
+            conflict = olay.split_conflict(event, olay.read_events(out))
+            if conflict:
+                raise ValueError(conflict)
+            updated = olay.upsert_event(event, out)
         except (OSError, ValueError) as exc:
             QMessageBox.critical(self, "Kaydedilemedi", str(exc))
             return
         self.settings.setValue("annotator", self.e_annotator.text())
         self.settings.setValue("labels_file", str(out))
+        self.settings.setValue("source", source)
+        self._set_editing(event["event_id"])
         self._update_count()
-        self.statusBar().showMessage(f"Kaydedildi: {event['event_id']} → {out}", 8000)
+        where = {
+            "train": "eğitim",
+            "val": "doğrulama",
+            "test": "test",
+            "independent": "bağımsız test",
+        }
+        note = ""
+        if split != self.c_split.currentData():
+            note = " (maç MVFoul'da bu bölümde olduğu için)"
+        self.statusBar().showMessage(
+            f"{'Güncellendi' if updated else 'Kaydedildi'}: {event['event_id']} → "
+            f"{where.get(split, split)}{note} · {out}",
+            10000,
+        )
+
+    def open_saved(self) -> None:
+        out = Path(self.e_out.text().strip() or olay.default_labels_file())
+        try:
+            events = olay.read_events(out)
+        except (OSError, ValueError) as exc:
+            QMessageBox.critical(self, "Okunamadı", str(exc))
+            return
+        if not events:
+            self.statusBar().showMessage(f"{out} içinde kayıtlı olay yok.", 5000)
+            return
+        titles = [olay.event_title(e) for e in events]
+        choice, ok = QInputDialog.getItem(
+            self, "Kayıtlı olayı aç", "Düzenlenecek olay:", titles, len(titles) - 1, False
+        )
+        if not ok:
+            return
+        event = events[titles.index(choice)]
+        draft = olay.event_to_draft(event, olay.default_data_dir())
+        missing = [str(v.path) for v in draft.views if not v.path.exists()]
+        if missing:
+            QMessageBox.warning(
+                self,
+                "Video bulunamadı",
+                "Bu olayın videoları bilgisayarınızda yok:\n" + "\n".join(missing),
+            )
+            return
+        self.load_videos([v.path for v in draft.views])
+        for pane, saved in zip(self.panes, draft.views, strict=False):
+            pane.marks.fps = saved.fps
+            pane.marks.start_ms = saved.start_ms
+            pane.marks.contact_ms = saved.contact_ms
+            pane.marks.end_ms = saved.end_ms
+            pane.refresh()
+        self._recompute_offsets()
+        self._set_combo(self.c_offence, draft.offence)
+        self._set_combo(self.c_action, draft.action)
+        self._set_combo(self.c_severity, draft.severity)
+        self._set_combo(self.c_source, event.get("source"))
+        self._set_combo(
+            self.c_split, "independent" if event.get("split") == "independent" else "train"
+        )
+        info = draft.source_info
+        self.e_match.setText(info.get("match", ""))
+        self.e_comp.setText(info.get("competition", ""))
+        self.e_date.setText(info.get("date", ""))
+        self.e_minute.setText(info.get("minute", ""))
+        self.e_url.setText(info.get("url", ""))
+        self.e_notes.setPlainText(draft.notes)
+        if draft.annotator:
+            self.e_annotator.setText(draft.annotator)
+        self._set_editing(event["event_id"])
+        self.statusBar().showMessage("Kayıtlı olay açıldı. Düzeltip Ctrl+S ile kaydedin.", 6000)
 
     def new_event(self) -> None:
+        self._set_editing(None)
         self._clear_panes()
         self.placeholder.show()
         for c in (self.c_offence, self.c_action, self.c_severity):

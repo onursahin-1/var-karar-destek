@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -110,3 +111,114 @@ def test_sibling_angles(tmp_path):
     other = tmp_path / "baska.mp4"
     other.write_bytes(b"")
     assert olay.sibling_angles(other) == [other]
+
+
+# ---------- veri ekleme (#14) ----------
+
+
+def _sn_draft(
+    data_dir: Path, game: str = "england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley"
+):
+    clip = data_dir / olay.SOCCERNET_V2_DIR / game / "1_12-34.mp4"
+    v = olay.ViewMarks(path=clip, fps=25)
+    v.mark("T", 3000)
+    return olay.EventDraft(views=[v], offence="offence", action="high_leg", severity="red")
+
+
+def test_varsayilan_etiket_dosyasi_ortak():
+    assert olay.default_labels_file().as_posix() == "labels/ek_olaylar.jsonl"
+
+
+def test_elle_oynama_handball_alanini_yazar(tmp_path):
+    d = _draft(tmp_path)
+    d.action = "handball"
+    ev = olay.build_event(d, tmp_path / "data", now=NOW)
+    assert ev["label"]["handball"] is True
+    assert validate_event(ev) == []
+    d.action = "tackling"
+    assert "handball" not in olay.build_event(d, tmp_path / "data", now=NOW)["label"]
+
+
+def test_soccernet_mac_yolu_ve_grup_mvfoul_ile_ayni(tmp_path):
+    from faul_analizi.data.convert_mvfoul import _slug
+
+    data = tmp_path / "data"
+    d = _sn_draft(data)
+    game = olay.soccernet_game(d.views[0].path, data)
+    assert game == "england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley"
+    # MVFoul UrlLocal ters bölü işaretli gelir; grup aynı olmalı
+    url_local = "england_epl\\2014-2015\\2015-02-21 - 18-00 Chelsea 1 - 1 Burnley"
+    assert olay.mvfoul_group_id(game) == f"mvfoul_game_{_slug(url_local)}"
+    assert olay.soccernet_game(tmp_path / "baska" / "x.mp4", data) is None
+
+
+def test_kaynaga_gore_bolum(tmp_path):
+    data = tmp_path / "data"
+    d = _sn_draft(data)
+    grup = olay.mvfoul_group_id(olay.soccernet_game(d.views[0].path, data))
+    # TFF / ekip: varsayılan eğitim, istenirse bağımsız test
+    assert olay.resolve_source("internet", d.views, data, None) == (None, "train")
+    assert olay.resolve_source("team", d.views, data, None, "independent") == (None, "independent")
+    # SoccerNet-v2: maç MVFoul'da yoksa eğitim, varsa maçın bölümü
+    assert olay.resolve_source("soccernet_v2", d.views, data, {"baska": "val"}) == (grup, "train")
+    assert olay.resolve_source("soccernet_v2", d.views, data, {grup: "test"}) == (grup, "test")
+
+
+def test_soccernet_hatalari(tmp_path):
+    data = tmp_path / "data"
+    d = _sn_draft(data)
+    with pytest.raises(ValueError, match="MVFoul verisi"):
+        olay.resolve_source("soccernet_v2", d.views, data, {})
+    disarida = [olay.ViewMarks(path=tmp_path / "x.mp4")]
+    with pytest.raises(ValueError, match="soccernet_v2"):
+        olay.resolve_source("soccernet_v2", disarida, data, {"g": "train"})
+    iki_mac = d.views + _sn_draft(data, game="a/b/baska mac").views
+    with pytest.raises(ValueError, match="farklı maç"):
+        olay.resolve_source("soccernet_v2", iki_mac, data, {"g": "train"})
+
+
+def test_mvfoul_bolumleri_okunur(tmp_path):
+    mv = tmp_path / "mvfoul"
+    mv.mkdir()
+    (mv / "val.jsonl").write_text(
+        json.dumps({"group_id": "mvfoul_game_a", "split": "val"}) + "\n", encoding="utf-8"
+    )
+    assert olay.load_mvfoul_splits(mv) == {"mvfoul_game_a": "val"}
+
+
+def test_soccernet_kimligi_klipten_ve_guncelleme(tmp_path):
+    data = tmp_path / "data"
+    out = tmp_path / "labels" / "ek_olaylar.jsonl"
+    d = _sn_draft(data)
+    grup, bolum = olay.resolve_source("soccernet_v2", d.views, data, {"x": "train"})
+    ev = olay.build_event(d, data, source="soccernet_v2", split=bolum, group_id=grup, now=NOW)
+    assert ev["event_id"] == f"{grup}_1_12_34"
+    assert ev["views"][0]["path"].startswith("soccernet_v2/england_epl/")
+    assert olay.upsert_event(ev, out) is False  # eklendi
+    diger = olay.build_event(_draft(tmp_path), data, now=NOW)
+    olay.upsert_event(diger, out)
+    d.severity = "yellow"
+    ev2 = olay.build_event(d, data, source="soccernet_v2", split=bolum, group_id=grup, now=NOW)
+    assert olay.upsert_event(ev2, out) is True  # aynı satır güncellendi
+    kayitlar = olay.read_events(out)
+    assert [e["event_id"] for e in kayitlar] == [ev["event_id"], diger["event_id"]]
+    assert kayitlar[0]["label"]["severity"] == "yellow"
+
+
+def test_kayitli_olay_taslaga_doner(tmp_path):
+    data = tmp_path / "data"
+    ev = olay.build_event(_draft(tmp_path), data, now=NOW)
+    d = olay.event_to_draft(ev, data)
+    assert d.views[0].path == data / "internet" / "gs_fb_67_a.mp4"
+    assert d.views[0].contact_ms == 3000 and d.views[1].contact_ms == 5200
+    again = olay.build_event(d, data, event_id=ev["event_id"], group_id=ev["group_id"], now=NOW)
+    assert again == ev
+    assert ev["event_id"] in olay.event_title(ev)
+
+
+def test_ayni_mac_farkli_bolum_uyarisi(tmp_path):
+    a = {"event_id": "a", "group_id": "g", "split": "train"}
+    b = {"event_id": "b", "group_id": "g", "split": "independent"}
+    assert olay.split_conflict(b, [a]) is not None
+    assert olay.split_conflict({**b, "split": "train"}, [a]) is None
+    assert olay.split_conflict(a, [a]) is None
