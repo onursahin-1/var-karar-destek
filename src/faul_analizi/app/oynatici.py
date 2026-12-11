@@ -376,7 +376,15 @@ class Inceleme(QMainWindow):
         self._apply_speed()
         self.select(0)
         self._recompute_offsets()
+        self._guess_source(paths[0])
         self.statusBar().showMessage(f"{len(paths)} açı yüklendi. Temas anını T ile işaretleyin.")
+
+    def _guess_source(self, path: Path) -> None:
+        """Klip soccernet_v2/ altındaysa kaynağı SoccerNet-v2 yapar, değilse internet."""
+        if olay.soccernet_game(path, olay.default_data_dir()):
+            self._set_combo(self.c_source, "soccernet_v2")
+        elif self.c_source.currentData() == "soccernet_v2":
+            self._set_combo(self.c_source, "internet")
 
     def _clear_panes(self) -> None:
         self.pause()

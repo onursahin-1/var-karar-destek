@@ -194,7 +194,8 @@ def resolve_source(
     if None in games:
         raise ValueError(
             f"SoccerNet-v2 klipleri '{SOCCERNET_V2_DIR}/<maç>/' klasöründe olmalı "
-            f"(DATA_DIR altında). Klibi oraya taşıyın."
+            f"(DATA_DIR altında). Klip SoccerNet-v2'den değilse 'Veri kaynağı'nı "
+            f"'TFF / internet' ya da 'Ekip çekimi' yapın."
         )
     if len(games) > 1:
         raise ValueError("Açılar farklı maçlardan geliyor; aynı pozisyonun açılarını açın.")
