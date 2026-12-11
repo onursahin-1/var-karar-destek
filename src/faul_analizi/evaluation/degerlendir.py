@@ -183,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     model = model.to(device).eval()
     veri, olaylar = default_paths(args.veri, args.olaylar)
     ks = args.aci_sayilari
-    en_az = args.en_az_aci or max(1, *[k for k in ks if k])
+    en_az = args.en_az_aci or max([1, *[k for k in ks if k]])
 
     sonuc: dict[str, Any] = {
         "checkpoint": str(args.checkpoint),

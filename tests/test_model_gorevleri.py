@@ -245,6 +245,12 @@ def test_degerlendir_aci_karsilastirma(veri):
     assert max(t["n_views"] for t in out["tahminler"]["tümü"]) == 4
     assert "| tümü |" in rapor.read_text(encoding="utf-8")
 
+    # yalnızca tüm açılar (0): --en-az-aci verilmeden çalışmalı
+    args = ["--checkpoint", str(ck), "--veri", str(root), "--olaylar", str(ev), "--cihaz", "cpu"]
+    assert de.main(args + ["--aci-sayilari", "0", "--num-workers", "0"]) == 0
+    out = json.loads((root / "out" / "degerlendirme_test.json").read_text(encoding="utf-8"))
+    assert out["en_az_aci"] == 1 and out["aci"]["tümü"]["n"] == 6
+
 
 def test_kalibre_fonksiyonu_asiri_guveni_duzeltir():
     from faul_analizi.uncertainty import kalibre as ka
