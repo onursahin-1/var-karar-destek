@@ -8,6 +8,7 @@ data:
   root: ${DATA_DIR}
   events: ${DATA_DIR}/processed/mvfoul
   subset: mudahale                     # alt_kumeler/mudahale_{train,val,test}.jsonl
+  extra_events: [labels/ek_olaylar.jsonl]  # MVFoul'un üstüne eklenenler (#39); independent girmez
   num_views: 2
   max_views: 4
   frames_per_clip: 16
@@ -29,6 +30,8 @@ train:
   weight_decay: 1.0e-3
   warmup_steps: 100
   class_weights: true                  # tür başlığında yalnızca 2 sınıf dolu; boş sınıflar 0 ağırlık
+  sampler: none                        # none | balanced (#40; açılırsa class_weights: false önerilir)
+  sampler_power: 0.5
   amp: true
   num_workers: 4
   device: auto

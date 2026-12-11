@@ -146,6 +146,33 @@ def preprocess_clip(
     return (x - mean) / std
 
 
+def extra_view_ok(view: dict[str, Any]) -> bool:
+    """Ek olayın açısı kullanılabilir mi: temas karesi işaretlenmiş olmalı."""
+    return view.get("contact_frame") is not None
+
+
+def read_extra_events(paths: Sequence[Path], split: str) -> list[dict[str, Any]]:
+    """Ek olay dosyalarından (ör. ``labels/ek_olaylar.jsonl``) bu bölümün olayları.
+
+    ``split: independent`` olaylar hiçbir zaman eğitime girmez. Temas karesi olmayan
+    açılar atılır; hiç açısı kalmayan olay atlanır. Dosya yoksa boş liste döner.
+    """
+    out = []
+    for path in paths:
+        path = Path(path)
+        if not path.exists():
+            continue
+        for ev in read_events(path):
+            if ev.get("split") in (None, "independent") or ev.get("split") != split:
+                continue
+            if ev.get("source") == "mvfoul":
+                continue
+            views = [v for v in ev.get("views", []) if extra_view_ok(v)]
+            if views:
+                out.append({**ev, "views": views, "_ek": True})
+    return out
+
+
 class MVFoulClips(Dataset):
     def __init__(
         self,
@@ -164,16 +191,21 @@ class MVFoulClips(Dataset):
         resize: int | None = None,
         limit: int | None = None,
         reader: Callable[[Path], torch.Tensor] = default_reader,
+        window_reader: Callable[[Path, int, int], torch.Tensor] = read_window,
+        extra_events: Sequence[dict[str, Any]] = (),
         seed: int = 0,
     ):
         """``min_views``: daha az açısı olan olaylar atlanır (açı sayısı karşılaştırması).
 
         ``pad_views``: değerlendirmede eksik açılar sıfırla doldurulup maskelenir; ``False``
         ise yalnızca gerçek açılar döner (batch 1 ile kullanılır).
+
+        ``extra_events``: MVFoul'un üstüne eklenen olaylar (``read_extra_events``). Bunların
+        videoları farklı uzunlukta ve kare hızında olabilir; her açıdan temas karesinin
+        çevresinde MVFoul'daki kadar süre (±0,48 sn) okunur.
         """
-        self.items = [
-            it for it in labelled(read_events(events_path)) if len(it[0]["views"]) >= min_views
-        ]
+        events = read_events(events_path) + list(extra_events)
+        self.items = [it for it in labelled(events) if len(it[0]["views"]) >= min_views]
         if limit:
             self.items = self.items[:limit]
         self.data_dir = Path(data_dir)
@@ -185,6 +217,9 @@ class MVFoulClips(Dataset):
         self.pad_views = pad_views
         self.resize = resize
         self.reader = reader
+        self.window_reader = window_reader
+        self.frames_per_clip = frames_per_clip
+        self.half_window_sec = (end_frame - start_frame) / 2 / 25.0
         self.rng = random.Random(seed)
 
     def __len__(self) -> int:
@@ -201,6 +236,18 @@ class MVFoulClips(Dataset):
             self.reader(path), self.idx, self.size, flip=flip, x0=x0, resize=self.resize
         )
 
+    def _extra_clip(self, view: dict[str, Any], flip: bool, x0: float) -> torch.Tensor:
+        fps = float(view.get("fps") or 25.0)
+        half = max(1, round(self.half_window_sec * fps))
+        c = int(view["contact_frame"])
+        start = max(0, c - half)
+        frames = self.window_reader(self.data_dir / view["path"], start, c + half)
+        idx = frame_indices(0, len(frames), self.frames_per_clip)
+        return preprocess_clip(frames, idx, self.size, flip=flip, x0=x0, resize=self.resize)
+
+    def extra_count(self) -> int:
+        return sum(1 for ev, _, _ in self.items if ev.get("_ek"))
+
     def __getitem__(self, i: int) -> dict[str, Any]:
         ev, off, act = self.items[i]
         views = ev["views"]
@@ -213,7 +260,10 @@ class MVFoulClips(Dataset):
             chosen = list(range(min(len(views), self.max_views)))
             flip, x0 = False, 0.5
             n_slots = self.max_views if self.pad_views else len(chosen)
-        clips = [self._clip(self.data_dir / views[j]["path"], flip, x0) for j in chosen]
+        if ev.get("_ek"):
+            clips = [self._extra_clip(views[j], flip, x0) for j in chosen]
+        else:
+            clips = [self._clip(self.data_dir / views[j]["path"], flip, x0) for j in chosen]
         mask = torch.zeros(n_slots, dtype=torch.bool)
         mask[: len(clips)] = True
         while len(clips) < n_slots:
