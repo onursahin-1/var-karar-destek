@@ -110,24 +110,35 @@ def preprocess_clip(
     *,
     flip: bool = False,
     x0: float = 0.5,
+    resize: int | None = None,
 ) -> torch.Tensor:
     """(T, H, W, C) uint8 kareleri model girdisine (C, T, size, size) çevirir.
 
-    Kısa kenar ``size`` olacak şekilde ölçekler, ``x0`` konumundan (0 sol, 0,5 orta,
-    1 sağ) kare kırpar, isteğe bağlı yatay çevirir ve Kinetics normalizasyonu uygular.
-    Eğitim ve çıkarım aynı fonksiyonu kullanır; böylece ikisi arasında fark oluşmaz.
+    Kısa kenar ``resize`` (verilmezse ``size``) olacak şekilde ölçekler, dikeyde ortadan,
+    yatayda ``x0`` konumundan (0 sol, 0,5 orta, 1 sağ) ``size`` × ``size`` kırpar, isteğe
+    bağlı yatay çevirir ve Kinetics normalizasyonu uygular. Eğitim ve çıkarım aynı
+    fonksiyonu kullanır; böylece ikisi arasında fark oluşmaz.
+
+    VARS'ın yayınlanmış ağırlıkları torchvision'ın MViT dönüşümüyle eğitildi: kısa kenar
+    256, ortadan 224 kırpma. O ağırlıklar için ``resize=256`` verilir.
     """
+    resize = resize or size
     idx = np.clip(idx, 0, len(frames) - 1)
     x = frames[idx].permute(3, 0, 1, 2).float() / 255.0  # C, T, H, W
     _, _, h, w = x.shape
-    if h != size:
-        new_w = max(size, round(w * size / h))
+    if min(h, w) != resize:
+        # torchvision ``resize`` ile aynı: uzun kenar aşağı yuvarlanır
+        if h <= w:
+            new_h, new_w = resize, int(resize * w / h)
+        else:
+            new_h, new_w = int(resize * h / w), resize
         x = torch.nn.functional.interpolate(
-            x, size=(size, new_w), mode="bilinear", align_corners=False
+            x, size=(new_h, new_w), mode="bilinear", align_corners=False
         )
-        w = new_w
+        h, w = new_h, new_w
+    top = (h - size) // 2
     left = int(round((w - size) * x0))
-    x = x[..., :size, left : left + size]
+    x = x[..., top : top + size, left : left + size]
     if flip:
         x = x.flip(-1)
     mean = torch.tensor(KINETICS_MEAN).view(3, 1, 1, 1)
@@ -148,11 +159,21 @@ class MVFoulClips(Dataset):
         size: int = 224,
         train_views: int = 2,
         max_views: int = 4,
+        min_views: int = 1,
+        pad_views: bool = True,
+        resize: int | None = None,
         limit: int | None = None,
         reader: Callable[[Path], torch.Tensor] = default_reader,
         seed: int = 0,
     ):
-        self.items = labelled(read_events(events_path))
+        """``min_views``: daha az açısı olan olaylar atlanır (açı sayısı karşılaştırması).
+
+        ``pad_views``: değerlendirmede eksik açılar sıfırla doldurulup maskelenir; ``False``
+        ise yalnızca gerçek açılar döner (batch 1 ile kullanılır).
+        """
+        self.items = [
+            it for it in labelled(read_events(events_path)) if len(it[0]["views"]) >= min_views
+        ]
         if limit:
             self.items = self.items[:limit]
         self.data_dir = Path(data_dir)
@@ -161,6 +182,8 @@ class MVFoulClips(Dataset):
         self.size = size
         self.train_views = train_views
         self.max_views = max_views
+        self.pad_views = pad_views
+        self.resize = resize
         self.reader = reader
         self.rng = random.Random(seed)
 
@@ -174,7 +197,9 @@ class MVFoulClips(Dataset):
         return np.bincount([a for _, _, a in self.items], minlength=len(VARS_ACTIONS)).tolist()
 
     def _clip(self, path: Path, flip: bool, x0: float) -> torch.Tensor:
-        return preprocess_clip(self.reader(path), self.idx, self.size, flip=flip, x0=x0)
+        return preprocess_clip(
+            self.reader(path), self.idx, self.size, flip=flip, x0=x0, resize=self.resize
+        )
 
     def __getitem__(self, i: int) -> dict[str, Any]:
         ev, off, act = self.items[i]
@@ -187,7 +212,7 @@ class MVFoulClips(Dataset):
         else:
             chosen = list(range(min(len(views), self.max_views)))
             flip, x0 = False, 0.5
-            n_slots = self.max_views
+            n_slots = self.max_views if self.pad_views else len(chosen)
         clips = [self._clip(self.data_dir / views[j]["path"], flip, x0) for j in chosen]
         mask = torch.zeros(n_slots, dtype=torch.bool)
         mask[: len(clips)] = True

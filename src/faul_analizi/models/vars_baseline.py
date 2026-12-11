@@ -11,6 +11,7 @@ torch yalnızca ``.[ml]`` ekstrasıyla kurulur; bu modül içe aktarıldığınd
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import torch
@@ -99,8 +100,30 @@ def build_backbone(name: str = "mvit_v2_s", pretrained: bool = True) -> nn.Modul
     return model
 
 
-def build_model(config: dict[str, Any]) -> VARSModel:
-    """Yapılandırmanın ``model`` bölümüne göre VARS temel modelini oluşturur."""
+def build_model(config: dict[str, Any]) -> nn.Module:
+    """Yapılandırmanın ``model`` bölümüne göre modeli oluşturur.
+
+    ``model.arch: vars_orijinal`` ise VARS'ın yayınlanmış ağırlıklarına uyan mimari
+    (``vars_orijinal.VARSOrijinal``), aksi hâlde bizim ``VARSModel``.
+    """
     cfg = config.get("model", config)
+    if cfg.get("arch") == "vars_orijinal":
+        from faul_analizi.models import vars_orijinal
+
+        return vars_orijinal.build(cfg)
     backbone = build_backbone(cfg.get("backbone", "mvit_v2_s"), cfg.get("pretrained", True))
     return VARSModel(backbone, pooling=cfg.get("pooling", "attention"))
+
+
+def load_checkpoint(path: str | Path, device: str | torch.device = "cpu"):
+    """``best.pt`` (veya dönüştürülmüş VARS) kontrol noktasını yükler.
+
+    Döndürür: ``(model, config, state)``. ``state`` içinde varsa kalibrasyon değerleri
+    (``temperature``, ``threshold``, ``action_threshold``) bulunur.
+    """
+    state = torch.load(path, map_location=device, weights_only=False)
+    cfg = dict(state.get("config", {}))
+    cfg["model"] = {**cfg.get("model", {}), "pretrained": False}
+    model = build_model(cfg)
+    model.load_state_dict(state["model"])
+    return model, cfg, state
