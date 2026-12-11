@@ -34,7 +34,11 @@ from typing import Any
 import numpy as np
 import yaml
 
+from faul_analizi.data.dagilim import VARS_CLASSES
 from faul_analizi.evaluation.metrics import balanced_accuracy, bootstrap_ci
+from faul_analizi.evaluation.sinif import sinif_raporu
+
+RED = VARS_CLASSES.index("offence_red")
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -85,10 +89,32 @@ def events_path(data_cfg: dict[str, Any], split: str) -> Path:
     return path
 
 
+def make_sampler(dataset, kind: str = "none", power: float = 0.5, seed: int = 0):
+    """Dengeli örnekleme (#40): az örnekli faul+kart sınıflarını (kırmızı kart) çoğaltır.
+
+    ``kind: balanced``: her örneğin ağırlığı ``1 / sınıf_sayısı ** power``. ``power=1`` tam
+    denge (27 kırmızı kart her epoch ~%25 olur, aşırı tekrar); ``0.5`` (varsayılan) daha
+    ılımlı. Örnekleme açıkken sınıf ağırlıklı kayıp iki kez düzeltmesin diye
+    ``class_weights: false`` önerilir. ``none``: karıştırma (eski davranış).
+    """
+    if kind in (None, "none"):
+        return None
+    if kind != "balanced":
+        raise ValueError(f"Bilinmeyen sampler: {kind}")
+    import torch
+    from torch.utils.data import WeightedRandomSampler
+
+    counts = np.asarray(dataset.offence_counts(), dtype=float)
+    per_class = np.where(counts > 0, 1.0 / np.maximum(counts, 1) ** power, 0.0)
+    weights = [per_class[o] for _, o, _ in dataset.items]
+    g = torch.Generator().manual_seed(seed)
+    return WeightedRandomSampler(weights, num_samples=len(weights), replacement=True, generator=g)
+
+
 def make_loaders(cfg: dict[str, Any], seed: int, limit: int | None):
     from torch.utils.data import DataLoader
 
-    from faul_analizi.data.video_dataset import MVFoulClips
+    from faul_analizi.data.video_dataset import MVFoulClips, read_extra_events
 
     d, t = cfg["data"], cfg["train"]
     common = {
@@ -102,15 +128,30 @@ def make_loaders(cfg: dict[str, Any], seed: int, limit: int | None):
         "resize": d.get("resize"),
         "limit": limit,
     }
+    extra = d.get("extra_events") or []
+    extra = [Path(x) for x in ([extra] if isinstance(extra, str) else extra)]
     sets = {
-        "train": MVFoulClips(events_path(d, "train"), train=True, seed=seed, **common),
-        "val": MVFoulClips(events_path(d, "val"), train=False, **common),
-        "test": MVFoulClips(events_path(d, "test"), train=False, **common),
+        split: MVFoulClips(
+            events_path(d, split),
+            train=split == "train",
+            extra_events=read_extra_events(extra, split),
+            **({"seed": seed} if split == "train" else {}),
+            **common,
+        )
+        for split in ("train", "val", "test")
     }
     nw = t.get("num_workers", 4)
+    sampler = make_sampler(
+        sets["train"], t.get("sampler", "none"), t.get("sampler_power", 0.5), seed
+    )
     loaders = {
         "train": DataLoader(
-            sets["train"], batch_size=t["batch_size"], shuffle=True, num_workers=nw, drop_last=True
+            sets["train"],
+            batch_size=t["batch_size"],
+            shuffle=sampler is None,
+            sampler=sampler,
+            num_workers=nw,
+            drop_last=True,
         ),
         "val": DataLoader(sets["val"], batch_size=t.get("eval_batch_size", 2), num_workers=nw),
         "test": DataLoader(sets["test"], batch_size=t.get("eval_batch_size", 2), num_workers=nw),
@@ -204,7 +245,8 @@ def train_one_seed(cfg: dict[str, Any], seed: int, out_dir: Path, *, smoke: bool
     history, best, best_epoch = [], -1.0, -1
     print(
         f"seed {seed} | cihaz {device} | eğitim {len(sets['train'])} / doğrulama "
-        f"{len(sets['val'])} / test {len(sets['test'])} örnek | {epochs} epoch",
+        f"{len(sets['val'])} / test {len(sets['test'])} örnek "
+        f"(ek: {sets['train'].extra_count()}) | {epochs} epoch",
         flush=True,
     )
     for epoch in range(epochs):
@@ -253,6 +295,8 @@ def train_one_seed(cfg: dict[str, Any], seed: int, out_dir: Path, *, smoke: bool
         "val_best": round(best, 4),
         "test": _summary(test),
         "test_ba_offence_ci95": [round(v, 4) for v in ci[1:]],
+        "test_kirmizi_kart": sinif_raporu(test["y_offence"], test["p_offence"], RED),
+        "ek_olay": {k: v.extra_count() for k, v in sets.items()},
         "history": history,
     }
     (out_dir / "metrics.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), "utf-8")

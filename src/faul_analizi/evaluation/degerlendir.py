@@ -29,7 +29,9 @@ from typing import Any
 
 import numpy as np
 
+from faul_analizi.data.dagilim import VARS_CLASSES
 from faul_analizi.evaluation.metrics import balanced_accuracy, bootstrap_ci
+from faul_analizi.evaluation.sinif import sinif_raporu
 
 #: Eğitimdeki ``val`` bölümü; MVFoul klasör adı ``valid`` olsa da JSONL adı ``val``.
 BOLUMLER = ("train", "val", "test")
@@ -100,6 +102,7 @@ def ozet(r: dict[str, Any]) -> dict[str, Any]:
         "ba_action": round(float(r["ba_action"]), 4),
         "leaderboard": round(float(r["leaderboard"]), 4),
         "ba_faul_ikili": round(float(ikili), 4),
+        "kirmizi_kart": sinif_raporu(y, p, VARS_CLASSES.index("offence_red")),
     }
 
 
@@ -150,6 +153,18 @@ def markdown(sonuc: dict[str, Any]) -> str:
             f"| {ad} | {m['n']} | {m['ba_offence_severity']:.3f} | {lo:.3f}–{hi:.3f} | "
             f"{m['ba_action']:.3f} | {m['leaderboard']:.3f} | {m['ba_faul_ikili']:.3f} |"
         )
+    satirlar += ["", "Kırmızı kart (ayrı rapor, #40):", ""]
+    satirlar += ["| Açı | n | Tahmin | Duyarlılık | %95 GA | Kesinlik | %95 GA |"]
+    satirlar += ["|---|---:|---:|---:|---|---:|---|"]
+
+    def fmt(v, ci):
+        return ("-", "-") if v is None else (f"{v:.3f}", f"{ci[0]:.3f}–{ci[1]:.3f}")
+
+    for ad, m in sonuc["aci"].items():
+        k = m["kirmizi_kart"]
+        d, dci = fmt(k["duyarlilik"], k["duyarlilik_ci95"])
+        ke, kci = fmt(k["kesinlik"], k["kesinlik_ci95"])
+        satirlar.append(f"| {ad} | {k['n']} | {k['tahmin_edilen']} | {d} | {dci} | {ke} | {kci} |")
     satirlar += [
         "",
         "BA: dengeli doğruluk. Lider tablosu: iki BA'nın ortalaması (SoccerNet MVFoul ölçütü).",
