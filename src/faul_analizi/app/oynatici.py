@@ -571,7 +571,8 @@ class Inceleme(QMainWindow):
         self.settings.setValue("annotator", self.e_annotator.text())
         self.settings.setValue("labels_file", str(out))
         self.settings.setValue("source", source)
-        self._set_editing(event["event_id"])
+        # Yeni kayıttan sonra düzenleme moduna geçilmez: aynı videoda sıradaki pozisyon
+        # yeni satır olur. Ctrl+E ile açılan olay ise kaydedildikten sonra da düzenlenir.
         self._update_count()
         where = {
             "train": "eğitim",

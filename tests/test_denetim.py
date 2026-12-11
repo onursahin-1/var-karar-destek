@@ -78,7 +78,8 @@ def test_depodaki_etiketler_gecerli():
     assert paths
     s = denetim.denetle(paths)
     assert s.basarili, dict(s.hatalar)
-    assert set(s.bolumler) == {"independent"}
+    # ek_olaylar.jsonl eğitime de girer (SoccerNet-v2 olayı maçının MVFoul bölümüne gider)
+    assert set(s.bolumler) <= {"independent", "train", "val", "test"}
 
 
 def test_cli(tmp_path):
