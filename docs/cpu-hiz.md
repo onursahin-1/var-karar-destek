@@ -38,6 +38,22 @@ Intel Core i7-13620H (10 çekirdek), torch 2.11.0+cu128, CPU'da, 3 açı, 5 öl�
 - 4 iş parçacıklı ölçümde ilk iki tekrar daha yavaştı (model ~2,9 sn), sonra 1,9 sn'de
   sabitlendi (ısınma etkisi). Uygulama açılışta bir ısınma çıkarımı yapmalı.
 
+## Meryem'in Mac'i: Apple M4 Pro (11 Aralık 2026)
+
+Apple M4 Pro (14 çekirdek: 10 performans + 4 verimlilik), 24 GB, macOS, torch 2.15.0, CPU'da (MPS kapalı),
+3 açı, 5 ölçümün ortancası:
+
+| Senaryo | Okuma | Ön işleme | Model | Toplam | Hedef |
+|---|---|---|---|---|---|
+| Gerçek MVFoul klipleri (test/action_2, temas 75) | 0,03 | 0,01 | 1,14 | **1,18 sn** | geçti |
+| 720p sentetik, 10 iş parçacığı | 0,29 | 0,07 | 1,10 | **1,46 sn** | geçti |
+| 1080p sentetik, 10 iş parçacığı | 0,65 | 0,11 | 1,12 | **1,88 sn** | geçti |
+| 720p sentetik, 4 iş parçacığı | 0,30 | 0,07 | 1,25 | **1,61 sn** | geçti |
+
+- Apple Silicon'da hedef rahat tutuyor; i7-13620H'ye göre (1,75 sn) yaklaşık %30 daha hızlı.
+- Model süresi 4 iş parçacığına düşünce yalnızca ~0,15 sn artıyor.
+- 1080p'deki fark yine video okumasından geliyor.
+
 ## İlk ölçüm: bulut sanal makinesi (28 Kasım 2026)
 
 4 çekirdekli x86_64 sanal makine, torch 2.15 (CPU), 3 açı, 3 ölçümün ortancası:
@@ -60,6 +76,6 @@ Sonuçlar:
 ## Sıradaki ölçümler
 
 - [x] onur'un bilgisayarı (i7-13620H) — asıl hedef donanım
-- [ ] Ekipteki bir Mac (Apple Silicon)
+- [x] Ekipteki bir Mac (Apple Silicon, M4 Pro)
 - [x] Gerçek MVFoul klipleriyle
 - [ ] Eğitilmiş modelle (`--checkpoint`) ve TFF klipleriyle
