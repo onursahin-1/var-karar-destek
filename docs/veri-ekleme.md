@@ -1,10 +1,13 @@
 # Veri ekleme rehberi
 
-Bu rehber, SoccerNet-MVFoul verisinin üstüne yeni pozisyon eklemek için herkesin aynı adımları izlemesini sağlar.
+Bu rehber, SoccerNet-MVFoul verisinin üstüne **eğitim için** yeni pozisyon eklemek amacıyla herkesin aynı adımları izlemesini sağlar.
 
 **Amaç:** Modelde az örneği olan konuları çoğaltmak. Her ekip üyesi bir konudan sorumludur, kendi pozisyonlarını ekler ve bir başkasının eklediklerini kontrol eder.
 
-> **Durum:** Bu rehberde ⏳ ile işaretli adımlar henüz hazır değildir; ilgili issue kapanınca kullanılabilir olur. ✅ ile işaretli adımlar bugün kullanılabilir.
+> **Durum:**
+> - ✅ Bugün kullanılabilir.
+> - 🔜 Uygulama güncellemesi (PR #53) birleşince kullanılabilir.
+> - ⏳ İlgili issue kapanınca kullanılabilir.
 
 ---
 
@@ -12,114 +15,133 @@ Bu rehber, SoccerNet-MVFoul verisinin üstüne yeni pozisyon eklemek için herke
 
 | Kişi | Konu | MVFoul'da (eğitim) | Nereden bulunur | Hedef | Kontrol eden |
 |---|---|---|---|---|---|
-| Onur Şahin | Kırmızı kart, ikinci sarıdan kırmızı | 27 | SoccerNet-v2 `Red card`, `Yellow->red card` | 40 | Onur Özcan |
-| Meryem | Elle oynama | 24 | SoccerNet-v2 `Penalty`, `Direct free-kick`. Elle oynama olanlar ayıklanır | 30–40 | Onur Şahin |
-| Onur Özcan | İtme, yüksek ayak, kendini atma | 88 / 103 / 28 | SoccerNet-v2 `Foul`. Bu türdekiler ayıklanır | 30 | Meryem |
-| Hepsi | Faul değil | 324 (7,7'ye 1 dengesizlik) | TFF VAR kayıtları (VAR'ın faulü iptal ettiği pozisyonlar), ekip çekimi | 20–30 | Çapraz |
+| Onur Şahin | Kırmızı kart, ikinci sarıdan kırmızı | 27 | SoccerNet-v2 `Red card` ve `Yellow->red card` damgaları | 40 | Onur Özcan |
+| Meryem | Elle oynama | 24 | SoccerNet-v2 `Penalty` ve `Direct free-kick` damgaları (elle oynama olanlar ayıklanır), telifsiz videolar | 30–40 | Onur Şahin |
+| Onur Özcan | İtme, yüksek ayak, kendini atma | 88 / 103 / 28 | SoccerNet-v2 `Foul` damgaları (bu türdekiler ayıklanır), telifsiz videolar | 30 | Meryem |
+| Hepsi | Faul değil (en büyük dengesizlik, 7,7'ye 1) | 324 | Telifsiz videolar, ekip çekimi | 20–30 | Çapraz |
 
 **Hedefin anlamı:** Bunlar ilk tur hedefleri. Konusu hızlı biten kişi "faul değil" konusuna geçer.
 
 ---
 
-## 2. Tek seferlik hazırlık
+## 2. Hangi videoyu kullanabiliriz
 
-1. ✅ **Kurulum:** `pip install -e ".[dev,ml,app]"`. Ardından `pytest -q` çalıştırılır; tüm testler geçmeli. Ayrıntılı adımlar README'de.
-2. ✅ **Parola:** `.env` dosyasına `SOCCERNET_PASSWORD=` satırıyla yazılır. Bu dosya depoya girmez.
-3. ✅ **MVFoul verisi** (kopya ve split kontrolü için gerekli):
-   ```bash
-   python scripts/download_mvfoul.py --dry-run
-   python scripts/download_mvfoul.py
-   python -m faul_analizi.data.convert_mvfoul --mvfoul-root data/SoccerNet/mvfouls
-   ```
-4. ⏳ **SoccerNet-v2 etiketleri ve aday listeleri** (#42). Her konunun aday listesi depoda hazır olacak: `labels/adaylar/<konu>.csv`. Sütunlar: maç, yarı, zaman, etiket. Listede video yoktur, yalnızca zaman bilgisi vardır.
-5. ⏳ **Maç videolarının indirilmesi** (#42). Herkes yalnızca kendi aday listesindeki maçları indirir. Videolar `data/SoccerNet/` altına iner.
+| Kaynak | Uygulamada "Veri kaynağı" | "Kullanım" | Neden |
+|---|---|---|---|
+| SoccerNet-v2 maçları | SoccerNet-v2 | **Eğitim** (otomatik) | NDA kapsamında |
+| Creative Commons lisanslı videolar (CC0, CC-BY, CC-BY-NC) | TFF / internet | **Eğitim** | Lisans buna izin veriyor |
+| Ekip çekimleri (KVKK rızasıyla) | Ekip çekimi | **Eğitim** | Bizim görüntümüz |
+| TFF, yayıncı ve lig görüntüleri (beIN, TRT vb.) | TFF / internet | **Test (bağımsız)** | Telifli; eğitimde kullanılmaz |
+| Lisansı yazmayan YouTube videoları | — | **Kullanılmaz** | Lisans yoksa telifli sayılır |
+| "ND" (türetme yok) lisanslı videolar | — | **Kullanılmaz** | Klip kesmek türetme sayılabilir |
+
+**Telifsiz video nasıl bulunur:**
+1. YouTube'da ara, **Filtreler → Özellikler → Creative Commons** seç.
+2. Videonun açıklamasında lisansı kontrol et.
+3. Bağlantıyı **Bağlantı** alanına, lisansı **Not** alanına yaz (ör. `lisans: CC-BY, kanal: …`).
+
+**Kamuya açık ≠ telifsiz.** Emin değilsen o videoyu kullanma ya da "Test (bağımsız)" olarak ekle. Yeni bir kaynak türü eklemeden önce danışmana tek cümleyle teyit ettirin; kaynaklar TÜBİTAK etik beyanında yazılı.
 
 ---
 
-## 3. Her pozisyon için adımlar
+## 3. Tek seferlik hazırlık
 
-### 3.1 Klibi kes ⏳ (#42)
+1. ✅ **Kurulum:** `pip install -e ".[dev,ml,app]"`, ardından `pytest -q`. Ayrıntılar README'de.
+2. ✅ **Hugging Face erişimi:** MVFoul artık Hugging Face'ten iniyor, SoccerNet parolası yetmiyor.
+   - [Veri seti sayfasından](https://huggingface.co/datasets/SoccerNet/SN-MVFouls-2024) erişim iste. Onay birkaç gün sürebilir.
+   - "Read" yetkili bir token oluştur ve terminalde `hf auth login` ile giriş yap. Token'ı kendin gir, kimseyle paylaşma.
+3. ✅ **MVFoul verisi:** SoccerNet-v2 kliplerinin hangi bölüme gideceğini belirlemek için gerekli.
+   ```bash
+   python scripts/download_mvfoul.py
+   python -m faul_analizi.data.convert_mvfoul
+   ```
+4. ⏳ **SoccerNet-v2 aday listeleri** (#42): `labels/adaylar/<konu>.csv` (maç, yarı, zaman, etiket). Videosu olmayan, yalnızca zaman bilgisi içeren listeler.
+5. ⏳ **Maç videoları** (#42): Herkes yalnızca kendi listesindeki maçları indirir, `data/SoccerNet/` altına.
 
-```bash
-python scripts/klip_kes.py --aday labels/adaylar/kirmizi_kart.csv --satir 12
-```
+---
 
-- Betik, maç videosundan damganın 3 sn öncesi ile 2 sn sonrası arasını keser.
-- Çıktı: `data/soccernet_v2/<maç>/<yarı>_<dakika-saniye>.mp4`
-- Aynı adlar herkesin bilgisayarında aynı oluşur.
-- Yayında **tekrar görüntüsü** varsa, o da ayrıca kesilip ikinci açı olarak eklenir. SoccerNet-v2'de ayrı kamera yoktur. Tekrarlar çoğunlukla damgadan 10–40 sn sonra gelir.
+## 4. Her pozisyon için adımlar
 
-**TFF / internet klipleri (✅ bugün kullanılabilir):** Videoyu kendin indir ve `data/internet/` altına koy. Bağlantıyı bir yere not et.
+### 4.1 Klibi hazırla
 
-### 3.2 Uygulamada aç ve işaretle ✅
+- **SoccerNet-v2** ⏳ (#42):
+  ```bash
+  python scripts/klip_kes.py --aday labels/adaylar/kirmizi_kart.csv --satir 12
+  ```
+  - Çıktı `data/soccernet_v2/<maç>/<yarı>_<dakika-saniye>.mp4` olur. Klip bu klasörde olmalı; uygulama maçı klasörden tanır.
+  - Yayında tekrar görüntüsü varsa onu da kesip ikinci açı olarak ekle.
+- **Telifsiz video veya ekip çekimi** ✅: Videoyu `data/` altına koy, ör. `data/internet/` ya da `data/ekip/`. Aynı pozisyonun açılarını `<ad>_aci1.mp4`, `<ad>_aci2.mp4` diye adlandırırsan uygulama hepsini birlikte açar.
+
+### 4.2 Uygulamada aç ve işaretle ✅
 
 ```bash
 faul-analizi
 ```
 
-1. **Ctrl+O** ile klibi aç. Tekrar görüntüsü varsa **Açı ekle** ile ekle. En fazla 3 açı açılabilir.
-2. Her açıda **B** (başlangıç), **T** (temas) ve **S** (son) işaretle. Kareler arasında ← / → ile ilerlenir; Shift basılıyken 1 sn atlanır.
-3. **H** tuşuyla açıları temas anına hizala, oynat ve kontrol et.
+1. **Ctrl+O** ile klibi aç. Gerekirse **Açı ekle** ile başka açı ekle (en fazla 3).
+2. Her açıda **B** (başlangıç), **T** (temas) ve **S** (son) işaretle. Kareler arasında ← / → ile, Shift basılıyken 1 sn atlayarak ilerlenir.
+3. **H** ile açıları temas anına hizala ve kontrol et.
 
-### 3.3 Etiketi gir
+### 4.3 Etiketi gir
 
 | Alan | Nasıl doldurulur |
 |---|---|
-| **Faul mü?** | Hakem kararını değil, kurallara göre **doğru kararı** yaz. Emin değilsen **Belirsiz** seç; uydurma. |
-| **Müdahale türü** | Teması başlatan hareket. Kayarak (yerden), ayakta (ayakla, ayakta), yüksek ayak, tutma, itme, dirsek, mücadele (omuz omuza), kendini atma, elle oynama |
+| **Faul mü?** | Hakem kararını değil, kurallara göre **doğru kararı** yaz. Emin değilsen **Belirsiz** seç. |
+| **Müdahale türü** | Teması başlatan hareket: kayarak, ayakta, yüksek ayak, tutma, itme, dirsek, mücadele (omuz omuza), kendini atma, elle oynama |
 | **Şiddet** | Faul değilse "kart yok / ihlal yok". Faulse: kart yok, sarı ya da kırmızı |
-| **Kaynak** ⏳ (#14) | `SoccerNet-v2` / `TFF-internet` / `Ekip çekimi`. SoccerNet-v2'de maç bilgisi ve split otomatik doldurulur |
-| **Maç, tarih, dakika, bağlantı** | TFF / internet kliplerinde elle doldurulur |
-| **Etiketleyen** | Kendi adın. Bir kez yazılınca hatırlanır |
-| **Not** | Kural maddesi (ör. `12.1 elle oynama`, `12.3 kırmızı kart`) ve tartışmalı nokta |
+| **Veri kaynağı** 🔜 | SoccerNet-v2 / TFF-internet / Ekip çekimi (bkz. §2) |
+| **Kullanım** 🔜 | Varsayılan **Eğitim**. Yalnızca TFF / yayıncı görüntülerinde **Test (bağımsız)** seç. SoccerNet-v2'de maç MVFoul'da testteyse uygulama klibi kendisi teste koyar ve bunu söyler. |
+| **Maç, tarih, dakika, bağlantı** | SoccerNet-v2 dışındaki videolarda doldur. Bağlantı mutlaka yazılmalı. |
+| **Etiketleyen** | Kendi adın; bir kez yazılınca hatırlanır |
+| **Not** | Kural maddesi (ör. `12.1 elle oynama`, `12.3 kırmızı kart`), lisans, tartışmalı nokta |
 
-**Etiket dosyası:** `labels/ek_olaylar.jsonl` ⏳ (#14). Herkes aynı dosyaya ekler, kişi başına ayrı dosya yoktur. O zamana kadar TFF klipleri `labels/internet_pozisyonlar.jsonl` dosyasına yazılır.
+**Etiket dosyası** 🔜: `labels/ek_olaylar.jsonl`. Herkes aynı dosyaya ekler; aynı anda eklenen satırlar birleşirken kaybolmaz.
 
-Bitince **Ctrl+S** ile kaydet, sonra **Ctrl+N** ile yeni pozisyona geç. Maç bilgisi korunur.
+Bitince **Ctrl+S** ile kaydet, **Ctrl+N** ile yeni pozisyona geç. Maç bilgisi korunur.
 
-### 3.4 Denetle ve gönder ✅
+### 4.4 Denetle ve gönder ✅
 
 ```bash
 python -m faul_analizi.data.denetim
-git switch -c veri/<adin>-<konu>
-git add labels/
+git switch -c ip1/veri-<adin>-<konu>
+git add labels/ek_olaylar.jsonl
 git commit -m "data(labels): <konu> +N pozisyon"
 git push -u origin HEAD
 ```
 
-- Ardından PR açılır. CI denetimi tekrar çalıştırır.
-- **Küçük ve sık PR açın:** 5–10 pozisyon yeterli. Böylece kontrol eden kişi hızlı ilerler.
+PR aç; otomatik testler denetimi tekrar çalıştırır. **Küçük ve sık PR açın** (5–10 pozisyon); kontrol eden kişi böylece hızlı ilerler.
 
 ---
 
-## 4. Kontrol etme ve düzenleme
+## 5. Kontrol etme ve düzenleme 🔜
 
-1. Kontrol eden kişi PR'daki her pozisyonu kendi bilgisayarında açar ⏳ (#14: kayıtlı olayı aç).
+1. Kontrol eden kişi PR'ı kendi bilgisayarına çeker ve uygulamada **Ctrl+E** (kayıtlı olayı aç) ile her pozisyonu açar.
 2. Aynı fikirdeyse PR'ı onaylar.
-3. Farklı düşünüyorsa PR'a yorum yazar. Ekleyen kişi ile birlikte karar verilir ve olay araçta düzenlenir.
-4. Anlaşılamayan pozisyon **Belirsiz** olarak işaretlenir ve nota iki görüş de yazılır. Bu pozisyonlar atılmaz; modelin "inceleme gerekli" demesini sınamak için kullanılır.
+3. Farklı düşünüyorsa PR'a yorum yazar. Ekleyen kişiyle birlikte karar verilir; pozisyon Ctrl+E ile açılıp düzeltilir ve kaydedilince aynı satır güncellenir.
+4. Anlaşılamayan pozisyon **Belirsiz** olarak işaretlenir ve nota iki görüş de yazılır. Bu pozisyonlar atılmaz, "inceleme gerekli" testinde kullanılır.
 
 ---
 
-## 5. Kurallar
+## 6. Kurallar
 
-- **Video, parola ve NDA'lı dosyalar asla commit edilmez.** Yalnızca `labels/` altındaki dosyalar commit edilir.
-- **Split'i elle değiştirmeyin.**
-  - SoccerNet-v2 klibi, maçın MVFoul'daki split'ini alır; maç MVFoul'da yoksa `train` olur.
-  - TFF / internet ve ekip çekimleri her zaman `independent` olur, yani yalnızca test için kullanılır.
-- **Kopya eklemeyin.** Aynı maçta, aynı ana ±10 sn yakın bir MVFoul olayı varsa denetim hata verir ⏳ (#35). Bu olay zaten veride var demektir.
-- **TFF klipleri eğitimde kullanılmaz.** Telif nedeniyle yalnızca test içindir.
+- **Video, parola, token ve NDA'lı dosyalar asla commit edilmez.** Yalnızca `labels/` altındaki dosyalar commit edilir.
+- **Aynı maçın pozisyonları hep aynı yerde kalır** (hepsi eğitim ya da hepsi test). Uygulama bunu kayıt sırasında kontrol eder 🔜, denetim de PR'da kontrol eder ✅.
+- **Kopya eklemeyin.** Aynı maçta, aynı ana ±10 sn yakın bir MVFoul olayı zaten veride var demektir. Otomatik kontrol ⏳ (#35); o zamana kadar aday listesindeki `mvfoul_yakin` sütununa bakın.
+- **Telifli görüntü eğitime girmez** (bkz. §2).
 - **Ekip çekimlerinde** her oyuncunun KVKK rıza formu çekimden **önce** alınır (#43).
 
 ---
 
-## 6. Sık sorulanlar
+## 7. Sık sorulanlar
 
-**Aday listesindeki pozisyon aslında faul değilse ne yapmalı?**
-Yine ekle ve **Faul değil** olarak işaretle. Bu tür örneklere en çok ihtiyacımız var.
+**Aday listesindeki pozisyon aslında faul değilse?**
+Yine ekle ve **Faul değil** olarak işaretle. Bu örneklere en çok ihtiyacımız var.
 
-**Açı sayısı tek kalırsa sorun olur mu?**
-Hayır, 1 açı da geçerli. Tekrar görüntüsü varsa eklemek değeri artırır.
+**Tek açı yeterli mi?**
+Evet. Tekrar görüntüsü varsa eklemek değeri artırır.
 
 **Eklediğim veri eğitime ne zaman girer?**
-Eğitim, `ek_olaylar.jsonl` dosyasını MVFoul'un üstüne ekleyerek okuyacak ⏳ (#39). Tam eğitim bu veriyle tekrar edilir.
+Eğitimin `ek_olaylar.jsonl` dosyasını MVFoul'un üstüne eklemesi ⏳ (#39) tamamlanınca. Tam eğitim bu veriyle yapılacak.
+
+**SoccerNet-v2 klibini kaydedemiyorum, "MVFoul verisi bulunamadı" diyor.**
+MVFoul indirilip dönüştürülmeden maçın hangi bölümde olduğu bilinemez. §3'teki 2. ve 3. adımları yap.
