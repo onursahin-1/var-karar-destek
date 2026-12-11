@@ -4,8 +4,14 @@ Kullanım::
 
     python -m faul_analizi.training.train --config configs/baseline_vars.yaml
     python -m faul_analizi.training.train --config configs/baseline_vars.yaml --smoke
+    python -m faul_analizi.training.train --config configs/mudahale_vars.yaml
+    python -m faul_analizi.training.train --config configs/baseline_vars.yaml --alt-kume mudahale
 
 ``--smoke``: her bölümden birkaç örnekle 1 epoch, hattın uçtan uca çalıştığını gösterir.
+
+``--alt-kume`` (ya da yapılandırmada ``data.subset``): ``dagilim`` modülünün yazdığı alt
+küme dosyalarıyla eğitir: ``<events>/alt_kumeler/<ad>_{train,val,test}.jsonl``
+(ör. ``mudahale``: kayarak + ayakta müdahale). Deney adına ``_<ad>`` eklenir.
 
 Çıktı (``eval.output_dir/<deney>/seed<N>/``): ``metrics.json`` (epoch başına kayıp ve
 dengeli doğruluklar, en iyi epoch, test sonucu), ``best.pt`` (git dışı),
@@ -62,6 +68,23 @@ def pick_device(name: str = "auto"):
     return torch.device("cpu")
 
 
+def events_path(data_cfg: dict[str, Any], split: str) -> Path:
+    """Bölümün JSONL yolu; ``subset`` verilmişse ``alt_kumeler/<subset>_<split>.jsonl``."""
+    events = Path(data_cfg["events"])
+    subset = data_cfg.get("subset")
+    path = (
+        events / "alt_kumeler" / f"{subset}_{split}.jsonl" if subset else events / f"{split}.jsonl"
+    )
+    if not path.exists():
+        hint = (
+            f" Alt kümeleri üretmek için: python -m faul_analizi.data.dagilim --in-dir {events}"
+            if subset
+            else ""
+        )
+        raise FileNotFoundError(f"Olay dosyası yok: {path}.{hint}")
+    return path
+
+
 def make_loaders(cfg: dict[str, Any], seed: int, limit: int | None):
     from torch.utils.data import DataLoader
 
@@ -76,13 +99,13 @@ def make_loaders(cfg: dict[str, Any], seed: int, limit: int | None):
         "size": d.get("size", 224),
         "train_views": d.get("num_views", 2),
         "max_views": d.get("max_views", 4),
+        "resize": d.get("resize"),
         "limit": limit,
     }
-    events = Path(d["events"])
     sets = {
-        "train": MVFoulClips(events / "train.jsonl", train=True, seed=seed, **common),
-        "val": MVFoulClips(events / "val.jsonl", train=False, **common),
-        "test": MVFoulClips(events / "test.jsonl", train=False, **common),
+        "train": MVFoulClips(events_path(d, "train"), train=True, seed=seed, **common),
+        "val": MVFoulClips(events_path(d, "val"), train=False, **common),
+        "test": MVFoulClips(events_path(d, "test"), train=False, **common),
     }
     nw = t.get("num_workers", 4)
     loaders = {
@@ -100,17 +123,23 @@ def evaluate(model, loader, device, amp_dtype) -> dict[str, Any]:
 
     model.eval()
     y_off, p_off, y_act, p_act, ids, probs = [], [], [], [], [], []
+    logits_off, logits_act, n_views = [], [], []
     with torch.no_grad():
         for batch in loader:
             clips = batch["clips"].to(device, non_blocking=True)
             mask = batch["mask"].to(device)
             with torch.autocast(device.type, dtype=amp_dtype, enabled=amp_dtype is not None):
                 out = model(clips, mask)
-            po = out["offence_severity"].float().softmax(-1).cpu()
+            lo = out["offence_severity"].float().cpu()
+            la = out["action"].float().cpu()
+            po = lo.softmax(-1)
+            logits_off += lo.tolist()
+            logits_act += la.tolist()
+            n_views += mask.sum(1).cpu().tolist()
             y_off += batch["offence_severity"].tolist()
             p_off += po.argmax(-1).tolist()
             y_act += batch["action"].tolist()
-            p_act += out["action"].float().argmax(-1).cpu().tolist()
+            p_act += la.argmax(-1).tolist()
             ids += list(batch["event_id"])
             probs += po.tolist()
     ba_off = balanced_accuracy(np.array(y_off), np.array(p_off))
@@ -125,6 +154,9 @@ def evaluate(model, loader, device, amp_dtype) -> dict[str, Any]:
         "p_action": p_act,
         "event_ids": ids,
         "offence_probs": probs,
+        "offence_logits": logits_off,
+        "action_logits": logits_act,
+        "n_views": n_views,
     }
 
 
@@ -245,11 +277,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seeds", type=int, nargs="+", default=None)
     p.add_argument("--smoke", action="store_true", help="az örnekle 1 epoch deneme")
     p.add_argument("--epochs", type=int, default=None)
+    p.add_argument(
+        "--alt-kume", default=None, help="alt küme adı, ör. mudahale (alt_kumeler/<ad>_*.jsonl)"
+    )
     args = p.parse_args(argv)
 
     cfg = load_config(args.config)
     if args.epochs:
         cfg["train"]["epochs"] = args.epochs
+    if args.alt_kume:
+        cfg["data"]["subset"] = args.alt_kume
+        if not cfg["experiment"].endswith(f"_{args.alt_kume}"):
+            cfg["experiment"] += f"_{args.alt_kume}"
     seeds = args.seeds or ([0] if args.smoke else cfg.get("seeds", [0]))
     root = Path(cfg["eval"]["output_dir"]) / (cfg["experiment"] + ("_smoke" if args.smoke else ""))
     results = [train_one_seed(cfg, s, root / f"seed{s}", smoke=args.smoke) for s in seeds]
