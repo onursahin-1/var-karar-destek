@@ -236,7 +236,7 @@ def test_degerlendir_aci_karsilastirma(veri):
     args = ["--checkpoint", str(ck), "--veri", str(root), "--olaylar", str(ev), "--cihaz", "cpu"]
     args += ["--aci-sayilari", "1", "2", "0", "--num-workers", "0", "--rapor", str(rapor)]
     assert de.main(args) == 0
-    out = json.loads((root / "out" / "degerlendirme_test.json").read_text(encoding="utf-8"))
+    out = json.loads((root / "out" / "degerlendirme_test_aci1-2-0.json").read_text("utf-8"))
     assert list(out["aci"]) == ["1", "2", "tümü"]
     assert out["en_az_aci"] == 2
     # aynı olaylar, farklı açı sayısı

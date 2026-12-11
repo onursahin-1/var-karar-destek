@@ -212,6 +212,8 @@ def main(argv: list[str] | None = None) -> int:
         print(ad, "açı:", json.dumps(sonuc["aci"][ad], ensure_ascii=False), flush=True)
 
     soneki = f"_{args.alt_kume}" if args.alt_kume else ""
+    if ks != [0]:  # açı karşılaştırması tek değerlendirmenin üzerine yazmasın
+        soneki += "_aci" + "-".join(str(k) for k in ks)
     out = args.checkpoint.parent / f"degerlendirme_{args.bolum}{soneki}.json"
     out.write_text(
         json.dumps({**sonuc, "tahminler": tum_tahminler}, ensure_ascii=False), encoding="utf-8"
