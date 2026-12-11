@@ -38,6 +38,10 @@ python -m faul_analizi.evaluation.degerlendir --checkpoint outputs\vars_hazir\mo
 Alt küme dosyaları yoksa önce üret:
 `python -m faul_analizi.data.dagilim --in-dir data\processed\mvfoul` (→ `alt_kumeler\mudahale_*.jsonl`).
 
+Ek veri (`labels/ek_olaylar.jsonl`) varsa eğitim onu kendiliğinden ekler (`data.extra_events`).
+Eklemeden önceki ve sonraki sayıları görmek için rapora `--ek labels\ek_olaylar.jsonl` ekle
+(#39). Bağımsız test (`independent`) olayları ne sayılır ne eğitime girer.
+
 ```powershell
 python -m faul_analizi.training.train --config configs\mudahale_vars.yaml --smoke
 python -m faul_analizi.training.train --config configs\mudahale_vars.yaml --seeds 0

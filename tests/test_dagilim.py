@@ -97,3 +97,29 @@ def test_cli_writes_report_and_subsets(tmp_path, capsys):
 
 def test_cli_missing_input(tmp_path):
     assert main(["--in-dir", str(tmp_path / "yok"), "--rapor", str(tmp_path / "r.md")]) == 1
+
+
+def test_cli_ek_veri_yan_yana(tmp_path):
+    in_dir = tmp_path / "mvfoul"
+    in_dir.mkdir()
+    rows = [_ev(0), _ev(1, severity="red")]
+    (in_dir / "train.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+    )
+    ek = [
+        {**_ev(10, severity="red"), "source": "soccernet_v2"},
+        {**_ev(11, severity="red", split="independent"), "source": "internet"},
+        {**_ev(12, severity="red", split="val"), "source": "soccernet_v2"},
+    ]
+    ek_path = tmp_path / "ek.jsonl"
+    ek_path.write_text("".join(json.dumps(r) + "\n" for r in ek), encoding="utf-8")
+    rapor = tmp_path / "rapor.md"
+    args = ["--in-dir", str(in_dir), "--rapor", str(rapor), "--ek", str(ek_path)]
+    assert main(args) == 0
+    text = rapor.read_text(encoding="utf-8")
+    assert "## MVFoul + ek veri" in text
+    assert "Ek olay sayısı (bağımsız test hariç): 2" in text
+    bolum = text.split("## MVFoul + ek veri")[1]
+    satir = next(s for s in bolum.splitlines() if s.startswith("| Faul, kırmızı |"))
+    # train: MVFoul 1 + ek 1 = 2; val: 0 + 1 = 1
+    assert "| 1 | 1 | 2 |" in satir and "| 0 | 1 | 1 |" in satir
