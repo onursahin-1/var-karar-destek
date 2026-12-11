@@ -29,16 +29,16 @@ england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,1,30:01,Fo
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,1,33:41,Foul,train,hayır,2021468,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,1,35:46,Foul,train,evet,2146186,visible,away,2164340-2167460
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,1,36:38,Foul,train,evet,2198508,visible,home,2215795-2217656
-england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,06:24,Foul,train,evet,384621,visible,home,
+england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,06:24,Foul,train,hayır,384621,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,10:19,Foul,train,evet,619284,visible,away,633596-637789;637789-639257
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,13:12,Foul,train,hayır,792422,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,16:17,Foul,train,hayır,977325,visible,away,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,22:16,Foul,train,evet,1336819,visible,home,1351151-1358019
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,28:16,Foul,train,evet,1696063,visible,away,1716250-1725148;1725148-1731075
-england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,29:55,Foul,train,evet,1795205,visible,home,
+england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,29:55,Foul,train,hayır,1795205,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,31:41,Foul,train,evet,1901919,visible,away,1916046-1918455
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,33:05,Foul,train,hayır,1985148,visible,away,
-england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,35:54,Foul,train,evet,2154655,visible,home,
+england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,35:54,Foul,train,hayır,2154655,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,40:30,Foul,train,hayır,2430138,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,42:51,Foul,train,hayır,2571731,visible,home,
 england_epl/2014-2015/2015-02-21 - 18-00 Crystal Palace 1 - 2 Arsenal,2,43:58,Foul,train,hayır,2638870,visible,away,
@@ -50,7 +50,7 @@ england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,22:34
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,31:49,Foul,train,evet,1909677,visible,away,1931453-1970397
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,37:29,Foul,train,evet,2249698,visible,away,2271539-2273668
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,44:14,Foul,train,evet,2654740,visible,away,2682304-2689938
-england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,45:14,Foul,train,evet,2714658,visible,away,
+england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,1,45:14,Foul,train,hayır,2714658,visible,away,
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,2,02:31,Foul,train,evet,151472,visible,away,179122-208751
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,2,10:58,Foul,train,hayır,658262,visible,away,
 england_epl/2014-2015/2015-02-21 - 18-00 Swansea 2 - 1 Manchester United,2,25:22,Foul,train,evet,1522393,visible,home,1537896-1588830
@@ -140,7 +140,7 @@ england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,24:14,Foul,trai
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,25:25,Foul,train,hayır,1525061,visible,home,
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,32:26,Foul,train,hayır,1946670,visible,home,
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,35:32,Foul,train,hayır,2132834,visible,home,
-england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,37:49,Foul,train,evet,2269172,visible,away,
+england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,37:49,Foul,train,hayır,2269172,visible,away,
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,42:54,Foul,train,hayır,2574370,visible,away,
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,44:32,Foul,train,evet,2672834,visible,away,2690499-2845003
 england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,1,46:19,Foul,train,hayır,2779183,visible,away,
@@ -338,14 +338,14 @@ england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,11:39,Foul,train,evet,699432,visible,home,718734-948439
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,18:34,Foul,train,evet,1114837,visible,home,1133577-1160809
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,22:34,Foul,train,hayır,1354194,visible,home,
-england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,25:27,Foul,train,evet,1527347,not shown,home,1558616-1567296;1567296-1578440
+england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,25:27,Foul,train,hayır,1527347,not shown,home,1558616-1567296;1567296-1578440
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,30:17,Foul,train,evet,1817781,visible,away,1832698-2039215
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,33:48,Foul,train,evet,2028708,visible,home,2045309-2053219;2053219-2126985
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,35:11,Foul,train,evet,2111666,visible,away,2134392-2141650;2141650-2431234
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,39:29,Foul,train,hayır,2369758,visible,home,
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,40:18,Foul,train,evet,2418813,visible,away,2440471-2586913
 england_epl/2015-2016/2015-09-12 - 17-00 Crystal Palace 0 - 1 Manchester City,2,49:14,Foul,train,hayır,2954571,visible,away,
-england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham,1,07:51,Foul,train,evet,471024,visible,away,
+england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham,1,07:51,Foul,train,hayır,471024,visible,away,
 england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham,1,18:02,Foul,train,hayır,1082893,visible,home,
 england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham,1,21:29,Foul,train,evet,1289605,visible,away,1306693-1528686
 england_epl/2015-2016/2015-09-19 - 19-30 Manchester City 1 - 2 West Ham,1,32:34,Foul,train,hayır,1954410,visible,away,
@@ -426,7 +426,7 @@ england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,07
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,09:36,Foul,val,hayır,576990,visible,home,
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,11:56,Foul,val,evet,716942,visible,away,730024-756125
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,13:28,Foul,val,hayır,808664,visible,away,
-england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,15:00,Foul,val,evet,900464,visible,away,928361-931415
+england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,15:00,Foul,val,hayır,900464,visible,away,928361-931415
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,18:06,Foul,val,hayır,1086241,visible,home,
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,26:46,Foul,val,hayır,1606573,visible,away,
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,28:34,Foul,val,evet,1714738,visible,away,1731190-1745838
@@ -520,7 +520,7 @@ england_epl/2015-2016/2015-10-03 - 19-30 Chelsea 1 - 3 Southampton,2,29:07,Foul,
 england_epl/2015-2016/2015-10-03 - 19-30 Chelsea 1 - 3 Southampton,2,39:44,Foul,test,evet,2384370,visible,away,2395054-2403115;2403115-2417499
 england_epl/2015-2016/2015-10-03 - 19-30 Chelsea 1 - 3 Southampton,2,41:46,Foul,test,hayır,2506055,visible,away,
 england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,00:22,Foul,train,hayır,22685,visible,home,
-england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,01:38,Foul,train,evet,98133,visible,home,110937-258594
+england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,01:38,Foul,train,hayır,98133,visible,home,110937-258594
 england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,04:06,Foul,train,evet,246418,visible,home,265498-295990
 england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,11:20,Foul,train,hayır,680201,visible,away,
 england_epl/2015-2016/2015-10-17 - 17-00 Chelsea 2 - 0 Aston Villa,1,17:14,Foul,train,hayır,1034213,not shown,home,
@@ -620,7 +620,7 @@ england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,1,24:
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,1,26:09,Foul,train,hayır,1569781,visible,home,1591444-1600390;1600390-1700887
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,1,33:33,Foul,train,evet,2013192,visible,home,2028781-2133090
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,1,42:31,Foul,train,evet,2551940,visible,away,2574853-2695289
-england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,00:17,Foul,train,evet,17641,visible,home,
+england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,00:17,Foul,train,hayır,17641,visible,home,
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,03:39,Foul,train,evet,219719,visible,home,240611-420325
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,08:54,Foul,train,hayır,534507,not shown,home,
 england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,14:07,Foul,train,evet,847754,visible,away,879153-886310;886310-907396
@@ -963,7 +963,7 @@ england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,00:25
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,03:51,Foul,train,evet,231837,visible,away,255258-258757
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,10:32,Foul,train,evet,632496,visible,home,647486-649478
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,23:42,Foul,train,evet,1422367,visible,home,1441671-1455606
-england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,03:44,Foul,train,evet,224638,visible,home,
+england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,03:44,Foul,train,hayır,224638,visible,home,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,15:27,Foul,train,hayır,927330,visible,home,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,21:11,Foul,train,evet,1271976,visible,away,1312901-1332558;1343444-1355112
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,28:37,Foul,train,hayır,1717698,visible,home,
@@ -981,7 +981,7 @@ england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,23:28,Foul,t
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,24:53,Foul,train,hayır,1493379,visible,home,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,25:56,Foul,train,evet,1556590,visible,away,1577082-1622778
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,27:39,Foul,train,evet,1659340,visible,home,1685933-1705282
-england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,34:14,Foul,train,evet,2054337,visible,home,
+england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,34:14,Foul,train,hayır,2054337,visible,home,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,44:49,Foul,train,evet,2689416,visible,home,2708771-2713982;2713982-2716411
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,2,05:24,Foul,train,hayır,324095,visible,home,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,2,07:29,Foul,train,evet,449500,visible,away,468387-475287;475287-481250
@@ -1222,7 +1222,7 @@ england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool,2,27:45,Foul,tr
 england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool,2,28:06,Foul,train,hayır,1686696,visible,home,
 england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool,2,42:41,Foul,train,evet,2561145,visible,away,2576504-2589410
 england_epl/2016-2017/2016-09-16 - 22-00 Chelsea 1 - 2 Liverpool,2,45:15,Foul,train,hayır,2715572,visible,away,
-england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,00:28,Foul,train,evet,28308,visible,home,
+england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,00:28,Foul,train,hayır,28308,visible,home,
 england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,07:55,Foul,train,hayır,475836,visible,away,
 england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,11:11,Foul,train,hayır,671638,visible,away,
 england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,12:37,Foul,train,hayır,757617,visible,away,
@@ -1342,8 +1342,8 @@ england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,08:
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,11:06,Foul,train,evet,666479,visible,away,687839-690458
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,14:37,Foul,train,hayır,877025,visible,home,
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,15:09,Foul,train,hayır,909240,visible,home,
-england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,16:06,Foul,train,evet,966276,visible,away,
-england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,16:18,Foul,train,evet,978956,visible,away,
+england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,16:06,Foul,train,hayır,966276,visible,away,
+england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,16:18,Foul,train,hayır,978956,visible,away,
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,17:26,Foul,train,evet,1046895,visible,home,1069845-1074250
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,20:47,Foul,train,hayır,1247575,visible,home,
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,23:10,Foul,train,evet,1390371,visible,away,
@@ -1355,7 +1355,7 @@ england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,2,45:
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,06:11,Foul,val,evet,371135,visible,away,388317-392285
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,07:50,Foul,val,hayır,470325,visible,away,
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,10:55,Foul,val,evet,655999,visible,away,674119-677600
-england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,18:45,Foul,val,evet,1125736,visible,home,
+england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,18:45,Foul,val,hayır,1125736,visible,home,
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,21:41,Foul,val,evet,1301750,visible,away,1322217-1325429
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,26:08,Foul,val,evet,1568972,visible,home,1591440-1596668
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,30:39,Foul,val,evet,1839346,visible,away,1866849-1870547
@@ -1440,7 +1440,7 @@ england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,22:53,Foul,
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,24:22,Foul,train,evet,1462304,visible,away,1477542-1488107;1488107-1492153
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,31:38,Foul,train,hayır,1898905,visible,home,
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,38:53,Foul,train,hayır,2333546,visible,home,
-england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,41:20,Foul,train,evet,2480922,visible,home,
+england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,41:20,Foul,train,hayır,2480922,visible,home,
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,2,42:13,Foul,train,evet,2533489,visible,away,2557233-2560055
 england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool,1,07:01,Foul,val,hayır,421671,visible,home,
 england_epl/2016-2017/2016-10-29 - 19-30 Crystal Palace 2 - 4 Liverpool,1,30:46,Foul,val,evet,1846145,visible,home,1859628-1865120;1865120-1881995
@@ -1514,7 +1514,7 @@ england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,14:54,Fou
 england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,16:17,Foul,train,hayır,977963,visible,away,
 england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,16:42,Foul,train,hayır,1002237,visible,away,
 england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,23:53,Foul,train,hayır,1433449,visible,home,
-england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,25:03,Foul,train,evet,1503331,visible,home,
+england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,25:03,Foul,train,hayır,1503331,visible,home,
 england_epl/2016-2017/2016-11-19 - 18-00 Southampton 0 - 0 Liverpool,2,31:50,Foul,train,evet,1910954,visible,away,1931310-1943181
 england_epl/2016-2017/2016-11-26 - 18-00 Liverpool 2 - 0 Sunderland,1,01:44,Foul,train,evet,104192,visible,home,120330-123735
 england_epl/2016-2017/2016-11-26 - 18-00 Liverpool 2 - 0 Sunderland,1,10:41,Foul,train,evet,641600,visible,home,664470-667967
@@ -1627,7 +1627,7 @@ england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,38:03,Foul,tr
 england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,38:53,Foul,train,hayır,2333248,visible,home,
 england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,39:32,Foul,train,evet,2372579,visible,home,2398118-2769736
 england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,43:17,Foul,train,hayır,2597546,visible,home,
-england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,44:36,Foul,train,evet,2676566,visible,away,
+england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,44:36,Foul,train,hayır,2676566,visible,away,
 england_epl/2016-2017/2016-12-19 - 23-00 Everton 0 - 1 Liverpool,2,45:58,Foul,train,evet,2758851,visible,away,2776830-2967678
 england_epl/2016-2017/2016-12-27 - 20-15 Liverpool 4 - 1 Stoke City,1,02:51,Foul,train,hayır,171234,visible,home,
 england_epl/2016-2017/2016-12-27 - 20-15 Liverpool 4 - 1 Stoke City,1,06:31,Foul,train,hayır,391082,visible,home,
@@ -1690,7 +1690,7 @@ england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,1,23:52,Foul
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,1,28:01,Foul,train,hayır,1681697,visible,away,
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,1,29:15,Foul,train,evet,1755353,visible,away,1773100-1813906
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,1,31:58,Foul,train,hayır,1918691,visible,home,
-england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,2,05:34,Foul,train,evet,334682,visible,home,
+england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,2,05:34,Foul,train,hayır,334682,visible,home,
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,2,17:40,Foul,train,hayır,1060662,visible,home,
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,2,21:07,Foul,train,hayır,1267320,visible,home,
 england_epl/2016-2017/2017-01-02 - 18-00 Sunderland 2 - 2 Liverpool,2,22:06,Foul,train,evet,1326990,visible,away,1342211-1545082
@@ -1815,7 +1815,7 @@ england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,28:39,Foul,va
 england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,33:23,Foul,val,hayır,2003056,visible,home,
 england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,36:04,Foul,val,hayır,2164069,visible,away,
 england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,43:16,Foul,val,hayır,2596548,visible,away,
-england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,44:11,Foul,val,evet,2651645,not shown,away,
+england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,44:11,Foul,val,hayır,2651645,not shown,away,
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,02:28,Foul,train,hayır,148669,visible,away,
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,03:07,Foul,train,evet,187623,visible,away,206189-383100
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,05:04,Foul,train,hayır,304177,visible,home,
@@ -2074,7 +2074,7 @@ europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Dortmund 1 - 1 Anderle
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Dortmund 1 - 1 Anderlecht,2,40:56,Foul,train,hayır,2456540,visible,away,
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,00:40,Foul,val,hayır,40816,visible,home,
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,03:14,Foul,val,evet,194637,visible,away,209988-303661
-europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,04:54,Foul,val,evet,294161,visible,home,309602-369115
+europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,04:54,Foul,val,hayır,294161,visible,home,309602-369115
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,14:28,Foul,val,evet,868723,visible,away,896510-905470
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,19:42,Foul,val,evet,1182925,visible,home,1199572-1460975
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal,1,30:14,Foul,val,hayır,1814550,visible,home,
@@ -2203,7 +2203,7 @@ europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,22:23,Foul,train,evet,1343629,visible,home,1355693-1548673
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,24:24,Foul,train,hayır,1464710,visible,away,
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,27:01,Foul,train,evet,1621013,visible,away,1641243-1646782;1646782-1713704
-europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,28:55,Foul,train,evet,1735301,visible,away,
+europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,28:55,Foul,train,hayır,1735301,visible,away,
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,31:38,Foul,train,evet,1898579,visible,home,1911913-1922991;1922991-1990331
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,32:53,Foul,train,evet,1973075,visible,home,1994273-1999918;1999918-2105615
 europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Paris SG 1 - 1 Chelsea,2,38:20,Foul,train,hayır,2300780,visible,away,
@@ -2330,12 +2330,12 @@ europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,35:06,Foul,train,hayır,2106535,visible,away,
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,36:44,Foul,train,hayır,2204223,visible,home,
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,37:45,Foul,train,evet,2265623,visible,away,2286201-2489202
-europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,41:04,Foul,train,evet,2464253,visible,home,
+europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,41:04,Foul,train,hayır,2464253,visible,home,
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,41:58,Foul,train,hayır,2518494,not shown,home,2603467-2611596
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,46:47,Foul,train,hayır,2807097,visible,away,
 europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,00:44,Foul,train,evet,44738,visible,away,62447-125067
 europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,01:58,Foul,train,evet,118412,visible,home,129790-204789
-europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,03:15,Foul,train,evet,195455,visible,home,210375-318476
+europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,03:15,Foul,train,hayır,195455,visible,home,210375-318476
 europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,05:10,Foul,train,evet,310006,visible,away,322196-326281;326281-561962
 europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,11:27,Foul,train,evet,687938,visible,away,706325-715019;715019-815051
 europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,1,24:47,Foul,train,hayır,1487457,visible,away,
@@ -2403,7 +2403,7 @@ europe_uefa-champions-league/2014-2015/2015-03-17 - 22-45 Monaco 0 - 2 Arsenal,2
 europe_uefa-champions-league/2014-2015/2015-03-17 - 22-45 Monaco 0 - 2 Arsenal,2,29:28,Foul,,hayır,1768329,visible,home,1780875-1887948
 europe_uefa-champions-league/2014-2015/2015-03-17 - 22-45 Monaco 0 - 2 Arsenal,2,34:39,Foul,,hayır,2079610,visible,home,
 europe_uefa-champions-league/2014-2015/2015-03-17 - 22-45 Monaco 0 - 2 Arsenal,2,36:55,Foul,,hayır,2215687,visible,home,2232284-2267988
-europe_uefa-champions-league/2014-2015/2015-03-18 - 22-45 Barcelona 1 - 0 Manchester City,1,11:28,Foul,train,evet,688221,visible,home,698664-702085;702085-709967;709967-716112
+europe_uefa-champions-league/2014-2015/2015-03-18 - 22-45 Barcelona 1 - 0 Manchester City,1,11:28,Foul,train,hayır,688221,visible,home,698664-702085;702085-709967;709967-716112
 europe_uefa-champions-league/2014-2015/2015-03-18 - 22-45 Barcelona 1 - 0 Manchester City,1,14:06,Foul,train,evet,846935,visible,away,865182-869688;869688-926297
 europe_uefa-champions-league/2014-2015/2015-03-18 - 22-45 Barcelona 1 - 0 Manchester City,1,19:15,Foul,train,evet,1155656,visible,away,1177937-1182923;1182923-1233052
 europe_uefa-champions-league/2014-2015/2015-03-18 - 22-45 Barcelona 1 - 0 Manchester City,1,23:07,Foul,train,evet,1387298,visible,home,1397403-1402903;1402903-1406999;1406999-1586970
@@ -2453,7 +2453,7 @@ europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,1,38:00,Foul,train,hayır,2280777,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,02:09,Foul,train,evet,129077,visible,home,146507-229939
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,08:55,Foul,train,hayır,535922,visible,away,
-europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,09:37,Foul,train,evet,577413,visible,home,
+europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,09:37,Foul,train,hayır,577413,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,12:24,Foul,train,evet,744988,visible,home,762774-766882;766882-772679;772679-946110
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,15:37,Foul,train,evet,937340,visible,away,951368-958016
 europe_uefa-champions-league/2014-2015/2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid,2,17:09,Foul,train,evet,1029345,visible,away,1056559-1062945
@@ -2539,7 +2539,7 @@ europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris 
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,02:37,Foul,val,evet,157052,visible,away,174460-178394;178394-182323;182323-186419
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,06:16,Foul,val,hayır,376858,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,07:05,Foul,val,hayır,425693,visible,home,
-europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,09:02,Foul,val,evet,542112,visible,home,
+europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,09:02,Foul,val,hayır,542112,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,11:41,Foul,val,hayır,701526,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,15:15,Foul,val,hayır,915611,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Barcelona 2 - 0 Paris SG,1,24:51,Foul,val,hayır,1491844,visible,home,1526274-1640992
@@ -2599,7 +2599,7 @@ europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,10:49,Foul,train,hayır,649810,visible,home,658216-735020
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,12:09,Foul,train,hayır,729337,visible,away,737919-767152
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,12:39,Foul,train,evet,759026,visible,home,771464-860713
-europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,17:34,Foul,train,evet,1054572,visible,away,
+europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,17:34,Foul,train,hayır,1054572,visible,away,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,19:55,Foul,train,hayır,1195254,visible,away,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,22:04,Foul,train,hayır,1324657,visible,away,1338947-1396963
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,1,23:10,Foul,train,evet,1390138,visible,home,1403978-1451166
@@ -2618,7 +2618,7 @@ europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,30:47,Foul,train,evet,1847058,visible,home,1874611-2623144
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,32:30,Foul,train,hayır,1950769,visible,away,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,36:49,Foul,train,hayır,2209697,visible,away,
-europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,38:09,Foul,train,evet,2289261,visible,away,
+europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,38:09,Foul,train,hayır,2289261,visible,away,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,39:56,Foul,train,hayır,2396490,visible,away,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,43:02,Foul,train,hayır,2582061,visible,home,
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Monaco 0 - 0 Juventus,2,43:32,Foul,train,evet,2612173,visible,home,2627399-2668819
@@ -2680,7 +2680,7 @@ europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Ma
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,29:28,Foul,test,evet,1768257,visible,away,1787802-1790298
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,33:31,Foul,test,hayır,2011325,visible,away,
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,39:23,Foul,test,hayır,2363606,visible,away,2384150-2388635;2388635-2392030
-europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,44:17,Foul,test,evet,2657167,visible,away,
+europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,44:17,Foul,test,hayır,2657167,visible,away,
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,45:16,Foul,test,hayır,2716937,visible,away,
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,46:57,Foul,test,evet,2817773,visible,home,2836247-2840720
 europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid,2,47:44,Foul,test,hayır,2864281,visible,home,
@@ -2984,7 +2984,7 @@ europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Por
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,09:45,Foul,val,hayır,585970,visible,away,609854-627148
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,11:57,Foul,val,evet,717260,visible,home,737343-749108;749108-758869
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,13:21,Foul,val,hayır,801663,visible,home,
-europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,13:39,Foul,val,evet,819313,visible,away,
+europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,13:39,Foul,val,hayır,819313,visible,away,
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,16:29,Foul,val,evet,989043,visible,home,
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,17:52,Foul,val,hayır,1072959,visible,home,
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Dyn. Kiev 2 - 2 FC Porto,2,19:15,Foul,val,hayır,1155198,visible,away,
@@ -3061,7 +3061,7 @@ europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiak
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,1,45:19,Foul,train,hayır,2719793,visible,away,
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,02:21,Foul,train,hayır,141830,visible,away,
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,03:09,Foul,train,evet,189195,visible,home,208346-214507;214507-224645
-europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,13:09,Foul,train,evet,789503,visible,home,
+europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,13:09,Foul,train,hayır,789503,visible,home,
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,25:09,Foul,train,evet,1509548,visible,away,1532103-1535667
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,29:10,Foul,train,evet,1750295,visible,away,1771612-1773050
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 Arsenal 2 - 3 Olympiakos Piraeus,2,29:59,Foul,train,hayır,1799122,visible,away,1819148-1824037;1824037-1836596
@@ -3124,7 +3124,7 @@ europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,40:01,Foul,val,evet,2401775,visible,away,2421287-2429045;2429045-2436101
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,41:17,Foul,val,hayır,2477347,visible,away,
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,42:42,Foul,val,hayır,2562794,visible,home,
-europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,43:28,Foul,val,evet,2608758,visible,away,2621496-2640719
+europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,43:28,Foul,val,hayır,2608758,visible,away,2621496-2640719
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,1,44:45,Foul,val,evet,2685452,visible,home,2700406-2711332;2711332-2719285
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,2,02:12,Foul,val,evet,132466,visible,away,146518-152765
 europe_uefa-champions-league/2015-2016/2015-09-29 - 21-45 FC Porto 2 - 1 Chelsea,2,03:54,Foul,val,evet,234268,visible,away,247119-254403
@@ -3189,7 +3189,7 @@ europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. M
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,14:13,Foul,train,hayır,853652,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,26:50,Foul,train,hayır,1610985,visible,home,1628350-1630333
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,32:46,Foul,train,hayır,1966149,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,42:06,Foul,train,evet,2526390,visible,home,2544544-2547248
+europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,42:06,Foul,train,hayır,2526390,visible,home,2544544-2547248
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,1,43:16,Foul,train,evet,2596899,visible,home,2624737-2629141
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,2,02:00,Foul,train,evet,120025,visible,away,135368-141529
 europe_uefa-champions-league/2015-2016/2015-11-03 - 18-00 FC Astana 0 - 0 Atl. Madrid,2,07:38,Foul,train,evet,458441,visible,away,480496-488704
@@ -3204,7 +3204,7 @@ europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 -
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,06:38,Foul,train,evet,398176,visible,away,416874-421985
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,08:12,Foul,train,hayır,492298,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,13:15,Foul,train,hayır,795785,visible,home,
-europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,13:49,Foul,train,evet,829395,visible,home,
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,13:49,Foul,train,hayır,829395,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,29:00,Foul,train,hayır,1740183,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,30:30,Foul,train,hayır,1830537,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,1,30:59,Foul,train,hayır,1859268,visible,away,
@@ -3262,7 +3262,7 @@ europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,1,40:34,Foul,train,hayır,2434666,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,11:39,Foul,train,hayır,699359,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,14:05,Foul,train,hayır,845527,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,19:00,Foul,train,evet,1140119,visible,away,
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,19:00,Foul,train,hayır,1140119,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,19:42,Foul,train,hayır,1182469,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,21:47,Foul,train,hayır,1307683,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Manchester United 1 - 0 CSKA Moscow,2,23:47,Foul,train,hayır,1427619,visible,home,
@@ -3280,7 +3280,7 @@ europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,28:36,Foul,train,hayır,1716581,visible,away,1797238-1800324
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,29:33,Foul,train,hayır,1773760,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,34:38,Foul,train,hayır,2078949,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,38:16,Foul,train,evet,2296119,visible,away,2328498-2488211
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,38:16,Foul,train,hayır,2296119,visible,away,2328498-2488211
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,41:17,Foul,train,hayır,2477233,visible,home,2497670-2556480
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,45:05,Foul,train,hayır,2705810,visible,home,2738611-2791113
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 PSV 2 - 0 Wolfsburg,1,46:16,Foul,train,hayır,2776605,visible,home,2797044-2803044
@@ -3413,7 +3413,7 @@ europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,18:03,Foul,train,hayır,1083409,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,29:06,Foul,train,evet,1746205,visible,away,1782764-1833035
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,35:19,Foul,train,hayır,2119504,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,39:19,Foul,train,evet,2359269,visible,away,2372292-2487066
+europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,39:19,Foul,train,hayır,2359269,visible,away,2372292-2487066
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,39:54,Foul,train,hayır,2394551,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,42:34,Foul,train,hayır,2554877,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Gent 1 - 0 Valencia,1,43:43,Foul,train,evet,2623356,visible,home,2642411-2696451
@@ -3454,7 +3454,7 @@ europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Peter
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,05:53,Foul,train,evet,353802,visible,home,365939-445288
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,07:49,Foul,train,hayır,469305,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,08:12,Foul,train,evet,492187,visible,away,523873-528044;528044-533463
-europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,09:27,Foul,train,evet,567282,not shown,away,587111-670797
+europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,09:27,Foul,train,hayır,567282,not shown,away,587111-670797
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,10:52,Foul,train,evet,652625,visible,away,676492-739050
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,13:41,Foul,train,hayır,821757,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,16:13,Foul,train,evet,973931,visible,home,990979-1009645
@@ -3604,7 +3604,7 @@ europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Ki
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,01:34,Foul,train,evet,94968,visible,home,111283-115402;115402-120355;120355-139484
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,02:12,Foul,train,evet,132327,visible,away,143703-147409;147409-233512
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,03:03,Foul,train,hayır,183973,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,04:47,Foul,train,evet,287775,visible,home,
+europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,04:47,Foul,train,hayır,287775,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,05:26,Foul,train,evet,326520,visible,home,338689-341497;341497-405289
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,07:47,Foul,train,evet,467804,visible,home,487461-493298
 europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 FC Porto 0 - 2 Dyn. Kiev,2,09:00,Foul,train,hayır,540757,visible,away,
@@ -3668,7 +3668,7 @@ europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Gala
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,2,31:41,Foul,train,hayır,1901747,visible,away,1917213-1930658;1930658-1998864
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,2,36:49,Foul,train,evet,2209389,visible,home,2231081-2270200
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,2,38:13,Foul,train,hayır,2293375,visible,home,
-europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,2,38:55,Foul,train,evet,2335343,visible,away,
+europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 Atl. Madrid 2 - 0 Galatasaray,2,38:55,Foul,train,hayır,2335343,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla,1,17:02,Foul,train,hayır,1022506,visible,home,1038515-1044495;1044495-1048702;1048702-1145853
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla,1,18:56,Foul,train,hayır,1136051,visible,away,1155744-1161223;1161223-1217610
 europe_uefa-champions-league/2015-2016/2015-11-25 - 22-45 B. Monchengladbach 4 - 2 Sevilla,1,24:01,Foul,train,evet,1441184,visible,away,1456067-1557623
@@ -3795,7 +3795,7 @@ europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,30:18,Foul,train,evet,1818506,visible,home,1836039-1845457;1845457-1915515
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,31:16,Foul,train,hayır,1876689,visible,home,
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,36:44,Foul,train,hayır,2204114,visible,away,2222300-2375964
-europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,37:45,Foul,train,evet,2265231,visible,away,
+europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,37:45,Foul,train,hayır,2265231,visible,away,
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,1,39:21,Foul,train,hayır,2361850,visible,home,2383147-2387072
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,2,00:32,Foul,train,hayır,32962,visible,away,
 europe_uefa-champions-league/2016-2017/2016-09-13 - 21-45 Dyn. Kiev 1 - 2 Napoli,2,04:23,Foul,train,hayır,263250,visible,away,
@@ -3822,7 +3822,7 @@ europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,1,21:25,Foul,train,hayır,1285625,visible,away,
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,1,42:51,Foul,train,evet,2571335,visible,home,2627498-2631831;2631831-2695159
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,00:07,Foul,train,evet,7018,visible,away,68352-199248
-europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,04:21,Foul,train,evet,261716,visible,home,295988-324620
+europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,04:21,Foul,train,hayır,261716,visible,home,295988-324620
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,06:50,Foul,train,evet,410462,visible,away,422213-534254
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,08:42,Foul,train,evet,522473,visible,home,542199-548640;548640-616870
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Ludogorets 1 - 3 Paris SG,2,11:00,Foul,train,evet,660986,visible,away,689572-740712
@@ -3847,7 +3847,7 @@ europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,06:40,Foul,val,evet,400165,visible,away,424032-427513
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,07:39,Foul,val,evet,459435,visible,away,490258-497373;497373-533507;537413-541678
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,11:17,Foul,val,hayır,677082,visible,away,
-europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,13:21,Foul,val,evet,801798,visible,away,
+europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,13:21,Foul,val,hayır,801798,visible,away,
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,19:16,Foul,val,hayır,1156407,visible,away,
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,19:35,Foul,val,evet,1175454,visible,away,1199916-1511276
 europe_uefa-champions-league/2016-2017/2016-09-28 - 21-45 Napoli 4 - 2 Benfica,2,21:47,Foul,val,hayır,1307316,visible,away,
@@ -3967,12 +3967,12 @@ europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,02:59,Foul,test,hayır,179680,visible,home,196226-204667
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,04:03,Foul,test,evet,243401,visible,away,257958-265535;265535-273923
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,06:38,Foul,test,hayır,398567,visible,away,
-europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,08:18,Foul,test,evet,498767,visible,home,
+europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,08:18,Foul,test,hayır,498767,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,09:30,Foul,test,hayır,570997,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,10:49,Foul,test,evet,649958,visible,away,664362-665932
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,11:57,Foul,test,evet,717195,visible,away,730753-732525
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,13:22,Foul,test,hayır,802389,visible,home,
-europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,13:59,Foul,test,evet,839433,visible,home,
+europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,13:59,Foul,test,hayır,839433,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,24:22,Foul,test,hayır,1462617,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,30:28,Foul,test,hayır,1828158,visible,away,
 europe_uefa-champions-league/2016-2017/2016-11-01 - 22-45 Manchester City 3 - 1 Barcelona,2,31:26,Foul,test,evet,1886030,visible,home,
@@ -4161,7 +4161,7 @@ europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris 
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,34:46,Foul,test,evet,2086219,visible,away,2131812-2180519
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,40:23,Foul,test,hayır,2423307,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,41:50,Foul,test,evet,2510553,visible,home,2546004-2552550
-europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,44:02,Foul,test,evet,2642729,visible,home,
+europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,44:02,Foul,test,hayır,2642729,visible,home,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,01:51,Foul,test,hayır,111883,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,02:34,Foul,test,evet,154759,visible,away,196268-206913;206913-208939
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,05:21,Foul,test,hayır,321278,visible,away,
@@ -4179,7 +4179,7 @@ europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris 
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,32:32,Foul,test,hayır,1952094,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,38:02,Foul,test,hayır,2282935,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,41:02,Foul,test,hayır,2462916,visible,away,
-europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,41:43,Foul,test,evet,2503525,visible,away,
+europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,41:43,Foul,test,hayır,2503525,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,43:58,Foul,test,evet,2638496,visible,away,2664448-2670012;2670012-2672393
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,48:00,Foul,test,hayır,2880769,visible,away,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,48:14,Foul,test,hayır,2894883,visible,away,
@@ -4194,7 +4194,7 @@ europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Re
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,1,42:42,Foul,test,hayır,2562898,visible,away,
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,1,43:12,Foul,test,hayır,2592947,visible,home,
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,1,43:39,Foul,test,evet,2619063,visible,away,2640915-2645432;2645432-2647306
-europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,1,44:22,Foul,test,evet,2662708,visible,away,2705283-2714941;2714941-2720218
+europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,1,44:22,Foul,test,hayır,2662708,visible,away,2705283-2714941;2714941-2720218
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,2,01:07,Foul,test,evet,67968,visible,home,89193-98341
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,2,12:13,Foul,test,evet,733719,visible,home,749571-756496
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,2,15:06,Foul,test,evet,906611,visible,home,940993-948426;948426-1056681
@@ -4218,7 +4218,7 @@ europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Baye
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,29:10,Foul,train,evet,1750544,visible,away,1789507-1815803
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,34:08,Foul,train,evet,2048040,visible,home,2075679-2080671
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,36:19,Foul,train,hayır,2179647,visible,away,
-europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,38:00,Foul,train,evet,2280597,visible,away,
+europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,38:00,Foul,train,hayır,2280597,visible,away,
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,38:21,Foul,train,hayır,2301864,not shown,away,2302371-2311006;2331425-2344918;2365313-2428086
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,45:00,Foul,train,hayır,2700003,visible,away,
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,1,00:58,Foul,test,hayır,58557,visible,away,
@@ -4239,7 +4239,7 @@ europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl.
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,22:30,Foul,test,hayır,1350840,visible,home,
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,23:38,Foul,test,evet,1418484,visible,away,1444638-1451663
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,24:34,Foul,test,evet,1474752,visible,away,1499531-1504608;1504608-1539170
-europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,25:30,Foul,test,evet,1530923,visible,home,
+europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,25:30,Foul,test,hayır,1530923,visible,home,
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,26:04,Foul,test,evet,1564996,visible,away,1582884-1589113;1589113-1607045
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,30:30,Foul,test,hayır,1830267,visible,home,
 europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid,2,31:23,Foul,test,hayır,1883212,visible,away,1902292-1908862
@@ -4257,10 +4257,10 @@ france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,1,36:16,Fou
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,1,44:04,Foul,train,evet,2644850,visible,away,2669739-2672083
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,02:25,Foul,train,evet,145956,visible,home,167579-168551
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,08:18,Foul,train,evet,498265,visible,home,519351-526075;526075-530679
-france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,13:52,Foul,train,evet,832337,visible,home,
+france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,13:52,Foul,train,hayır,832337,visible,home,
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,14:33,Foul,train,hayır,873400,visible,home,
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,19:48,Foul,train,evet,1188003,visible,away,1216441-1226724
-france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,21:57,Foul,train,evet,1317133,visible,away,1335052-1341257
+france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,21:57,Foul,train,hayır,1317133,visible,away,1335052-1341257
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,25:23,Foul,train,hayır,1523829,visible,away,
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,40:14,Foul,train,hayır,2414359,visible,away,
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,42:41,Foul,train,evet,2561317,visible,home,2583741-2586935
@@ -4492,7 +4492,7 @@ france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,04:32,Foul,tr
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,11:51,Foul,train,hayır,711063,visible,home,
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,16:08,Foul,train,evet,968914,visible,home,979587-984395;984395-1073885
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,16:42,Foul,train,hayır,1002375,visible,home,
-france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,18:57,Foul,train,evet,1137108,visible,home,
+france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,18:57,Foul,train,hayır,1137108,visible,home,
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,25:29,Foul,train,hayır,1529613,visible,home,
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,1,38:14,Foul,train,evet,2294615,visible,away,2316720-2441761
 france_ligue-1/2016-2017/2016-10-15 - 18-00 Nancy 1 - 2 Paris SG,2,03:33,Foul,train,hayır,213582,visible,home,
@@ -4553,7 +4553,7 @@ france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,37:08,Foul,tr
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,43:42,Foul,train,evet,2622693,visible,away,2643916-2649916
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,01:40,Foul,train,hayır,100311,visible,home,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,02:11,Foul,train,hayır,131774,visible,away,
-france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,03:12,Foul,train,evet,192031,visible,home,
+france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,03:12,Foul,train,hayır,192031,visible,home,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,05:54,Foul,train,evet,354100,visible,away,362190-372454
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,07:59,Foul,train,evet,479517,visible,home,506811-531234
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,2,13:39,Foul,train,hayır,819763,visible,home,
@@ -4604,7 +4604,7 @@ france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,02:43,Foul,tra
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,06:27,Foul,train,evet,387934,visible,away,400552-405050
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,13:54,Foul,train,hayır,834306,not shown,away,855923-1002374
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,18:06,Foul,train,evet,1086381,visible,away,1117705-1124629;1147684-1153666;1153666-1228192
-france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,24:24,Foul,train,evet,1464020,visible,away,
+france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,24:24,Foul,train,hayır,1464020,visible,away,
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,27:08,Foul,train,evet,1628867,visible,home,1671317-1675820;1675820-1680610;1680610-1685634
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,36:06,Foul,train,hayır,2166151,visible,away,
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,1,44:16,Foul,train,evet,2656680,visible,home,2674924-2679138;2679138-2785106
@@ -4839,7 +4839,7 @@ france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,08:57,Foul,va
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,09:33,Foul,val,evet,573300,visible,away,596784-603969;603969-678828
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,14:09,Foul,val,hayır,849522,visible,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,15:39,Foul,val,hayır,939656,visible,home,
-france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,17:34,Foul,val,evet,1054998,visible,home,
+france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,17:34,Foul,val,hayır,1054998,visible,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,19:21,Foul,val,hayır,1161766,visible,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,21:42,Foul,val,evet,1302885,visible,away,1318722-1353847
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,28:02,Foul,val,evet,1682052,visible,away,1702175-1710075;1710075-1807594
@@ -4886,7 +4886,7 @@ france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,11:48,Foul
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,18:35,Foul,val,evet,1115339,visible,away,1130192-1249635
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,23:28,Foul,val,hayır,1408675,visible,away,
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,26:08,Foul,val,hayır,1568800,visible,home,
-france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,27:14,Foul,val,evet,1634685,visible,away,
+france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,27:14,Foul,val,hayır,1634685,visible,away,
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,31:11,Foul,val,evet,1871383,visible,home,1886170-1897390;1901992-1905856;1905856-1910855
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,33:51,Foul,val,hayır,2031013,visible,away,
 france_ligue-1/2016-2017/2017-04-09 - 22-00 Paris SG 4 - 0 Guingamp,1,37:18,Foul,val,evet,2238419,visible,home,2259816-2348655
@@ -5058,7 +5058,7 @@ germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Fr
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,06:08,Foul,train,evet,368053,visible,away,391960-399126
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,08:54,Foul,train,hayır,534293,visible,away,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,09:18,Foul,train,hayır,558100,visible,away,
-germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,15:15,Foul,train,evet,915948,not shown,home,
+germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,15:15,Foul,train,hayır,915948,not shown,home,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,15:58,Foul,train,hayır,958582,visible,away,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,17:31,Foul,train,evet,1051950,visible,away,1078802-1085810
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,1,21:45,Foul,train,hayır,1305568,visible,away,
@@ -5079,7 +5079,7 @@ germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Fr
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,26:49,Foul,train,hayır,1609555,visible,home,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,30:23,Foul,train,hayır,1823479,visible,away,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,32:17,Foul,train,evet,1937994,visible,away,1955536-1960996;1960996-1967024
-germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,34:03,Foul,train,evet,2043574,visible,home,
+germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,34:03,Foul,train,hayır,2043574,visible,home,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,37:40,Foul,train,hayır,2260068,visible,home,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,42:15,Foul,train,hayır,2535437,visible,away,
 germany_bundesliga/2014-2015/2015-04-11 - 16-30 Bayern Munich 3 - 0 Eintracht Frankfurt,2,44:47,Foul,train,hayır,2687655,visible,away,
@@ -5191,7 +5191,7 @@ germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,07:10,Foul,test,evet,430692,visible,home,459535-467842
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,09:02,Foul,test,hayır,542345,visible,away,
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,09:54,Foul,test,hayır,594963,visible,away,610861-645754
-germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,11:04,Foul,test,evet,664751,visible,home,
+germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,11:04,Foul,test,hayır,664751,visible,home,
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,12:30,Foul,test,evet,750933,visible,home,772645-777164
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,13:30,Foul,test,evet,810378,visible,away,838751-846361;846361-917197
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,2,22:26,Foul,test,hayır,1346906,visible,home,
@@ -5324,7 +5324,7 @@ germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,1
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,21:47,Foul,train,hayır,1307839,visible,home,
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,27:45,Foul,train,hayır,1665319,visible,home,
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,35:28,Foul,train,evet,2128839,visible,home,2151504-2161437
-germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,40:51,Foul,train,evet,2451215,visible,home,
+germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,40:51,Foul,train,hayır,2451215,visible,home,
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,41:29,Foul,train,hayır,2489097,visible,home,
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,44:44,Foul,train,hayır,2684431,visible,away,
 germany_bundesliga/2015-2016/2015-08-30 - 16-30 Dortmund 3 - 1 Hertha Berlin,2,45:55,Foul,train,hayır,2755589,visible,away,
@@ -5624,7 +5624,7 @@ germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munic
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,1,24:01,Foul,train,hayır,1441955,visible,home,
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,1,36:11,Foul,train,evet,2171173,visible,away,2207131-2396237
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,1,45:17,Foul,train,evet,2717184,visible,home,2733020-2739020
-germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,2,00:51,Foul,train,evet,51327,visible,home,
+germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,2,00:51,Foul,train,hayır,51327,visible,home,
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,2,10:26,Foul,train,hayır,626930,visible,away,
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,2,14:02,Foul,train,evet,842790,visible,home,864946-868765;868765-1026015
 germany_bundesliga/2015-2016/2016-04-09 - 16-30 VfB Stuttgart 1 - 3 Bayern Munich,2,15:31,Foul,train,hayır,931206,visible,home,
@@ -5869,7 +5869,7 @@ germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,1,39:2
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,1,40:43,Foul,train,evet,2443792,visible,home,
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,1,40:53,Foul,train,evet,2453423,visible,away,2471720-2601597
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,03:05,Foul,train,hayır,185496,visible,home,
-germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,06:51,Foul,train,evet,411144,visible,home,
+germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,06:51,Foul,train,hayır,411144,visible,home,
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,10:42,Foul,train,hayır,642511,visible,home,
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,10:51,Foul,train,hayır,651131,visible,home,
 germany_bundesliga/2016-2017/2016-10-22 - 16-30 Ingolstadt 3 - 3 Dortmund,2,11:55,Foul,train,evet,715071,visible,home,736328-825012
@@ -5904,7 +5904,7 @@ germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,02:22,F
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,07:07,Foul,train,hayır,427577,not shown,home,
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,13:46,Foul,train,evet,826072,visible,away,848384-1087581
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,17:56,Foul,train,evet,1076820,visible,home,1094709-1389006
-germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,19:05,Foul,train,evet,1145996,visible,away,
+germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,19:05,Foul,train,hayır,1145996,visible,away,
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,21:18,Foul,train,hayır,1278564,visible,away,
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,23:28,Foul,train,evet,1408065,visible,away,1423688-1705947
 germany_bundesliga/2016-2017/2016-10-29 - 19-30 Dortmund 0 - 0 Schalke,2,24:23,Foul,train,hayır,1463893,visible,home,
@@ -5992,7 +5992,7 @@ germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmu
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,11:08,Foul,train,evet,668428,visible,home,682623-686154
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,18:23,Foul,train,hayır,1103240,visible,home,
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,19:41,Foul,train,evet,1181494,visible,away,1199481-1203932;1203932-1304675
-germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,23:53,Foul,train,evet,1433279,visible,away,
+germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,23:53,Foul,train,hayır,1433279,visible,away,
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,26:17,Foul,train,hayır,1577370,visible,away,
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,26:51,Foul,train,hayır,1611179,visible,home,
 germany_bundesliga/2016-2017/2016-11-26 - 17-30 Eintracht Frankfurt 2 - 1 Dortmund,2,27:35,Foul,train,hayır,1655938,visible,home,
@@ -6019,7 +6019,7 @@ germany_bundesliga/2016-2017/2016-12-03 - 17-30 Dortmund 4 - 1 B. Monchengladbac
 germany_bundesliga/2016-2017/2016-12-03 - 17-30 Dortmund 4 - 1 B. Monchengladbach,2,40:31,Foul,,hayır,2431042,visible,away,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,03:35,Foul,train,hayır,215273,visible,away,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,06:01,Foul,train,hayır,361843,visible,home,
-germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,08:59,Foul,train,evet,539445,visible,home,
+germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,08:59,Foul,train,hayır,539445,visible,home,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,10:43,Foul,train,evet,643800,visible,away,659147-847648
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,17:55,Foul,train,hayır,1075861,visible,away,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,1,22:38,Foul,train,evet,1358229,visible,home,1379893-1439048
@@ -6045,7 +6045,7 @@ germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,09:05,F
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,14:46,Foul,train,evet,886946,visible,away,903634-1000152
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,17:41,Foul,train,hayır,1061021,visible,away,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,19:29,Foul,train,evet,1169943,visible,home,1185570-1255915
-germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,22:43,Foul,train,evet,1363461,visible,home,
+germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,22:43,Foul,train,hayır,1363461,visible,home,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,23:00,Foul,train,hayır,1380153,visible,home,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,23:32,Foul,train,hayır,1412979,visible,away,
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,25:50,Foul,train,evet,1550347,visible,home,1575393-1722764
@@ -6076,7 +6076,7 @@ germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,33:0
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,37:22,Foul,test,hayır,2242829,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,38:20,Foul,test,evet,2300277,visible,home,2326676-2331785;2331785-2439113
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,40:12,Foul,test,evet,2412382,visible,away,2448173-2459425;2459425-2500206
-germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,42:09,Foul,test,evet,2529866,visible,away,
+germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,42:09,Foul,test,hayır,2529866,visible,away,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,43:01,Foul,test,hayır,2581683,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,01:10,Foul,test,hayır,70596,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,07:25,Foul,test,hayır,445721,visible,home,
@@ -6088,7 +6088,7 @@ germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,20:3
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,24:00,Foul,test,hayır,1440069,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,27:30,Foul,test,evet,1650378,visible,away,1674027-2090667
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,31:36,Foul,test,hayır,1896569,visible,away,
-germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,31:52,Foul,test,evet,1912189,visible,home,
+germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,31:52,Foul,test,hayır,1912189,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,34:43,Foul,test,evet,2083618,visible,away,2095995-2199608
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,35:41,Foul,test,hayır,2141231,visible,home,
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,2,36:31,Foul,test,evet,2191879,visible,away,2205868-2367142
@@ -6196,14 +6196,14 @@ germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,23:5
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,27:13,Foul,train,evet,1633936,visible,away,1650571-1684751
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,27:13,Foul,train,evet,1633936,visible,away,1650571-1684751
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,27:48,Foul,train,evet,1668899,visible,away,1698244-1772730
-germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,30:08,Foul,train,evet,1808313,visible,home,
+germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,30:08,Foul,train,hayır,1808313,visible,home,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,30:56,Foul,train,evet,1856123,visible,home,1878127-1958311
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,37:40,Foul,train,hayır,2260209,visible,away,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,1,44:21,Foul,train,hayır,2661993,visible,home,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,00:46,Foul,train,hayır,46583,visible,away,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,06:13,Foul,train,hayır,373361,visible,away,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,08:07,Foul,train,evet,487705,visible,away,505971-822856
-germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,10:33,Foul,train,evet,633658,visible,away,
+germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,10:33,Foul,train,hayır,633658,visible,away,
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,25:04,Foul,train,evet,1504755,visible,home,1516991-1589832
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,26:13,Foul,train,evet,1573153,visible,away,1596082-1605461
 germany_bundesliga/2016-2017/2017-02-04 - 20-30 Dortmund 1 - 0 RB Leipzig,2,28:36,Foul,train,hayır,1716180,visible,away,
@@ -6473,7 +6473,7 @@ italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,18:39,Foul,tr
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,22:15,Foul,train,hayır,1335174,visible,away,1343794-1346685
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,23:45,Foul,train,evet,1425326,visible,away,1436572-1439884
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,24:29,Foul,train,hayır,1469900,visible,home,
-italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,34:44,Foul,train,evet,2084569,visible,away,2099093-2124652
+italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,34:44,Foul,train,hayır,2084569,visible,away,2099093-2124652
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,35:33,Foul,train,hayır,2133133,visible,home,
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,37:56,Foul,train,hayır,2276998,visible,away,2289785-2300666;2300666-2305060
 italy_serie-a/2014-2015/2015-02-15 - 14-30 AC Milan 1 - 1 Empoli,1,43:04,Foul,train,evet,2584498,visible,home,2598223-2602159
@@ -6992,7 +6992,7 @@ italy_serie-a/2015-2016/2015-09-27 - 21-45 Inter 1 - 4 Fiorentina,2,39:37,Foul,,
 italy_serie-a/2015-2016/2015-09-27 - 21-45 Inter 1 - 4 Fiorentina,2,44:38,Foul,,hayır,2678215,visible,away,2701571-2707571
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,02:28,Foul,train,evet,148322,visible,home,161751-239987
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,05:30,Foul,train,evet,330658,visible,home,346521-351391;351391-389743
-italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,06:21,Foul,train,evet,381201,visible,away,394298-462994
+italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,06:21,Foul,train,hayır,381201,visible,away,394298-462994
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,08:30,Foul,train,evet,510419,visible,away,524475-637147
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,19:06,Foul,train,evet,1146968,visible,home,1157194-1162843;1162843-1241332
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,1,22:20,Foul,train,evet,1340452,visible,home,1372207-1505804
@@ -7014,10 +7014,10 @@ italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,11:44,Foul,tra
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,13:51,Foul,train,evet,831443,visible,home,854871-865448;865448-903696
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,20:26,Foul,train,evet,1226710,visible,away,1239739-1269422
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,20:58,Foul,train,evet,1258579,visible,home,1278331-1358832
-italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,22:13,Foul,train,evet,1333708,visible,away,
+italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,22:13,Foul,train,hayır,1333708,visible,away,
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,23:57,Foul,train,hayır,1437956,visible,home,
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,26:53,Foul,train,hayır,1613839,visible,away,1627501-1658798
-italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,27:58,Foul,train,evet,1678370,visible,home,
+italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,27:58,Foul,train,hayır,1678370,visible,home,
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,39:41,Foul,train,hayır,2381771,visible,home,
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,41:48,Foul,train,hayır,2508450,visible,away,
 italy_serie-a/2015-2016/2015-11-01 - 22-45 Lazio 1 - 3 AC Milan,2,45:22,Foul,train,hayır,2722773,visible,away,2735497-2740388
@@ -7072,7 +7072,7 @@ italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,1,40:31,Foul,tr
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,1,41:44,Foul,train,hayır,2504683,visible,away,2517953-2596934
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,01:16,Foul,train,hayır,76041,visible,away,
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,02:27,Foul,train,evet,147251,visible,home,159839-211602
-italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,03:39,Foul,train,evet,219262,visible,away,239319-245419;245419-331069
+italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,03:39,Foul,train,hayır,219262,visible,away,239319-245419;245419-331069
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,05:20,Foul,train,evet,320914,visible,home,336163-485771
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,11:36,Foul,train,evet,696236,visible,away,716737-774770
 italy_serie-a/2015-2016/2015-11-22 - 22-45 Inter 4 - 0 Frosinone,2,12:48,Foul,train,evet,768070,visible,home,781749-988227
@@ -7491,7 +7491,7 @@ italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,04:33,Foul,tra
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,09:40,Foul,train,evet,580257,visible,home,593222-741953
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,10:33,Foul,train,hayır,633215,visible,home,
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,12:02,Foul,train,evet,722766,visible,home,750212-992603
-italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,13:43,Foul,train,evet,823417,visible,away,
+italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,13:43,Foul,train,hayır,823417,visible,away,
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,18:35,Foul,train,hayır,1115540,visible,home,
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,21:19,Foul,train,hayır,1279726,visible,away,
 italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,2,21:57,Foul,train,evet,1317812,visible,home,1341848-1455470
@@ -7676,7 +7676,7 @@ italy_serie-a/2016-2017/2016-11-05 - 22-45 Napoli 1 - 1 Lazio,2,42:19,Foul,,hay�
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,02:22,Foul,train,evet,142682,visible,home,152691-164345
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,03:47,Foul,train,evet,227988,visible,home,239226-245048
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,04:30,Foul,train,hayır,270138,visible,away,
-italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,05:20,Foul,train,evet,320163,visible,home,
+italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,05:20,Foul,train,hayır,320163,visible,home,
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,08:33,Foul,train,evet,513669,visible,home,526719-535750
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,09:56,Foul,train,hayır,596223,visible,home,
 italy_serie-a/2016-2017/2016-11-06 - 17-00 Palermo 1 - 2 AC Milan,1,12:58,Foul,train,evet,778172,visible,away,791394-797382
@@ -7718,7 +7718,7 @@ italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,17:11,Foul,tr
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,20:57,Foul,train,hayır,1257711,visible,home,
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,22:44,Foul,train,evet,1364158,visible,home,1376346-1380112
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,25:30,Foul,train,hayır,1530722,visible,home,
-italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,32:11,Foul,train,evet,1931242,visible,home,
+italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,32:11,Foul,train,hayır,1931242,visible,home,
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,1,38:48,Foul,train,evet,2328218,visible,home,2343679-2356165
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,2,00:16,Foul,train,hayır,16873,visible,away,
 italy_serie-a/2016-2017/2016-11-06 - 22-45 AS Roma 3 - 0 Bologna,2,06:40,Foul,train,hayır,400978,visible,home,
@@ -7767,7 +7767,7 @@ italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,04:28,Foul,tra
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,05:39,Foul,train,hayır,339347,visible,away,
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,11:27,Foul,train,evet,687642,visible,away,704915-745530
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,14:09,Foul,train,hayır,849820,visible,home,
-italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,14:23,Foul,train,evet,863919,visible,home,877481-969692
+italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,14:23,Foul,train,hayır,863919,visible,home,877481-969692
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,18:47,Foul,train,hayır,1127701,visible,away,
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,21:26,Foul,train,hayır,1286826,visible,home,
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,1,27:41,Foul,train,evet,1661073,visible,home,1674569-1732014
@@ -7787,7 +7787,7 @@ italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,18:53,Foul,tra
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,19:34,Foul,train,hayır,1174421,visible,away,
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,26:43,Foul,train,evet,1603230,visible,away,1617331-1859359
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,29:11,Foul,train,hayır,1751533,visible,home,
-italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,31:25,Foul,train,evet,1885121,visible,home,
+italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,31:25,Foul,train,hayır,1885121,visible,home,
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,32:01,Foul,train,evet,1921476,visible,away,1949483-1953453
 italy_serie-a/2016-2017/2016-11-20 - 22-45 AC Milan 2 - 2 Inter,2,36:21,Foul,train,hayır,2181527,visible,home,
 italy_serie-a/2016-2017/2016-11-26 - 22-45 Empoli 1 - 4 AC Milan,1,01:12,Foul,,hayır,72364,visible,home,83498-129676
@@ -7858,7 +7858,7 @@ italy_serie-a/2016-2017/2016-11-27 - 22-45 AS Roma 3 - 2 Pescara,2,45:49,Foul,tr
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,02:05,Foul,train,hayır,125778,visible,home,
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,12:49,Foul,train,evet,769391,visible,away,786914-829977
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,13:42,Foul,train,evet,822923,visible,home,835475-894121
-italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,16:26,Foul,train,evet,986068,visible,home,
+italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,16:26,Foul,train,hayır,986068,visible,home,
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,18:20,Foul,train,hayır,1100006,visible,away,
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,19:11,Foul,train,evet,1151690,visible,home,1169461-1223519
 italy_serie-a/2016-2017/2016-12-04 - 14-30 AC Milan 2 - 1 Crotone,1,21:24,Foul,train,evet,1284437,visible,home,1299627-1357950
@@ -8343,7 +8343,7 @@ italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,1,37:39,Foul,tra
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,1,40:46,Foul,train,hayır,2446519,visible,away,
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,00:25,Foul,train,evet,25638,visible,home,38108-73844
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,03:01,Foul,train,hayır,181184,visible,away,
-italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,04:04,Foul,train,evet,244031,visible,home,
+italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,04:04,Foul,train,hayır,244031,visible,home,
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,05:03,Foul,train,hayır,303319,visible,away,
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,05:48,Foul,train,hayır,348622,not shown,home,
 italy_serie-a/2016-2017/2017-02-19 - 20-00 AS Roma 4 - 1 Torino,2,07:11,Foul,train,hayır,431761,visible,home,
@@ -8495,7 +8495,7 @@ italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,15:26,Foul,trai
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,18:25,Foul,train,evet,1105515,visible,home,1127654-1131730
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,23:06,Foul,train,evet,1386989,visible,away,1403513-1415045;1415045-1418827
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,29:44,Foul,train,evet,1784449,visible,home,1816315-1855795
-italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,31:07,Foul,train,evet,1867049,visible,home,
+italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,31:07,Foul,train,hayır,1867049,visible,home,
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,33:23,Foul,train,hayır,2003097,visible,away,
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,33:50,Foul,train,evet,2030568,visible,away,2059961-2066669;2066669-2070803
 italy_serie-a/2016-2017/2017-03-19 - 14-30 Empoli 2 - 3 Napoli,2,35:40,Foul,train,evet,2140919,visible,away,2172068-2175779;2175779-2179887;2179887-2184306
@@ -8569,7 +8569,7 @@ italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,18:34,Foul,tr
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,21:47,Foul,train,hayır,1307576,visible,home,
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,22:40,Foul,train,evet,1360567,visible,away,1382631-1394666
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,27:10,Foul,train,hayır,1630207,visible,away,
-italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,32:27,Foul,train,evet,1947990,visible,away,
+italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,32:27,Foul,train,hayır,1947990,visible,away,
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,35:31,Foul,train,evet,2131226,visible,home,2143159-2152009
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,37:39,Foul,train,hayır,2259606,not shown,away,2271986-2306047
 italy_serie-a/2016-2017/2017-04-09 - 16-00 Bologna 0 - 3 AS Roma,2,38:47,Foul,train,hayır,2327994,visible,home,2352400-2355464
@@ -8671,14 +8671,14 @@ italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,1,38:20,Foul,tr
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,1,39:01,Foul,train,evet,2341999,visible,home,2370578-2375412
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,1,40:55,Foul,train,evet,2455500,visible,away,2470795-2486288;2494920-2511951
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,04:37,Foul,train,hayır,277949,visible,away,
-italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,09:07,Foul,train,evet,547970,visible,away,
+italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,09:07,Foul,train,hayır,547970,visible,away,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,22:43,Foul,train,hayır,1363999,visible,home,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,23:37,Foul,train,hayır,1417773,visible,away,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,26:45,Foul,train,evet,1605456,visible,away,1620864-1625723
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,28:12,Foul,train,hayır,1692097,visible,home,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,33:54,Foul,train,evet,2034453,visible,home,2049047-2058106
-italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,38:27,Foul,train,evet,2307740,visible,away,
-italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,38:53,Foul,train,evet,2333486,visible,away,
+italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,38:27,Foul,train,hayır,2307740,visible,away,
+italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,38:53,Foul,train,hayır,2333486,visible,away,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,40:50,Foul,train,evet,2450173,visible,away,2464574-2468774
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,43:17,Foul,train,hayır,2597031,visible,away,
 italy_serie-a/2016-2017/2017-04-24 - 21-45 Pescara 1 - 4 AS Roma,2,43:51,Foul,train,hayır,2631387,visible,home,
@@ -8881,7 +8881,7 @@ spain_laliga/2014-2015/2015-02-14 - 20-00 Real Madrid 2 - 0 Dep. La Coruna,2,35:
 spain_laliga/2014-2015/2015-02-14 - 20-00 Real Madrid 2 - 0 Dep. La Coruna,2,37:34,Foul,,hayır,2254864,visible,away,2283470-2287543;2287543-2290749
 spain_laliga/2014-2015/2015-02-14 - 20-00 Real Madrid 2 - 0 Dep. La Coruna,2,39:41,Foul,,hayır,2381036,visible,away,
 spain_laliga/2014-2015/2015-02-14 - 20-00 Real Madrid 2 - 0 Dep. La Coruna,2,43:13,Foul,,hayır,2593606,visible,away,
-spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga,1,03:35,Foul,train,evet,215101,visible,away,
+spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga,1,03:35,Foul,train,hayır,215101,visible,away,
 spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga,1,04:20,Foul,train,hayır,260430,visible,home,
 spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga,1,11:20,Foul,train,hayır,680783,visible,home,
 spain_laliga/2014-2015/2015-02-21 - 18-00 Barcelona 0 - 1 Malaga,1,21:17,Foul,train,evet,1277431,visible,away,1294532-1307305
@@ -9517,7 +9517,7 @@ spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,35:31,
 spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,36:53,Foul,train,evet,2213892,visible,home,2235811-2238262
 spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,38:49,Foul,train,hayır,2329157,visible,away,
 spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,39:12,Foul,train,hayır,2352236,visible,home,2369733-2455992
-spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,42:15,Foul,train,evet,2535544,visible,home,2551076-2555962
+spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,42:15,Foul,train,hayır,2535544,visible,home,2551076-2555962
 spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,43:29,Foul,train,hayır,2609798,visible,away,2635929-2639700
 spain_laliga/2015-2016/2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid,2,44:52,Foul,train,hayır,2692280,visible,away,
 spain_laliga/2015-2016/2015-10-24 - 17-00 Celta Vigo 1 - 3 Real Madrid,1,00:16,Foul,,hayır,16742,visible,away,
@@ -9601,7 +9601,7 @@ spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,16:52,Fo
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,21:49,Foul,train,hayır,1309446,visible,home,
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,24:22,Foul,train,hayır,1462983,visible,home,
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,30:00,Foul,train,hayır,1800010,not shown,away,
-spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,33:32,Foul,train,evet,2012100,visible,away,
+spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,33:32,Foul,train,hayır,2012100,visible,away,
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,36:17,Foul,train,hayır,2177877,visible,away,
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,37:20,Foul,train,evet,2240721,visible,home,2262775-2270075;2270075-2275485
 spain_laliga/2015-2016/2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona,2,38:46,Foul,train,evet,2326337,visible,home,2357561-2367945;2367945-2374474
@@ -10025,7 +10025,7 @@ spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,28:29,Fo
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,30:12,Foul,train,evet,1812642,visible,away,1827628-2146379
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,30:35,Foul,train,hayır,1835230,visible,away,
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,39:46,Foul,train,evet,2386525,visible,home,2404336-2407732
-spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,41:51,Foul,train,evet,2511000,visible,home,
+spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,41:51,Foul,train,hayır,2511000,visible,home,
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,1,43:56,Foul,train,evet,2636428,visible,away,2681989-2687989
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,2,01:31,Foul,train,evet,91680,visible,away,111420-116165
 spain_laliga/2015-2016/2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid,2,12:44,Foul,train,evet,764411,visible,home,780604-786253;786253-1038973
@@ -10247,7 +10247,7 @@ spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,13:18,Fou
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,16:16,Foul,train,evet,976446,visible,home,997426-1111691
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,25:09,Foul,train,hayır,1509102,visible,home,
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,30:28,Foul,train,hayır,1828797,visible,home,
-spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,36:00,Foul,train,evet,2160935,not shown,away,
+spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,36:00,Foul,train,hayır,2160935,not shown,away,
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,36:23,Foul,train,evet,2183060,visible,away,2205817-2215352
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,37:26,Foul,train,evet,2246900,visible,home,2277692-2281796
 spain_laliga/2016-2017/2016-08-28 - 21-15 Ath Bilbao 0 - 1 Barcelona,2,38:53,Foul,train,hayır,2333195,visible,away,2350936-2367567
@@ -10313,7 +10313,7 @@ spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,04:02,Fou
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,12:11,Foul,train,evet,731978,visible,away,751673-757998;757998-764011;820605-828613
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,19:46,Foul,train,evet,1186800,visible,home,1215090-1482276
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,26:55,Foul,train,evet,1615044,visible,home,1633940-1642106
-spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,39:23,Foul,train,evet,2363556,not shown,home,
+spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,39:23,Foul,train,hayır,2363556,not shown,home,
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,40:12,Foul,train,evet,2412757,visible,away,2431778-2437219;2437219-2522210
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,1,43:02,Foul,train,evet,2582321,visible,home,2605860-2739100
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,06:58,Foul,train,evet,418774,visible,home,440749-451743;451743-463066
@@ -10323,7 +10323,7 @@ spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,11:27,Fou
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,18:20,Foul,train,evet,1100488,visible,home,1123647-1128602
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,21:22,Foul,train,evet,1282386,visible,home,1303295-1346097
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,23:57,Foul,train,hayır,1437614,visible,away,
-spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,26:47,Foul,train,evet,1607399,visible,home,
+spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,26:47,Foul,train,hayır,1607399,visible,home,
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,28:54,Foul,train,evet,1734881,visible,home,1755756-1784304
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,30:26,Foul,train,hayır,1826308,not shown,away,
 spain_laliga/2016-2017/2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid,2,37:17,Foul,train,hayır,2237240,visible,home,
@@ -10464,7 +10464,7 @@ spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,07:28,Foul,t
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,14:44,Foul,train,evet,884059,visible,away,900730-952759
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,23:00,Foul,train,evet,1380779,visible,home,1396674-1539329
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,27:01,Foul,train,hayır,1621478,visible,home,
-spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,30:23,Foul,train,evet,1823784,visible,home,
+spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,30:23,Foul,train,hayır,1823784,visible,home,
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,33:11,Foul,train,hayır,1991913,visible,away,2013936-2132489
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,41:02,Foul,train,hayır,2462995,visible,home,
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,2,00:06,Foul,train,hayır,6578,visible,home,
@@ -10578,11 +10578,11 @@ spain_laliga/2016-2017/2016-11-06 - 14-00 Real Madrid 3 - 0 Leganes,2,45:34,Foul
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,05:00,Foul,train,hayır,300613,visible,home,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,14:01,Foul,train,hayır,841385,visible,away,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,14:44,Foul,train,evet,884812,visible,home,902536-955210
-spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,16:55,Foul,train,evet,1015884,visible,away,
+spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,16:55,Foul,train,hayır,1015884,visible,away,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,21:05,Foul,train,evet,1265567,visible,away,1310837-1316404;1316404-1441395
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,23:28,Foul,train,hayır,1408258,visible,away,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,26:46,Foul,train,hayır,1606099,visible,home,
-spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,30:51,Foul,train,evet,1851659,visible,home,
+spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,30:51,Foul,train,hayır,1851659,visible,home,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,1,33:27,Foul,train,evet,2007971,visible,home,2028328-2287738
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,09:00,Foul,train,evet,540524,visible,home,570059-575055;575055-579804
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,16:05,Foul,train,evet,965095,visible,away,1046461-1095209
@@ -10592,7 +10592,7 @@ spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,22:49,Foul,tr
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,25:54,Foul,train,hayır,1554530,visible,home,
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,30:48,Foul,train,evet,1848197,visible,away,1865721-1926909
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,31:56,Foul,train,evet,1916775,visible,away,1934662-2011414
-spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,33:18,Foul,train,evet,1998996,visible,away,2018577-2031626
+spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,33:18,Foul,train,hayır,1998996,visible,away,2018577-2031626
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,33:41,Foul,train,hayır,2021558,visible,home,2038474-2088119
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,39:02,Foul,train,evet,2342432,visible,home,2374694-2380458;2421093-2536001
 spain_laliga/2016-2017/2016-11-19 - 18-15 Barcelona 0 - 0 Malaga,2,41:58,Foul,train,hayır,2518577,visible,home,
@@ -10656,7 +10656,7 @@ spain_laliga/2016-2017/2016-11-26 - 18-15 Real Madrid 2 - 1 Gijon,2,25:41,Foul,,
 spain_laliga/2016-2017/2016-11-26 - 18-15 Real Madrid 2 - 1 Gijon,2,31:26,Foul,,hayır,1886119,visible,home,1927712-1936753;1936753-1961153
 spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,00:48,Foul,train,evet,48053,visible,away,64159-69503
 spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,03:28,Foul,train,evet,208258,visible,home,223488-281965
-spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,04:06,Foul,train,evet,246118,visible,away,
+spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,04:06,Foul,train,hayır,246118,visible,away,
 spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,05:39,Foul,train,hayır,339256,visible,home,
 spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,11:37,Foul,train,hayır,697814,visible,home,
 spain_laliga/2016-2017/2016-11-27 - 22-45 Real Sociedad 1 - 1 Barcelona,1,13:14,Foul,train,evet,794245,visible,away,807428-841294
@@ -10696,7 +10696,7 @@ spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,02:02,Fo
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,03:41,Foul,train,hayır,221467,visible,away,
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,06:27,Foul,train,evet,387729,visible,away,400475-406723
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,13:25,Foul,train,evet,805197,visible,home,830179-836806;836806-841813
-spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,16:45,Foul,train,evet,1005663,visible,home,
+spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,16:45,Foul,train,hayır,1005663,visible,home,
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,20:00,Foul,train,evet,1200239,visible,away,1215488-1222225
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,20:42,Foul,train,hayır,1242379,visible,home,
 spain_laliga/2016-2017/2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid,2,23:26,Foul,train,hayır,1406792,visible,away,
@@ -10721,7 +10721,7 @@ spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,02:
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,04:13,Foul,train,hayır,253317,visible,away,
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,06:12,Foul,train,hayır,372526,visible,home,
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,07:37,Foul,train,hayır,457444,visible,home,
-spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,09:16,Foul,train,evet,556107,visible,away,
+spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,09:16,Foul,train,hayır,556107,visible,away,
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,13:15,Foul,train,evet,795516,visible,away,819335-830109;830109-923722
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,15:10,Foul,train,evet,910864,visible,home,930127-934650
 spain_laliga/2016-2017/2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna,2,28:20,Foul,train,hayır,1700875,visible,away,
@@ -10816,7 +10816,7 @@ spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,02:30,Fou
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,08:57,Foul,train,hayır,537947,visible,away,556616-560831;566489-576864
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,10:52,Foul,train,hayır,652063,visible,away,
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,20:01,Foul,train,hayır,1201077,visible,away,
-spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,23:09,Foul,train,evet,1389452,visible,away,
+spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,23:09,Foul,train,hayır,1389452,visible,away,
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,24:08,Foul,train,hayır,1448729,visible,home,
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,31:37,Foul,train,evet,1897258,visible,away,1918493-1925509;1925509-1929816
 spain_laliga/2016-2017/2017-01-14 - 18-15 Barcelona 5 - 0 Las Palmas,2,37:28,Foul,train,hayır,2248533,visible,home,
@@ -10884,7 +10884,7 @@ spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,1,31:03,Foul,tra
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,1,34:50,Foul,train,hayır,2090541,visible,away,2114085-2118421
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,1,36:51,Foul,train,hayır,2211358,visible,away,
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,1,42:20,Foul,train,evet,2540934,visible,away,2566011-2568272
-spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,04:00,Foul,train,evet,240003,visible,away,
+spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,04:00,Foul,train,hayır,240003,visible,away,
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,04:30,Foul,train,evet,270847,visible,away,290419-292049
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,07:42,Foul,train,hayır,462163,visible,away,
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,10:17,Foul,train,evet,617433,visible,home,633804-638985
@@ -11049,7 +11049,7 @@ spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,1,28:58,F
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,1,31:19,Foul,train,hayır,1879091,visible,away,
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,1,43:27,Foul,train,hayır,2607198,visible,home,
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,06:55,Foul,train,hayır,415971,visible,home,
-spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,08:40,Foul,train,evet,520375,visible,home,
+spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,08:40,Foul,train,hayır,520375,visible,home,
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,13:35,Foul,train,hayır,815655,visible,away,
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,17:13,Foul,train,hayır,1033776,visible,home,
 spain_laliga/2016-2017/2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid,2,20:56,Foul,train,evet,1256651,visible,away,1273774-1388402
@@ -11127,7 +11127,7 @@ spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,1,31:32,Foul,t
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,1,33:49,Foul,train,hayır,2029873,visible,home,
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,1,43:47,Foul,train,hayır,2627676,visible,home,2641106-2646558
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,10:04,Foul,train,hayır,604703,visible,home,625306-735754
-spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,11:09,Foul,train,evet,669804,visible,home,
+spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,11:09,Foul,train,hayır,669804,visible,home,
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,12:07,Foul,train,hayır,727115,visible,away,741635-884213
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,12:38,Foul,train,hayır,758448,visible,away,
 spain_laliga/2016-2017/2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid,2,13:10,Foul,train,hayır,790625,visible,away,
@@ -11178,7 +11178,7 @@ spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,1,37:36
 spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,05:37,Foul,train,evet,337853,visible,away,353287-439405
 spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,15:28,Foul,train,hayır,928235,visible,away,942946-1162924
 spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,17:10,Foul,train,hayır,1030822,visible,home,
-spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,20:44,Foul,train,evet,1244703,visible,away,
+spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,20:44,Foul,train,hayır,1244703,visible,away,
 spain_laliga/2016-2017/2017-03-12 - 18-15 Dep. La Coruna 2 - 1 Barcelona,2,44:43,Foul,train,hayır,2683710,visible,home,2700003-2706003
 spain_laliga/2016-2017/2017-03-12 - 22-45 Real Madrid 2 - 1 Betis,1,01:07,Foul,,hayır,67332,visible,away,
 spain_laliga/2016-2017/2017-03-12 - 22-45 Real Madrid 2 - 1 Betis,1,18:19,Foul,,hayır,1099391,visible,away,
@@ -11286,7 +11286,7 @@ spain_laliga/2016-2017/2017-04-02 - 17-15 Real Madrid 3 - 0 Alaves,2,38:28,Foul,
 spain_laliga/2016-2017/2017-04-02 - 17-15 Real Madrid 3 - 0 Alaves,2,41:22,Foul,,hayır,2482470,visible,away,2507022-2585587
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,09:43,Foul,train,evet,583933,visible,home,599268-623021
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,11:48,Foul,train,evet,708099,visible,home,719857-738233
-spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,13:53,Foul,train,evet,833314,visible,home,851516-952830
+spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,13:53,Foul,train,hayır,833314,visible,home,851516-952830
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,19:29,Foul,train,evet,1169178,visible,home,1183218-1242356
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,20:30,Foul,train,evet,1230185,visible,away,1247865-1256537
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,1,21:59,Foul,train,evet,1319482,visible,home,1339521-1437040
@@ -11301,7 +11301,7 @@ spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,13:05,Fou
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,13:45,Foul,train,evet,825122,visible,home,844466-902403
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,14:46,Foul,train,evet,886215,visible,away,910907-1045061
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,16:10,Foul,train,hayır,970652,visible,away,
-spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,22:06,Foul,train,evet,1326055,visible,away,
+spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,22:06,Foul,train,hayır,1326055,visible,away,
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,23:01,Foul,train,evet,1381763,visible,home,1400771-1406190;1406190-1447879;1455600-1539984
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,28:58,Foul,train,hayır,1738904,visible,home,
 spain_laliga/2016-2017/2017-04-02 - 21-45 Granada CF 1 - 4 Barcelona,2,31:45,Foul,train,evet,1905260,visible,away,1928421-1934471;1934471-2004553
@@ -11420,7 +11420,7 @@ spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,1,39:34,
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,1,40:17,Foul,train,hayır,2417528,visible,home,2431635-2433061
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,01:52,Foul,train,hayır,112450,visible,away,127076-159165
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,03:21,Foul,train,evet,201896,visible,away,222633-228252;228252-231265
-spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,05:05,Foul,train,evet,305748,visible,away,
+spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,05:05,Foul,train,hayır,305748,visible,away,
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,06:20,Foul,train,hayır,380318,visible,home,
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,13:11,Foul,train,evet,791987,visible,away,806227-811913
 spain_laliga/2016-2017/2017-04-15 - 21-45 Barcelona 3 - 2 Real Sociedad,2,16:00,Foul,train,hayır,960771,visible,away,975913-983103;983103-989124;989124-995348
@@ -11532,7 +11532,7 @@ spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,07:44,Fou
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,13:37,Foul,train,hayır,817889,visible,home,
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,14:06,Foul,train,hayır,846290,visible,away,
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,15:34,Foul,train,hayır,934744,visible,home,952123-1117016
-spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,18:20,Foul,train,evet,1100488,visible,away,1122054-1126139;1126139-1139166
+spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,18:20,Foul,train,hayır,1100488,visible,away,1122054-1126139;1126139-1139166
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,26:35,Foul,train,hayır,1595821,visible,away,
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,27:57,Foul,train,evet,1677678,visible,away,1698285-1706066
 spain_laliga/2016-2017/2017-05-06 - 19-30 Barcelona 4 - 1 Villarreal,1,37:36,Foul,train,hayır,2256316,visible,away,
@@ -11557,7 +11557,7 @@ spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,21:28,F
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,28:44,Foul,train,hayır,1724971,visible,home,
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,31:17,Foul,train,evet,1877783,visible,away,1892967-2093223
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,33:19,Foul,train,hayır,1999885,visible,away,
-spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,39:46,Foul,train,evet,2386992,visible,away,
+spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,1,39:46,Foul,train,hayır,2386992,visible,away,
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,2,08:22,Foul,train,hayır,502127,visible,home,
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,2,10:50,Foul,train,hayır,650180,visible,away,
 spain_laliga/2016-2017/2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid,2,14:27,Foul,train,hayır,867984,visible,home,
@@ -11663,7 +11663,7 @@ spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,08:29,Foul,
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,10:32,Foul,train,evet,632014,visible,away,645962-650774;650774-676214
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,18:30,Foul,train,evet,1110130,visible,home,1125223-1162386
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,19:19,Foul,train,evet,1159239,visible,away,1174066-1176815
-spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,27:20,Foul,train,evet,1640127,visible,away,
+spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,27:20,Foul,train,hayır,1640127,visible,away,
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,28:00,Foul,train,evet,1680900,visible,away,1698784-1702169
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,2,04:40,Foul,train,hayır,280421,visible,home,345351-350217
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,2,11:02,Foul,train,hayır,662146,visible,home,

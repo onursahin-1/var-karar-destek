@@ -76,7 +76,7 @@ england_epl/2015-2016/2015-09-26 - 17-00 Leicester 2 - 5 Arsenal,2,41:56,Direct 
 england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,1,03:57,Direct free-kick,train,hayır,237184,visible,home,250776-256318
 england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,2,08:25,Direct free-kick,train,hayır,505033,visible,home,516841-518775
 england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,2,28:00,Direct free-kick,train,hayır,1680102,visible,home,1687442-1692697;1692697-1697874;1697874-1712195
-england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,2,32:54,Direct free-kick,train,evet,1974923,visible,away,1992018-1997385;1997385-2002081;2002081-2004373
+england_epl/2015-2016/2015-09-26 - 17-00 Liverpool 3 - 2 Aston Villa,2,32:54,Direct free-kick,train,hayır,1974923,visible,away,1992018-1997385;1997385-2002081;2002081-2004373
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,07:53,Direct free-kick,val,hayır,473095,visible,home,
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,10:13,Direct free-kick,val,hayır,613754,visible,away,
 england_epl/2015-2016/2015-09-26 - 17-00 Manchester United 3 - 0 Sunderland,1,16:17,Direct free-kick,val,hayır,977103,visible,home,
@@ -236,14 +236,14 @@ england_epl/2015-2016/2016-02-27 - 18-00 Southampton 1 - 2 Chelsea,2,11:02,Direc
 england_epl/2015-2016/2016-02-27 - 18-00 Southampton 1 - 2 Chelsea,2,20:04,Direct free-kick,val,hayır,1204791,not shown,away,
 england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea,1,39:27,Direct free-kick,test,hayır,2367579,visible,away,2382337-2387715;2387715-2390888
 england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea,2,27:51,Direct free-kick,test,hayır,1671471,visible,home,
-england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea,2,30:58,Direct free-kick,test,evet,1858428,visible,away,
+england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea,2,30:58,Direct free-kick,test,hayır,1858428,visible,away,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,01:13,Direct free-kick,train,hayır,73550,visible,home,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,04:28,Direct free-kick,train,hayır,268194,visible,home,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,1,11:15,Direct free-kick,train,hayır,675375,visible,away,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,29:42,Direct free-kick,train,hayır,1782235,visible,away,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,37:43,Direct free-kick,train,hayır,2263964,visible,home,
 england_epl/2015-2016/2016-03-02 - 23-00 Liverpool 3 - 0 Manchester City,2,39:00,Direct free-kick,train,hayır,2340245,visible,home,2358386-2447974
-england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,25:40,Direct free-kick,train,evet,1540857,visible,away,
+england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,1,25:40,Direct free-kick,train,hayır,1540857,visible,away,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,2,08:13,Direct free-kick,train,hayır,493224,visible,home,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,2,19:24,Direct free-kick,train,hayır,1164021,visible,home,
 england_epl/2015-2016/2016-03-05 - 18-00 Chelsea 1 - 1 Stoke City,2,28:32,Direct free-kick,train,hayır,1712567,visible,home,1725595-1727372
@@ -277,12 +277,12 @@ england_epl/2015-2016/2016-04-23 - 17-00 Bournemouth 1 - 4 Chelsea,1,25:21,Direc
 england_epl/2015-2016/2016-04-23 - 17-00 Bournemouth 1 - 4 Chelsea,2,20:43,Direct free-kick,val,hayır,1243677,visible,home,
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,1,01:53,Direct free-kick,train,hayır,113396,visible,home,
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,1,45:19,Direct free-kick,train,hayır,2719209,visible,home,
-england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,05:10,Direct free-kick,train,evet,310416,visible,home,
+england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,05:10,Direct free-kick,train,hayır,310416,visible,home,
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,08:26,Direct free-kick,train,hayır,506952,visible,away,
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,28:19,Direct free-kick,train,hayır,1699828,visible,away,1712765-1924496
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,33:28,Direct free-kick,train,hayır,2008076,visible,home,
 england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,42:09,Direct free-kick,train,hayır,2529676,visible,home,
-england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,44:16,Direct free-kick,train,evet,2656488,visible,away,
+england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,44:16,Direct free-kick,train,hayır,2656488,visible,away,
 england_epl/2016-2017/2016-08-14 - 18-00 Arsenal 3 - 4 Liverpool,1,15:54,Direct free-kick,train,hayır,954965,visible,home,
 england_epl/2016-2017/2016-08-14 - 18-00 Arsenal 3 - 4 Liverpool,1,24:51,Direct free-kick,train,hayır,1491127,visible,away,
 england_epl/2016-2017/2016-08-14 - 18-00 Arsenal 3 - 4 Liverpool,1,29:02,Penalty,train,hayır,1742657,visible,home,1761868-1769238;1769238-1772625
@@ -332,7 +332,7 @@ england_epl/2016-2017/2016-10-15 - 14-30 Chelsea 3 - 0 Leicester,1,40:07,Direct 
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,1,05:33,Direct free-kick,train,hayır,333114,visible,away,
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,1,10:18,Direct free-kick,train,hayır,618334,visible,away,
 england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,1,30:58,Direct free-kick,train,hayır,1858892,visible,home,
-england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,1,43:52,Direct free-kick,train,evet,2632190,visible,home,
+england_epl/2016-2017/2016-10-17 - 22-00 Liverpool 0 - 0 Manchester United,1,43:52,Direct free-kick,train,hayır,2632190,visible,home,
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,07:10,Direct free-kick,val,hayır,430582,visible,home,444882-449456;449456-456346
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,19:43,Direct free-kick,val,hayır,1183100,visible,away,1213572-1220236;1220236-1227310;1227310-1229964
 england_epl/2016-2017/2016-10-22 - 17-00 Arsenal 0 - 0 Middlesbrough,1,22:32,Direct free-kick,val,hayır,1352328,visible,home,1365717-1376883
@@ -350,8 +350,8 @@ england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,1,20:50,Direct
 england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,1,27:33,Direct free-kick,train,hayır,1653190,visible,home,
 england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,1,30:46,Direct free-kick,train,hayır,1846028,visible,away,1857754-1867395
 england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,2,05:58,Direct free-kick,train,evet,358739,visible,home,
-england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,2,19:46,Penalty,train,evet,1186486,visible,home,1205995-1212264;1212264-1222602
-england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,2,29:54,Direct free-kick,train,evet,1794250,visible,away,1809213-1815468
+england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,2,19:46,Penalty,train,hayır,1186486,visible,home,1205995-1212264;1212264-1222602
+england_epl/2016-2017/2016-10-29 - 14-30 Sunderland 1 - 4 Arsenal,2,29:54,Direct free-kick,train,hayır,1794250,visible,away,1809213-1815468
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,1,19:52,Direct free-kick,train,hayır,1192812,visible,home,1209955-1214271;1214271-1219010;1219010-1221796
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,1,29:45,Direct free-kick,train,hayır,1785285,visible,away,
 england_epl/2016-2017/2016-10-29 - 17-00 Tottenham 1 - 1 Leicester,1,36:33,Direct free-kick,train,evet,2193327,visible,home,
@@ -424,10 +424,10 @@ england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,1,45:17,Direct 
 england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,19:19,Direct free-kick,val,hayır,1159379,visible,away,
 england_epl/2016-2017/2017-04-09 - 18-00 Everton 4 - 2 Leicester,2,34:29,Direct free-kick,val,hayır,2069537,visible,away,
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,06:09,Direct free-kick,train,evet,369127,visible,away,
-england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,34:16,Direct free-kick,train,evet,2056698,visible,home,
-england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,24:22,Direct free-kick,train,evet,1462783,visible,home,
+england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,1,34:16,Direct free-kick,train,hayır,2056698,visible,home,
+england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,24:22,Direct free-kick,train,hayır,1462783,visible,home,
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,35:36,Direct free-kick,train,hayır,2136493,visible,home,
-england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,37:12,Direct free-kick,train,evet,2232991,visible,away,
+england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,37:12,Direct free-kick,train,hayır,2232991,visible,away,
 england_epl/2016-2017/2017-04-26 - 21-45 Arsenal 1 - 0 Leicester,2,48:15,Direct free-kick,train,hayır,2895183,visible,away,2944056-3000155
 england_epl/2016-2017/2017-05-06 - 17-00 Leicester 3 - 0 Watford,1,17:35,Direct free-kick,,hayır,1055568,visible,home,1095624-1101760;1101760-1252043
 england_epl/2016-2017/2017-05-06 - 17-00 Leicester 3 - 0 Watford,1,37:17,Direct free-kick,,hayır,2237647,visible,home,
@@ -590,7 +590,7 @@ europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Bayer Leverkusen 4 - 1
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Bayer Leverkusen 4 - 1 BATE,2,36:24,Direct free-kick,train,hayır,2184883,visible,away,
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,05:13,Penalty,val,hayır,313683,visible,home,329998-333885;333885-337665
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,11:06,Direct free-kick,val,hayır,666008,visible,home,730545-787762
-europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,14:36,Direct free-kick,val,evet,876473,visible,home,909206-914837;914837-919981;919981-925499
+europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,14:36,Direct free-kick,val,hayır,876473,visible,home,909206-914837;914837-919981;919981-925499
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,28:04,Direct free-kick,val,hayır,1684239,visible,home,
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,30:29,Direct free-kick,val,hayır,1829252,visible,away,1846657-1851728;1851728-1857653;1857653-1876545
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Chelsea 4 - 0 Maccabi Tel Aviv,1,48:30,Penalty,val,hayır,2910136,visible,home,2929999-2937122;2937122-2941989
@@ -699,7 +699,7 @@ europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Peter
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,1,19:53,Direct free-kick,train,hayır,1193612,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,03:13,Direct free-kick,train,evet,193405,visible,away,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,06:31,Direct free-kick,train,hayır,391655,visible,away,
-europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,09:19,Direct free-kick,train,evet,559578,visible,home,567981-581466
+europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,09:19,Direct free-kick,train,hayır,559578,visible,home,567981-581466
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,32:53,Direct free-kick,train,hayır,1973046,visible,away,2042252-2048179;2048179-2053264;2053264-2094547
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,45:16,Direct free-kick,train,hayır,2716879,visible,home,
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Maccabi Tel Aviv 1 - 3 FC Porto,1,09:02,Direct free-kick,train,hayır,542276,visible,away,
@@ -774,7 +774,7 @@ europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Celtic 0 - 2 Barcelona
 europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,1,12:57,Direct free-kick,train,hayır,777346,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,1,31:01,Direct free-kick,train,hayır,1861971,visible,away,
 europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,2,12:45,Direct free-kick,train,hayır,765263,visible,home,
-europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,2,25:21,Direct free-kick,train,evet,1521864,visible,home,
+europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,2,25:21,Direct free-kick,train,hayır,1521864,visible,home,
 europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,2,30:10,Direct free-kick,train,hayır,1810957,visible,away,
 europe_uefa-champions-league/2016-2017/2016-11-23 - 22-45 Napoli 0 - 0 Dyn. Kiev,2,40:15,Direct free-kick,train,hayır,2415340,visible,away,
 europe_uefa-champions-league/2016-2017/2016-12-06 - 22-45 Benfica 1 - 2 Napoli,1,06:04,Direct free-kick,train,hayır,364449,visible,away,
@@ -792,7 +792,7 @@ europe_uefa-champions-league/2016-2017/2017-02-15 - 22-45 Real Madrid 3 - 1 Napo
 europe_uefa-champions-league/2016-2017/2017-02-15 - 22-45 Real Madrid 3 - 1 Napoli,2,16:07,Direct free-kick,train,hayır,967719,visible,away,983864-1003764
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,14:22,Direct free-kick,test,hayır,862907,visible,home,880540-884235
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,16:08,Direct free-kick,test,hayır,968234,visible,away,
-europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,25:59,Direct free-kick,test,evet,1559309,visible,home,1595482-1598773
+europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,25:59,Direct free-kick,test,hayır,1559309,visible,home,1595482-1598773
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,1,28:49,Direct free-kick,test,hayır,1729216,visible,home,
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,04:09,Penalty,test,hayır,249800,visible,home,277441-281012;281012-285932;285932-289853
 europe_uefa-champions-league/2016-2017/2017-03-08 - 22-45 Barcelona 6 - 1 Paris SG,2,08:13,Direct free-kick,test,hayır,493367,visible,home,
@@ -832,7 +832,7 @@ france_ligue-1/2015-2016/2015-11-07 - 19-00 Paris SG 5 - 0 Toulouse,2,38:25,Dire
 france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,1,11:23,Direct free-kick,train,hayır,683742,visible,away,
 france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,1,30:19,Direct free-kick,train,evet,1819010,visible,home,
 france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,1,41:32,Direct free-kick,train,hayır,2492399,visible,home,2507895-2518532
-france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,2,10:23,Direct free-kick,train,evet,623022,visible,away,706184-713758
+france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,2,10:23,Direct free-kick,train,hayır,623022,visible,away,706184-713758
 france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,2,15:40,Direct free-kick,train,hayır,940819,visible,home,954015-960234;960234-997414
 france_ligue-1/2016-2017/2016-08-12 - 21-00 Bastia 0 - 1 Paris SG,2,21:42,Direct free-kick,train,hayır,1302219,visible,away,
 france_ligue-1/2016-2017/2016-08-21 - 21-45 Paris SG 3 - 0 Metz,1,01:21,Direct free-kick,val,hayır,81993,visible,home,94852-110508
@@ -905,7 +905,7 @@ france_ligue-1/2016-2017/2016-09-16 - 21-45 Caen 0 - 6 Paris SG,2,28:58,Direct f
 france_ligue-1/2016-2017/2016-09-16 - 21-45 Caen 0 - 6 Paris SG,2,34:33,Direct free-kick,train,hayır,2073922,visible,away,
 france_ligue-1/2016-2017/2016-09-16 - 21-45 Caen 0 - 6 Paris SG,2,36:38,Direct free-kick,train,hayır,2198109,visible,away,
 france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,00:47,Direct free-kick,val,hayır,47625,visible,home,
-france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,02:48,Direct free-kick,val,evet,168101,visible,away,
+france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,02:48,Direct free-kick,val,hayır,168101,visible,away,
 france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,12:55,Direct free-kick,val,hayır,775324,visible,away,
 france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,18:24,Direct free-kick,val,hayır,1104898,visible,home,
 france_ligue-1/2016-2017/2016-09-20 - 22-00 Paris SG 3 - 0 Dijon,1,19:46,Direct free-kick,val,hayır,1186137,visible,away,
@@ -1004,7 +1004,7 @@ france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,19:50,Direct 
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,26:40,Direct free-kick,train,hayır,1600540,not shown,away,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,27:33,Direct free-kick,train,evet,1653539,not shown,away,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,28:30,Direct free-kick,train,hayır,1710115,visible,home,
-france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,30:53,Direct free-kick,train,evet,1853273,visible,away,
+france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,30:53,Direct free-kick,train,hayır,1853273,visible,away,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,33:48,Direct free-kick,train,hayır,2028853,visible,home,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,35:11,Direct free-kick,train,hayır,2111889,visible,home,
 france_ligue-1/2016-2017/2016-10-28 - 21-45 Lille 0 - 1 Paris SG,1,35:47,Direct free-kick,train,hayır,2147392,not shown,away,
@@ -1080,7 +1080,7 @@ france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,33:03,Direct f
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,35:29,Direct free-kick,train,hayır,2129312,visible,home,
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,37:26,Direct free-kick,train,hayır,2246847,not shown,home,
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,40:57,Direct free-kick,train,hayır,2457973,visible,home,2470842-2563998
-france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,44:20,Direct free-kick,train,evet,2660016,visible,home,2668610-2673827
+france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,44:20,Direct free-kick,train,hayır,2660016,visible,home,2668610-2673827
 france_ligue-1/2016-2017/2016-11-27 - 22-45 Lyon 1 - 2 Paris SG,2,45:10,Direct free-kick,train,hayır,2710112,visible,home,
 france_ligue-1/2016-2017/2016-11-30 - 23-00 Paris SG 2 - 0 Angers,1,05:57,Direct free-kick,test,hayır,357588,visible,away,
 france_ligue-1/2016-2017/2016-11-30 - 23-00 Paris SG 2 - 0 Angers,1,07:10,Direct free-kick,test,hayır,430167,not shown,away,
@@ -1104,10 +1104,10 @@ france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,07:20,D
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,08:41,Direct free-kick,val,hayır,521589,not shown,home,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,13:57,Direct free-kick,val,hayır,837145,visible,home,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,18:19,Direct free-kick,val,hayır,1099239,visible,home,
-france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,19:14,Direct free-kick,val,evet,1154879,visible,away,
+france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,19:14,Direct free-kick,val,hayır,1154879,visible,away,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,25:53,Direct free-kick,val,hayır,1553605,not shown,away,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,31:50,Direct free-kick,val,hayır,1910996,visible,home,
-france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,38:09,Direct free-kick,val,evet,2289455,visible,home,
+france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,38:09,Direct free-kick,val,hayır,2289455,visible,home,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,40:27,Direct free-kick,val,hayır,2427474,not shown,away,2446189-2530203
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,41:26,Direct free-kick,val,hayır,2486161,not shown,home,
 france_ligue-1/2016-2017/2016-12-03 - 19-00 Montpellier 3 - 0 Paris SG,1,44:16,Direct free-kick,val,hayır,2656153,not shown,away,
@@ -1144,7 +1144,7 @@ france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,35:34,Direct f
 france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,39:30,Direct free-kick,train,hayır,2370773,not shown,away,
 france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,41:11,Direct free-kick,train,evet,2471310,visible,away,
 france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,41:20,Direct free-kick,train,evet,2480839,not shown,home,
-france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,46:40,Direct free-kick,train,evet,2800235,not shown,home,
+france_ligue-1/2016-2017/2016-12-11 - 22-45 Paris SG 2 - 2 Nice,2,46:40,Direct free-kick,train,hayır,2800235,not shown,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,1,04:31,Direct free-kick,train,hayır,271335,not shown,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,1,07:51,Direct free-kick,train,hayır,471379,not shown,away,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,1,15:15,Direct free-kick,train,hayır,915576,not shown,away,
@@ -1161,7 +1161,7 @@ france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,1,41:58,Dire
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,00:25,Direct free-kick,train,hayır,25868,not shown,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,01:41,Direct free-kick,train,hayır,101465,visible,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,02:12,Direct free-kick,train,hayır,132648,visible,away,
-france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,04:25,Direct free-kick,train,evet,265993,visible,home,
+france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,04:25,Direct free-kick,train,hayır,265993,visible,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,09:32,Direct free-kick,train,hayır,572379,not shown,away,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,10:32,Direct free-kick,train,hayır,632309,not shown,home,
 france_ligue-1/2016-2017/2016-12-17 - 19-00 Guingamp 2 - 1 Paris SG,2,12:45,Direct free-kick,train,hayır,765393,visible,home,
@@ -1199,7 +1199,7 @@ france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,07:14,Direct
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,10:09,Direct free-kick,train,hayır,609933,visible,away,
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,11:32,Direct free-kick,train,hayır,692541,not shown,away,
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,14:00,Direct free-kick,train,hayır,840782,not shown,away,
-france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,23:52,Direct free-kick,train,evet,1432802,visible,home,
+france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,23:52,Direct free-kick,train,hayır,1432802,visible,home,
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,26:43,Direct free-kick,train,hayır,1603499,not shown,home,
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,34:22,Direct free-kick,train,hayır,2062268,not shown,home,
 france_ligue-1/2016-2017/2017-01-21 - 19-00 Nantes 0 - 2 Paris SG,1,37:59,Direct free-kick,train,hayır,2279280,visible,home,
@@ -1221,7 +1221,7 @@ france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,20:59,Dire
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,24:30,Direct free-kick,train,hayır,1470765,not shown,away,
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,26:33,Direct free-kick,train,hayır,1593499,not shown,home,
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,34:23,Direct free-kick,train,hayır,2063984,not shown,away,
-france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,38:18,Direct free-kick,train,evet,2298603,not shown,home,
+france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,1,38:18,Direct free-kick,train,hayır,2298603,not shown,home,
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,2,00:26,Direct free-kick,train,hayır,26705,visible,home,
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,2,05:29,Direct free-kick,train,hayır,329442,not shown,away,
 france_ligue-1/2016-2017/2017-02-10 - 22-45 Bordeaux 0 - 3 Paris SG,2,11:45,Direct free-kick,train,hayır,705964,not shown,home,
@@ -1269,7 +1269,7 @@ france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,37:30,Dir
 france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,37:58,Direct free-kick,train,hayır,2278454,visible,away,
 france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,38:22,Direct free-kick,train,evet,2302320,not shown,away,
 france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,39:09,Direct free-kick,train,hayır,2349486,not shown,away,
-france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,41:51,Direct free-kick,train,evet,2511918,not shown,away,
+france_ligue-1/2016-2017/2017-02-26 - 23-00 Marseille 1 - 5 Paris SG,2,41:51,Direct free-kick,train,hayır,2511918,not shown,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,04:35,Direct free-kick,val,hayır,275655,not shown,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,11:19,Direct free-kick,val,hayır,679547,not shown,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,12:51,Direct free-kick,val,hayır,771749,visible,home,
@@ -1278,7 +1278,7 @@ france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,18:32,Direct 
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,21:09,Direct free-kick,val,hayır,1269977,not shown,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,25:07,Direct free-kick,val,hayır,1507447,visible,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,26:19,Direct free-kick,val,hayır,1579768,visible,away,
-france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,27:56,Direct free-kick,val,evet,1676948,visible,away,
+france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,27:56,Direct free-kick,val,hayır,1676948,visible,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,30:17,Direct free-kick,val,hayır,1817313,visible,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,31:13,Direct free-kick,val,hayır,1873067,not shown,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,1,35:16,Direct free-kick,val,hayır,2116319,visible,home,
@@ -1293,7 +1293,7 @@ france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,09:07,Direct 
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,10:15,Direct free-kick,val,hayır,615147,visible,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,14:32,Direct free-kick,val,hayır,872208,visible,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,16:05,Direct free-kick,val,hayır,965577,not shown,away,
-france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,18:03,Direct free-kick,val,evet,1083214,not shown,away,
+france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,18:03,Direct free-kick,val,hayır,1083214,not shown,away,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,19:28,Direct free-kick,val,hayır,1168137,not shown,home,
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,22:24,Direct free-kick,val,hayır,1344232,visible,home,1358051-1363838;1363838-1414196
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,28:43,Direct free-kick,val,hayır,1723979,visible,home,
@@ -1302,7 +1302,7 @@ france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,37:58,Direct 
 france_ligue-1/2016-2017/2017-03-04 - 19-00 Paris SG 1 - 0 Nancy,2,44:38,Direct free-kick,val,hayır,2678332,visible,home,
 france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,1,02:31,Direct free-kick,train,hayır,151425,visible,away,163431-168100;168100-355872
 france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,1,11:45,Direct free-kick,train,hayır,705563,not shown,home,
-france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,1,18:26,Direct free-kick,train,evet,1106619,not shown,home,
+france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,1,18:26,Direct free-kick,train,hayır,1106619,not shown,home,
 france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,1,23:34,Direct free-kick,train,hayır,1414343,visible,away,
 france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,2,02:44,Direct free-kick,train,hayır,164134,visible,away,
 france_ligue-1/2016-2017/2017-03-12 - 23-00 Lorient 1 - 2 Paris SG,2,10:31,Direct free-kick,train,hayır,631408,visible,away,642849-722095
@@ -1385,7 +1385,7 @@ germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,1,29:10
 germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,1,38:38,Direct free-kick,train,hayır,2318128,visible,away,
 germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,2,17:12,Direct free-kick,train,hayır,1032608,visible,home,
 germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,2,26:01,Direct free-kick,train,hayır,1561732,visible,away,
-germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,2,37:51,Direct free-kick,train,evet,2271952,visible,away,
+germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,2,37:51,Direct free-kick,train,hayır,2271952,visible,away,
 germany_bundesliga/2014-2015/2015-05-16 - 16-30 Wolfsburg 2 - 1 Dortmund,2,46:40,Direct free-kick,train,hayır,2800920,visible,away,
 germany_bundesliga/2015-2016/2015-08-22 - 16-30 Hoffenheim 1 - 2 Bayern Munich,1,09:17,Direct free-kick,,hayır,557474,visible,home,
 germany_bundesliga/2015-2016/2015-08-22 - 16-30 Hoffenheim 1 - 2 Bayern Munich,2,04:37,Direct free-kick,,hayır,277924,visible,away,
@@ -1421,7 +1421,7 @@ germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Mun
 germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,1,18:20,Direct free-kick,train,hayır,1100883,not shown,home,
 germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,1,20:09,Penalty,train,hayır,1209407,visible,away,1232463-1236429;1236429-1242694
 germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,1,23:38,Direct free-kick,train,hayır,1418500,visible,away,
-germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,2,07:50,Direct free-kick,train,evet,470791,visible,home,
+germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,2,07:50,Direct free-kick,train,hayır,470791,visible,home,
 germany_bundesliga/2015-2016/2015-09-26 - 16-30 1. FSV Mainz 05 0 - 3 Bayern Munich,2,11:25,Direct free-kick,train,hayır,685408,visible,away,
 germany_bundesliga/2015-2016/2015-10-04 - 18-30 Bayern Munich 5 - 1 Dortmund,1,04:21,Direct free-kick,,hayır,261515,visible,away,
 germany_bundesliga/2015-2016/2015-10-04 - 18-30 Bayern Munich 5 - 1 Dortmund,1,17:34,Direct free-kick,,hayır,1054049,visible,home,
@@ -1489,7 +1489,7 @@ germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,1,18:32
 germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,1,32:17,Direct free-kick,train,hayır,1937271,visible,home,1964762-1975263
 germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,1,39:44,Direct free-kick,train,hayır,2384594,visible,home,2401712-2408596
 germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,1,44:15,Direct free-kick,train,hayır,2655097,visible,home,2671005-2674399
-germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,2,10:44,Direct free-kick,train,evet,644102,visible,home,
+germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,2,10:44,Direct free-kick,train,hayır,644102,visible,home,
 germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,2,44:49,Direct free-kick,train,hayır,2689536,visible,away,
 germany_bundesliga/2016-2017/2016-09-20 - 21-00 Wolfsburg 1 - 5 Dortmund,1,09:08,Direct free-kick,train,hayır,548646,visible,away,
 germany_bundesliga/2016-2017/2016-09-20 - 21-00 Wolfsburg 1 - 5 Dortmund,1,12:50,Direct free-kick,train,hayır,770817,visible,away,787098-902117
@@ -1584,7 +1584,7 @@ italy_serie-a/2014-2015/2015-04-26 - 16-00 Torino 2 - 1 Juventus,2,06:48,Direct 
 italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina,1,32:33,Penalty,,hayır,1953602,visible,away,1988914-1991483;1991483-1995154;1995154-1999838
 italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina,2,21:06,Penalty,,hayır,1266965,visible,away,1282653-1285599;1285599-1288754;1288754-1294488
 italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina,2,44:33,Direct free-kick,,hayır,2673737,visible,away,
-italy_serie-a/2014-2015/2015-05-03 - 21-45 Napoli 3 - 0 AC Milan,1,02:59,Penalty,train,evet,179365,visible,home,
+italy_serie-a/2014-2015/2015-05-03 - 21-45 Napoli 3 - 0 AC Milan,1,02:59,Penalty,train,hayır,179365,visible,home,
 italy_serie-a/2014-2015/2015-05-03 - 21-45 Napoli 3 - 0 AC Milan,2,37:38,Direct free-kick,train,hayır,2258934,visible,home,2270609-2275052;2275052-2281052
 italy_serie-a/2014-2015/2015-05-10 - 21-45 Lazio 1 - 2 Inter,1,25:47,Direct free-kick,,hayır,1547035,visible,away,1579797-1584722;1584722-1589514;1589514-1594352
 italy_serie-a/2014-2015/2015-05-10 - 21-45 Lazio 1 - 2 Inter,2,06:31,Direct free-kick,,hayır,391809,visible,away,404414-408091;408091-507584
@@ -1715,10 +1715,10 @@ italy_serie-a/2016-2017/2016-10-29 - 21-45 Juventus 2 - 1 Napoli,1,06:03,Direct 
 italy_serie-a/2016-2017/2016-10-29 - 21-45 Juventus 2 - 1 Napoli,1,30:37,Direct free-kick,,hayır,1837358,visible,home,
 italy_serie-a/2016-2017/2016-10-29 - 21-45 Juventus 2 - 1 Napoli,1,44:12,Direct free-kick,,hayır,2652789,visible,away,2664511-2670511
 italy_serie-a/2016-2017/2016-10-29 - 21-45 Juventus 2 - 1 Napoli,2,40:47,Direct free-kick,,hayır,2447677,visible,away,2464372-2484797
-italy_serie-a/2016-2017/2016-10-30 - 17-00 AC Milan 1 - 0 Pescara,1,37:37,Direct free-kick,train,evet,2257460,visible,home,
+italy_serie-a/2016-2017/2016-10-30 - 17-00 AC Milan 1 - 0 Pescara,1,37:37,Direct free-kick,train,hayır,2257460,visible,home,
 italy_serie-a/2016-2017/2016-10-30 - 17-00 AC Milan 1 - 0 Pescara,2,03:13,Direct free-kick,train,hayır,193337,visible,home,223043-227117;227117-234216;234216-238399
 italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,18:57,Direct free-kick,train,hayır,1137455,visible,away,
-italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,30:39,Direct free-kick,train,evet,1839880,visible,home,
+italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,30:39,Direct free-kick,train,hayır,1839880,visible,home,
 italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,33:05,Direct free-kick,train,hayır,1985388,visible,away,2003168-2025048
 italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,35:47,Direct free-kick,train,hayır,2147273,visible,away,
 italy_serie-a/2016-2017/2016-10-30 - 17-00 Empoli 0 - 0 AS Roma,1,39:40,Direct free-kick,train,hayır,2380109,visible,home,2392542-2397228;2397228-2398945
@@ -1822,7 +1822,7 @@ italy_serie-a/2016-2017/2017-02-07 - 22-45 AS Roma 4 - 0 Fiorentina,2,28:35,Dire
 italy_serie-a/2016-2017/2017-02-10 - 22-45 Napoli 2 - 0 Genoa,2,03:41,Direct free-kick,train,hayır,221660,visible,home,
 italy_serie-a/2016-2017/2017-02-10 - 22-45 Napoli 2 - 0 Genoa,2,24:10,Direct free-kick,train,hayır,1450623,visible,away,
 italy_serie-a/2016-2017/2017-02-10 - 22-45 Napoli 2 - 0 Genoa,2,35:26,Direct free-kick,train,hayır,2126132,visible,home,
-italy_serie-a/2016-2017/2017-02-12 - 14-30 Crotone 0 - 2 AS Roma,1,16:43,Penalty,train,evet,1003824,visible,away,1026081-1035653;1035653-1047048
+italy_serie-a/2016-2017/2017-02-12 - 14-30 Crotone 0 - 2 AS Roma,1,16:43,Penalty,train,hayır,1003824,visible,away,1026081-1035653;1035653-1047048
 italy_serie-a/2016-2017/2017-02-12 - 14-30 Crotone 0 - 2 AS Roma,1,22:59,Direct free-kick,train,hayır,1379443,visible,away,
 italy_serie-a/2016-2017/2017-02-12 - 14-30 Crotone 0 - 2 AS Roma,1,26:40,Direct free-kick,train,hayır,1600798,visible,away,
 italy_serie-a/2016-2017/2017-02-12 - 14-30 Crotone 0 - 2 AS Roma,1,30:32,Direct free-kick,train,hayır,1832396,visible,away,
@@ -1851,7 +1851,7 @@ italy_serie-a/2016-2017/2017-02-26 - 22-45 Inter 1 - 3 AS Roma,2,39:56,Penalty,,
 italy_serie-a/2016-2017/2017-03-04 - 17-00 AS Roma 1 - 2 Napoli,1,10:46,Direct free-kick,train,hayır,646314,visible,home,
 italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,1,27:26,Direct free-kick,train,hayır,1646611,visible,away,
 italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,1,30:53,Penalty,train,hayır,1853342,visible,home,1888334-1892197;1892197-1895426;1895426-1898717
-italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,2,08:16,Direct free-kick,train,evet,496142,visible,away,
+italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,2,08:16,Direct free-kick,train,hayır,496142,visible,away,
 italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,2,20:07,Penalty,train,hayır,1207437,visible,home,1240162-1243638;1243638-1246094
 italy_serie-a/2016-2017/2017-03-12 - 17-00 Napoli 3 - 0 Crotone,2,28:52,Direct free-kick,train,hayır,1732817,visible,away,1745265-1750451
 italy_serie-a/2016-2017/2017-03-12 - 22-45 Palermo 0 - 3 AS Roma,1,14:30,Direct free-kick,,hayır,870979,not shown,home,
@@ -1909,7 +1909,7 @@ italy_serie-a/2016-2017/2017-04-30 - 13-30 AS Roma 1 - 3 Lazio,2,43:54,Direct fr
 italy_serie-a/2016-2017/2017-04-30 - 21-45 Inter 0 - 1 Napoli,1,11:16,Direct free-kick,,hayır,676884,visible,home,
 italy_serie-a/2016-2017/2017-04-30 - 21-45 Inter 0 - 1 Napoli,2,40:14,Direct free-kick,,hayır,2414239,visible,away,2445500-2485192;2500730-2520426
 italy_serie-a/2016-2017/2017-05-06 - 19-00 Napoli 3 - 1 Cagliari,2,27:55,Direct free-kick,,hayır,1675993,visible,home,
-italy_serie-a/2016-2017/2017-05-07 - 21-45 AC Milan 1 - 4 AS Roma,1,09:43,Direct free-kick,train,evet,583442,visible,home,
+italy_serie-a/2016-2017/2017-05-07 - 21-45 AC Milan 1 - 4 AS Roma,1,09:43,Direct free-kick,train,hayır,583442,visible,home,
 italy_serie-a/2016-2017/2017-05-07 - 21-45 AC Milan 1 - 4 AS Roma,1,38:57,Direct free-kick,train,hayır,2337709,visible,home,
 italy_serie-a/2016-2017/2017-05-07 - 21-45 AC Milan 1 - 4 AS Roma,2,08:02,Direct free-kick,train,hayır,482496,visible,home,
 italy_serie-a/2016-2017/2017-05-07 - 21-45 AC Milan 1 - 4 AS Roma,2,32:01,Direct free-kick,train,hayır,1921247,visible,away,
@@ -2162,7 +2162,7 @@ spain_laliga/2016-2017/2016-10-02 - 21-45 Celta Vigo 4 - 3 Barcelona,2,18:46,Pen
 spain_laliga/2016-2017/2016-10-15 - 17-15 Barcelona 4 - 0 Dep. La Coruna,1,13:05,Direct free-kick,,hayır,785539,visible,home,800503-803922;803922-811169;811169-975590
 spain_laliga/2016-2017/2016-10-15 - 17-15 Barcelona 4 - 0 Dep. La Coruna,2,15:33,Direct free-kick,,hayır,933498,visible,away,
 spain_laliga/2016-2017/2016-10-15 - 17-15 Barcelona 4 - 0 Dep. La Coruna,2,42:13,Direct free-kick,,hayır,2533843,visible,home,2546931-2637002
-spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,03:07,Direct free-kick,train,evet,187312,visible,away,221485-226640;226640-231482
+spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,1,03:07,Direct free-kick,train,hayır,187312,visible,away,221485-226640;226640-231482
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,2,31:15,Direct free-kick,train,hayır,1875823,visible,away,
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,2,36:32,Direct free-kick,train,hayır,2192031,visible,home,
 spain_laliga/2016-2017/2016-10-15 - 21-45 Betis 1 - 6 Real Madrid,2,46:03,Direct free-kick,train,hayır,2763775,visible,away,
@@ -2237,7 +2237,7 @@ spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,34:33,Direct f
 spain_laliga/2016-2017/2017-01-29 - 14-00 Betis 1 - 1 Barcelona,2,43:39,Direct free-kick,train,hayır,2619350,visible,away,2632788-2636592
 spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,1,15:37,Direct free-kick,train,hayır,937354,visible,away,950895-954428;954428-973139
 spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,1,16:45,Direct free-kick,train,hayır,1005544,visible,away,
-spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,1,24:52,Direct free-kick,train,evet,1492533,visible,home,
+spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,1,24:52,Direct free-kick,train,hayır,1492533,visible,home,
 spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,1,39:21,Direct free-kick,train,hayır,2361507,visible,away,
 spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,2,26:39,Direct free-kick,train,hayır,1599116,visible,home,1620969-1625975;1625975-1638902;1638902-1642508
 spain_laliga/2016-2017/2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad,2,28:54,Direct free-kick,train,hayır,1734990,visible,home,
@@ -2371,4 +2371,4 @@ spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar,2,24:36,Penalty,
 spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar,2,29:46,Penalty,train,hayır,1786086,visible,home,1843350-1915033
 spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar,2,42:26,Direct free-kick,train,hayır,2546125,visible,home,
 spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,1,20:06,Direct free-kick,train,hayır,1206492,visible,home,1242494-1247861;1247861-1255976;1255976-1268505
-spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,2,18:23,Direct free-kick,train,evet,1103243,visible,home,
+spain_laliga/2016-2017/2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid,2,18:23,Direct free-kick,train,hayır,1103243,visible,home,
