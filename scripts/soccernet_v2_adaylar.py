@@ -8,7 +8,8 @@ Sütunlar: ``mac, yari, zaman, etiket, mvfoul_split, mvfoul_yakin, konum_ms, gor
 takim, tekrarlar``. ``mvfoul_yakin = evet`` olan satırlar MVFoul'da zaten var (aynı maçta
 ±10 sn), atlanır. ``tekrarlar``: damgaya bağlı tekrar görüntülerinin ``baş-son`` ms
 aralıkları (``Labels-cameras.json``'dan); ``klip_kes.py --tekrar`` bunları ikinci, üçüncü
-açı olarak keser.
+açı olarak keser. ``elle_oynama`` listesinde zaman, vuruşa yol açan faulün anıdır; vuruş anı
+``vurus_ms`` ek sütunundadır.
 
 Kullanım::
 
