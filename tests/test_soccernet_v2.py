@@ -144,6 +144,26 @@ def test_klip_kes_ve_tekrar(tmp_path):
     assert 70 <= n3 <= 76  # 16–19 sn (en fazla 3 sn)
 
 
+def test_klip_kes_betigi_tekrar_suresini_iletir(tmp_path, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "klip_kes", Path(__file__).parents[1] / "scripts" / "klip_kes.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    aday = tmp_path / "aday.csv"
+    sn.csv_yaz([{"mac": MAC, "yari": "2", "zaman": "06:46", "konum_ms": "406077"}], aday)
+    alinan = []
+    monkeypatch.setattr(sn, "satir_kes", lambda row, veri, **kw: alinan.append(kw) or [])
+    temel = ["--aday", str(aday), "--satir", "1", "--veri", str(tmp_path), "--tekrar"]
+    assert mod.main(temel) == 0
+    assert mod.main(temel + ["--tekrar-sn", "8"]) == 0
+    assert [kw["tekrar_en_uzun_ms"] for kw in alinan] == [sn.TEKRAR_EN_UZUN_MS, 8000]
+    assert sn.TEKRAR_EN_UZUN_MS == 15_000
+
+
 def test_klip_kes_video_yoksa_anlasilir_hata(tmp_path):
     row = {"mac": MAC, "yari": "1", "konum_ms": "10000"}
     with pytest.raises(FileNotFoundError, match="--indir"):
