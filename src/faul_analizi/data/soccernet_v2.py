@@ -169,11 +169,22 @@ class MVFoulDizini:
             if o.konum_ms is not None:
                 self.zamanlar[o.mac].append((o.yari, o.konum_ms))
 
-    def yakin_mi(self, mac: str, yari: int, konum_ms: int) -> bool:
+    def yakin_mi(self, mac: str, yari: int, konum_ms: int, once_ms: int | None = None) -> bool:
+        """Aynı maçta ``[konum − once_ms, konum + yakin_ms]`` içinde MVFoul olayı var mı.
+
+        ``once_ms`` verilmezse pencere simetriktir (±``yakin_ms``). Kart damgaları faulden
+        sonra verildiği için kartlarda ``once_ms = KART_GERI_MS`` kullanılır.
+        """
+        once = self.yakin_ms if once_ms is None else once_ms
         return any(
-            (y is None or y == yari) and abs(t - konum_ms) <= self.yakin_ms
+            (y is None or y == yari) and konum_ms - once <= t <= konum_ms + self.yakin_ms
             for y, t in self.zamanlar.get(mac, [])
         )
+
+
+def kart_mi(etiket: str) -> bool:
+    """SoccerNet-v2 kart damgası mı (``Red card``, ``Yellow->red card`` …)."""
+    return "card" in str(etiket).lower()
 
 
 # --- SoccerNet-v2 etiketleri ------------------------------------------------------------
@@ -262,7 +273,15 @@ def adaylar(
                 "etiket": a["label"],
                 "mvfoul_split": mvfoul.split.get(mac, "") if mvfoul else "",
                 "mvfoul_yakin": (
-                    ("evet" if mvfoul.yakin_mi(mac, yari, konum) else "hayır") if mvfoul else ""
+                    (
+                        "evet"
+                        if mvfoul.yakin_mi(
+                            mac, yari, konum, KART_GERI_MS if kart_mi(a["label"]) else None
+                        )
+                        else "hayır"
+                    )
+                    if mvfoul
+                    else ""
                 ),
                 "konum_ms": str(konum),
                 "gorunurluk": str(a.get("visibility", "")),

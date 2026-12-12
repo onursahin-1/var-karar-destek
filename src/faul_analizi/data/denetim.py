@@ -25,7 +25,11 @@ Denetimler:
 9. MVFoul ek açıklamaları varsa (``--mvfoul-root``, varsayılan ``data/SoccerNet/mvfouls``)
    SoccerNet-v2 olayları için (#35):
    - **kopya**: aynı maçta, aynı yarıda ±10 sn içinde bir MVFoul olayı varsa hata
-     (pozisyon MVFoul'da zaten var);
+     (pozisyon MVFoul'da zaten var). Kart damgaları faulden sonra verildiği için kartlarda
+     pencere damgadan 60 sn öncesinden 10 sn sonrasına uzar. Damganın kesin zamanı ve
+     etiketi aday listelerinden (``labels/adaylar/*.csv``) okunur; klip adı saniyenin
+     küsuratını attığı için listede yoksa 1 sn pay bırakılır, kart olup olmadığına
+     ``label.severity == "red"`` ile bakılır;
    - **bölüm**: maç MVFoul'daysa olayın split'i maçın MVFoul bölümüyle aynı olmalı.
    Ek olaylar arasında aynı maç/yarıda ±10 sn yakın iki olay uyarı verir (olası kopya).
    MVFoul yoksa bu denetim atlanır ve uyarı yazılır.
@@ -119,8 +123,37 @@ def klip_konumu(path: str) -> tuple[str, int, int] | None:
     return m["mac"], int(m["yari"]), ms
 
 
-def soccernet_denetle(s: Sonuc, hepsi: list[dict[str, Any]], dizin) -> None:
+def aday_dizini(aday_dir: Path | None) -> dict[tuple[str, int, int], tuple[int, str]]:
+    """Aday listeleri: ``(maç, yarı, saniye) -> (damga_ms, SoccerNet etiketi)``.
+
+    Klip adı ``konum_ms // 1000`` saniyesini taşır; kesin zaman ve etiket buradan okunur.
+    """
+    dizin: dict[tuple[str, int, int], tuple[int, str]] = {}
+    if aday_dir is None or not Path(aday_dir).exists():
+        return dizin
+    import csv
+
+    for path in sorted(Path(aday_dir).glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                try:
+                    ms, yari = int(r["konum_ms"]), int(r["yari"])
+                except (KeyError, ValueError):
+                    continue
+                dizin.setdefault((r["mac"], yari, ms // 1000), (ms, r.get("etiket", "")))
+    return dizin
+
+
+def soccernet_denetle(
+    s: Sonuc,
+    hepsi: list[dict[str, Any]],
+    dizin,
+    adaylar: dict[tuple[str, int, int], tuple[int, str]] | None = None,
+) -> None:
     """SoccerNet-v2 olaylarında MVFoul kopyası ve bölüm tutarlılığı (#35)."""
+    from faul_analizi.data.soccernet_v2 import KART_GERI_MS, kart_mi
+
+    adaylar = adaylar or {}
     goruldu: dict[tuple[str, int], list[tuple[int, str]]] = defaultdict(list)
     for ev in hepsi:
         if ev["source"] != "soccernet_v2" or not ev["views"]:
@@ -130,14 +163,24 @@ def soccernet_denetle(s: Sonuc, hepsi: list[dict[str, Any]], dizin) -> None:
             s.uyari("klip adı", f"{ev['_konum']}: yol klip_kes.py adlandırmasına uymuyor")
             continue
         mac, yari, ms = konum
+        aday = adaylar.get((mac, yari, ms // 1000))
+        if aday:
+            ms, etiket = aday
+            kart, pay = kart_mi(etiket), 0
+        else:  # listede yok: ad saniyeyi aşağı yuvarlar, kartı şiddetten anla
+            kart, pay = ev["label"].get("severity") == "red", 999
         for onceki_ms, onceki_id in goruldu[(mac, yari)]:
             if abs(onceki_ms - ms) <= YAKIN_MS:
                 s.uyari("olası kopya", f"{ev['_konum']}: {onceki_id} ile ±10 sn içinde")
         goruldu[(mac, yari)].append((ms, ev["event_id"]))
         if dizin is None:
             continue
-        if dizin.yakin_mi(mac, yari, ms):
-            s.hata("kopya", f"{ev['_konum']}: MVFoul'da aynı maçta ±10 sn içinde olay var")
+        once = KART_GERI_MS if kart else None
+        if dizin.yakin_mi(mac, yari, ms, once) or (
+            pay and dizin.yakin_mi(mac, yari, ms + pay, once)
+        ):
+            pencere = "60 sn önce – 10 sn sonra" if kart else "±10 sn"
+            s.hata("kopya", f"{ev['_konum']}: MVFoul'da aynı maçta {pencere} içinde olay var")
         beklenen = dizin.split.get(mac)
         if beklenen and ev["split"] != beklenen:
             s.hata(
@@ -147,7 +190,10 @@ def soccernet_denetle(s: Sonuc, hepsi: list[dict[str, Any]], dizin) -> None:
 
 
 def denetle(
-    paths: list[Path], data_dir: Path | None = None, mvfoul_root: Path | None = None
+    paths: list[Path],
+    data_dir: Path | None = None,
+    mvfoul_root: Path | None = None,
+    aday_dir: Path | None = None,
 ) -> Sonuc:
     """Verilen olay dosyalarını denetler."""
     s = Sonuc()
@@ -205,7 +251,7 @@ def denetle(
             dizin = None
     if dizin is None and any(ev["source"] == "soccernet_v2" for ev in hepsi):
         s.uyari("kopya denetimi", "MVFoul ek açıklamaları yok; ±10 sn kopya denetimi atlandı")
-    soccernet_denetle(s, hepsi, dizin)
+    soccernet_denetle(s, hepsi, dizin, aday_dizini(aday_dir))
 
     if data_dir is not None:
         eksik = [
@@ -239,7 +285,7 @@ def rapor(s: Sonuc, data_dir: Path | None = None) -> str:
         ("sızıntı (maç)", "Maç (group_id) sızıntısı"),
         ("sızıntı (video)", "Video yolu sızıntısı"),
         ("bağımsız set", "Bağımsız setin ayrılığı"),
-        ("kopya", "MVFoul ile kopya (±10 sn)"),
+        ("kopya", "MVFoul ile kopya (±10 sn; kartta −60 / +10 sn)"),
         ("bölüm (MVFoul)", "SoccerNet-v2 olayının MVFoul bölümü"),
     ]
     for anahtar, ad in turler:
@@ -282,13 +328,19 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("data/SoccerNet/mvfouls"),
         help="MVFoul ek açıklamaları (kopya ve bölüm denetimi için; yoksa atlanır)",
     )
+    p.add_argument(
+        "--aday-dir",
+        type=Path,
+        default=Path("labels/adaylar"),
+        help="aday listeleri (damganın kesin zamanı ve etiketi için)",
+    )
     args = p.parse_args(argv)
 
     paths = args.girdi or varsayilan_girdiler()
     if not paths:
         print("Denetlenecek dosya bulunamadı.", file=sys.stderr)
         return 1
-    s = denetle(paths, args.data_dir, args.mvfoul_root)
+    s = denetle(paths, args.data_dir, args.mvfoul_root, args.aday_dir)
     text = rapor(s, args.data_dir)
     if args.rapor:
         args.rapor.write_text(text, encoding="utf-8")

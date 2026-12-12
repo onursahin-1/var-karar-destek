@@ -165,3 +165,44 @@ def test_ek_olaylar_arasinda_olasi_kopya(tmp_path):
         [_sn("a", "1_10-00_aci1.mp4"), _sn("b", "1_10-05_aci1.mp4")],
     )
     assert "olası kopya" in denetim.denetle([ek]).uyarilar
+
+
+def _aday_csv(d: Path, satirlar):
+    from faul_analizi.data import soccernet_v2 as sn
+
+    d.mkdir(parents=True, exist_ok=True)
+    rows = [
+        {"mac": MAC, "yari": y, "zaman": "", "etiket": e, "konum_ms": str(ms)}
+        for y, ms, e in satirlar
+    ]
+    sn.csv_yaz(rows, d / "aday.csv")
+    return d
+
+
+def test_kart_damgasinda_geri_pencere(tmp_path):
+    """Kart damgası faulden sonra verilir: MVFoul faulü 14,6 sn önceyse kopya (#63 review)."""
+    mv = tmp_path / "mvfouls"
+    _mvfoul(mv, "train", MAC, 600_000 - 14_600, "1 - 09:45")
+    kart = _sn("k", "1_10-00_aci1.mp4")
+    ek = _yaz(tmp_path / "labels" / "ek_olaylar.jsonl", [kart])
+    adaylar = _aday_csv(tmp_path / "adaylar", [("1", 600_000, "Red card")])
+    assert "kopya" in denetim.denetle([ek], mvfoul_root=mv, aday_dir=adaylar).hatalar
+    # aynı zaman ama kart olmayan faul damgası: ±10 sn dışında, kopya değil
+    faul = _aday_csv(tmp_path / "faul", [("1", 600_000, "Foul")])
+    assert denetim.denetle([ek], mvfoul_root=mv, aday_dir=faul).basarili
+    # aday listesi yoksa kart, şiddetten anlaşılır
+    kart["label"]["severity"] = "red"
+    ek = _yaz(tmp_path / "labels" / "ek_olaylar.jsonl", [kart])
+    assert "kopya" in denetim.denetle([ek], mvfoul_root=mv).hatalar
+
+
+def test_damganin_kesin_zamani_aday_listesinden(tmp_path):
+    """Klip adı 14:56 der, damga 14:56,68: kesin zamanla aday listesiyle aynı sonuç (#63 review)."""
+    mv = tmp_path / "mvfouls"
+    damga = 896_680
+    _mvfoul(mv, "train", MAC, damga - 10_380, "2 - 14:46")  # damgadan 10,38 sn önce: kopya değil
+    ek = _yaz(tmp_path / "labels" / "ek_olaylar.jsonl", [_sn("a", "2_14-56_aci1.mp4")])
+    adaylar = _aday_csv(tmp_path / "adaylar", [("2", damga, "Foul")])
+    assert denetim.denetle([ek], mvfoul_root=mv, aday_dir=adaylar).basarili
+    # listede olmayınca addan okunan 14:56,000 ile 9,7 sn kalıyor: temkinli davranıp kopya der
+    assert "kopya" in denetim.denetle([ek], mvfoul_root=mv).hatalar
