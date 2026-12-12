@@ -335,6 +335,8 @@ def kes(kaynak: Path, hedef: Path, bas_ms: int, son_ms: int) -> int:
 
     Yalnızca yakındaki anahtar kareye atlanır; tüm yarı çözülmez. Döndürür: kare sayısı.
     """
+    from fractions import Fraction
+
     import av
 
     hedef.parent.mkdir(parents=True, exist_ok=True)
@@ -364,7 +366,7 @@ def kes(kaynak: Path, hedef: Path, bas_ms: int, son_ms: int) -> int:
                     out.height = frame.height - frame.height % 2
                 img = frame.reformat(width=out.width, height=out.height, format="yuv420p")
                 img.pts = n  # kaynak zaman damgaları yerine 0'dan başlayan sıra
-                img.time_base = out.codec_context.time_base
+                img.time_base = 1 / Fraction(rate)  # PyAV 18'de codec_context.time_base None
                 for pkt in out.encode(img):
                     dst.mux(pkt)
                 n += 1
