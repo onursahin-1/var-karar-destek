@@ -3,7 +3,7 @@
 Kısayollar:
     Boşluk        oynat / duraklat
     ← / →         bir kare geri / ileri   (Shift ile 1 saniye)
-    1 / 2 / 3     açı seç
+    1 / 2 / 3 / 4 açı seç
     B / T / S     seçili açıda başlangıç / temas / son işaretle
     H             temas anına hizalamayı aç / kapat
     Ctrl+O        video aç   ·   Ctrl+S  kaydet   ·   Ctrl+N  yeni pozisyon
@@ -127,7 +127,7 @@ class Inceleme(QMainWindow):
 
         self.grid_host = QWidget()
         self.grid = QGridLayout(self.grid_host)
-        self.placeholder = QLabel("Video açmak için Ctrl+O (en fazla 3 açı).")
+        self.placeholder = QLabel(f"Video açmak için Ctrl+O (en fazla {olay.MAX_VIEWS} açı).")
         self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.grid.addWidget(self.placeholder, 0, 0)
 
@@ -185,7 +185,7 @@ class Inceleme(QMainWindow):
         self.speed.setCurrentIndex(2)
         self.speed.currentIndexChanged.connect(self._apply_speed)
         self.align = QCheckBox("Temasa hizala (H)")
-        self.align.toggled.connect(self._recompute_offsets)
+        self.align.toggled.connect(self._on_align)
         for w in (
             b_open,
             b_add,
@@ -327,7 +327,7 @@ class Inceleme(QMainWindow):
     def open_videos(self) -> None:
         start = self.settings.value("last_dir", str(olay.default_data_dir()), str)
         files, _ = QFileDialog.getOpenFileNames(
-            self, "Açıları seçin (en fazla 3)", start, VIDEO_FILTER
+            self, f"Açıları seçin (en fazla {olay.MAX_VIEWS})", start, VIDEO_FILTER
         )
         if not files:
             return
@@ -492,6 +492,19 @@ class Inceleme(QMainWindow):
                 self.statusBar().showMessage("Hizalama için en az iki açıda T işaretleyin.", 5000)
             else:
                 self.statusBar().showMessage("Açılar temas anına hizalandı.", 3000)
+
+    def _on_align(self, checked: bool) -> None:
+        """H / "Temasa hizala": açılar hizalanır ve hepsi temas anına gider."""
+        self._recompute_offsets()
+        m = self.master
+        if not checked or not m or not self._linked():
+            return
+        self.pause()
+        hedef = m.marks.contact_ms
+        if hedef is None:  # seçili açıda T yoksa ilk işaretli açının temasına git
+            ilk = next(p for p in self.panes if p.marks.contact_ms is not None)
+            hedef = ilk.marks.contact_ms - self.offsets[ilk.index] + self.offsets[m.index]
+        self._seek_all(hedef)
 
     def _slider_released(self) -> None:
         self._slider_dragging = False

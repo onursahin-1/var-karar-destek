@@ -15,9 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from faul_analizi.data.schema import SCHEMA_VERSION, validate_event
-
-MAX_VIEWS = 3
+# MAX_VIEWS şemadan gelir (4): klip_kes.py'nin kestiği 4. açı düşmesin
+from faul_analizi.data.schema import MAX_VIEWS, SCHEMA_VERSION, validate_event
 
 # Arayüzde gösterilen Türkçe adlar -> şema değerleri
 OFFENCE_TR = {"Faul": "offence", "Faul değil": "no_offence", "Belirsiz": "between"}
@@ -247,12 +246,14 @@ def build_event(
     if group_id:
         group = group_id
     if event_id is None:
-        # Temas karesi kimliğe girer: aynı videoda birden çok pozisyon olabilir
         v0 = draft.views[0] if draft.views else None
         temas = v0.frame(v0.contact_ms) if v0 else None
         if source == "soccernet_v2" and v0:
-            event_id = f"{group}_{slugify(v0.path.stem)}_{temas}"
+            # klip_kes.py her pozisyon için ayrı klip keser: kimlik yalnızca klipten
+            # türer, aynı klip yeniden işaretlenirse aynı satır güncellenir.
+            event_id = f"{group}_{slugify(v0.path.stem)}"
         else:
+            # İnternet/ekip videosunda birden çok pozisyon olabilir: temas karesi kimliğe girer
             parcalar = [group, slugify(info.get("minute", ""))]
             if temas is not None:
                 parcalar.append(f"k{temas}")
