@@ -111,6 +111,15 @@ def make_sampler(dataset, kind: str = "none", power: float = 0.5, seed: int = 0)
     return WeightedRandomSampler(weights, num_samples=len(weights), replacement=True, generator=g)
 
 
+def erken_dur(epoch: int, best_epoch: int, patience: int | None) -> bool:
+    """``patience`` epoch boyunca doğrulama iyileşmediyse ``True`` (erken durdurma).
+
+    İlk tam eğitimde en iyi sonuç 5. epoch'ta geldi, sonraki 25 epoch katkı vermedi;
+    ``train.patience`` boş ya da 0 ise eski davranış (tüm epoch'lar) korunur.
+    """
+    return bool(patience) and epoch - best_epoch >= patience
+
+
 def make_loaders(cfg: dict[str, Any], seed: int, limit: int | None):
     from torch.utils.data import DataLoader
 
@@ -284,6 +293,12 @@ def train_one_seed(cfg: dict[str, Any], seed: int, out_dir: Path, *, smoke: bool
                 {"model": model.state_dict(), "epoch": best_epoch, "config": cfg},
                 out_dir / "best.pt",
             )
+        if erken_dur(epoch + 1, best_epoch, t.get("patience")):
+            print(
+                f"Erken durdurma: {t['patience']} epoch iyileşme yok (en iyi epoch {best_epoch}).",
+                flush=True,
+            )
+            break
 
     state = torch.load(out_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(state["model"])
