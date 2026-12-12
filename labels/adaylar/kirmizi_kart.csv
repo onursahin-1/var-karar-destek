@@ -1,31 +1,31 @@
 mac,yari,zaman,etiket,mvfoul_split,mvfoul_yakin,konum_ms,gorunurluk,takim,tekrarlar
 england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley,2,24:25,Red card,train,hayır,1465198,visible,home,1488995-1502184;1502184-1513460
-england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,2,06:46,Red card,train,hayır,406077,visible,home,437495-446498;446498-561813
+england_epl/2015-2016/2015-08-08 - 19-30 Chelsea 2 - 2 Swansea,2,06:46,Red card,train,evet,406077,visible,home,437495-446498;446498-561813
 england_epl/2015-2016/2015-08-23 - 15-30 West Brom 2 - 3 Chelsea,2,08:21,Red card,test,evet,501099,visible,away,532446-540898;540898-684822
 england_epl/2015-2016/2015-08-29 - 17-00 Liverpool 0 - 3 West Ham,2,06:31,Yellow->red card,,hayır,391655,visible,home,418404-425292;425292-432284;432284-556611
 england_epl/2015-2016/2015-08-29 - 17-00 Liverpool 0 - 3 West Ham,2,32:51,Red card,,hayır,1971765,visible,away,2023550-2030503;2030503-2278594
 england_epl/2015-2016/2015-10-24 - 17-00 West Ham 2 - 1 Chelsea,1,43:59,Yellow->red card,,hayır,2639000,visible,away,2680277-2688334;2688334-2756003
-england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,45:05,Red card,train,hayır,2705000,visible,away,2721082-2727372;2727372-2732593;2732593-2778562
+england_epl/2015-2016/2015-11-07 - 18-00 Manchester United 2 - 0 West Brom,2,45:05,Red card,train,evet,2705000,visible,away,2721082-2727372;2727372-2732593;2732593-2778562
 england_epl/2015-2016/2016-01-24 - 19-00 Arsenal 0 - 1 Chelsea,1,17:53,Red card,,hayır,1073360,visible,home,1103093-1112319;1112319-1116308
-england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,49:04,Yellow->red card,train,hayır,2944000,visible,away,2977125-2984421;2984421-2990421
+england_epl/2015-2016/2016-05-07 - 17-00 Sunderland 3 - 2 Chelsea,2,49:04,Yellow->red card,train,evet,2944000,visible,away,2977125-2984421;2984421-2990421
 england_epl/2016-2017/2016-09-17 - 17-00 Hull City 1 - 4 Arsenal,1,39:20,Red card,train,hayır,2360000,visible,home,2382741-2388493;2388493-2398469;2398469-2411878
 europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Ajax 0 - 2 Barcelona,2,25:10,Yellow->red card,val,evet,1510452,visible,home,1537629-1586247
 europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Manchester City 1 - 2 CSKA Moscow,2,24:11,Yellow->red card,,hayır,1451692,visible,home,1466511-1478330;1486524-1534039
 europe_uefa-champions-league/2014-2015/2014-11-05 - 22-45 Manchester City 1 - 2 CSKA Moscow,2,35:57,Red card,,hayır,2157932,visible,home,2185372-2191052;2191052-2195132;2195132-2397493
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Benfica 0 - 0 Bayer Leverkusen,2,44:56,Yellow->red card,train,evet,2696084,visible,away,2718045-2725725;2725725-2731725
-europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Liverpool 1 - 1 Basel,2,14:56,Red card,train,hayır,896680,visible,home,926833-935033;935033-939753;939753-1030013
+europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Liverpool 1 - 1 Basel,2,14:56,Red card,train,evet,896680,visible,home,926833-935033;935033-939753;939753-1030013
 europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Real Madrid 4 - 0 Ludogorets,1,18:27,Red card,val,hayır,1107354,visible,away,1069908-1136758;1144398-1151358;1151358-1211608
-europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Shakhtar Donetsk 0 - 0 Bayern Munich,2,19:50,Yellow->red card,train,hayır,1190395,visible,away,1214605-1224076
+europe_uefa-champions-league/2014-2015/2015-02-17 - 22-45 Shakhtar Donetsk 0 - 0 Bayern Munich,2,19:50,Yellow->red card,train,evet,1190395,visible,away,1214605-1224076
 europe_uefa-champions-league/2014-2015/2015-02-24 - 22-45 Manchester City 1 - 2 Barcelona,2,28:06,Yellow->red card,,hayır,1686414,visible,home,1707926-1712410;1712410-1718306;1718306-1834590
 europe_uefa-champions-league/2014-2015/2015-02-25 - 22-45 Bayer Leverkusen 1 - 0 Atl. Madrid,2,30:44,Yellow->red card,train,evet,1844123,visible,away,1874760-1881331;1881331-1920146
-europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,2,45:36,Yellow->red card,train,hayır,2736452,visible,away,2694751-2697824;2697824-2702691;2702691-2757634
-europe_uefa-champions-league/2014-2015/2015-03-11 - 22-45 Bayern Munich 7 - 0 Shakhtar Donetsk,1,02:37,Red card,val,hayır,157095,visible,away,182794-191343;191343-228769
+europe_uefa-champions-league/2014-2015/2015-03-10 - 22-45 FC Porto 4 - 0 Basel,2,45:36,Yellow->red card,train,evet,2736452,visible,away,2694751-2697824;2697824-2702691;2702691-2757634
+europe_uefa-champions-league/2014-2015/2015-03-11 - 22-45 Bayern Munich 7 - 0 Shakhtar Donetsk,1,02:37,Red card,val,evet,157095,visible,away,182794-191343;191343-228769
 europe_uefa-champions-league/2014-2015/2015-04-21 - 21-45 Bayern Munich 6 - 1 FC Porto,2,41:27,Yellow->red card,train,evet,2487969,visible,away,2517961-2524987;2524987-2585204
 europe_uefa-champions-league/2014-2015/2015-04-22 - 21-45 Real Madrid 1 - 0 Atl. Madrid,2,30:17,Yellow->red card,,hayır,1817079,visible,away,1852308-1858590;1858590-1872254;1872254-1876801
 europe_uefa-champions-league/2015-2016/2015-09-15 - 21-45 Real Madrid 4 - 0 Shakhtar Donetsk,2,04:57,Yellow->red card,train,evet,297000,visible,away,346868-353081
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Gent 1 - 1 Lyon,1,40:23,Red card,train,hayır,2423400,visible,home,2470313-2477522;2477522-2483921
 europe_uefa-champions-league/2015-2016/2015-09-16 - 21-45 Gent 1 - 1 Lyon,2,41:48,Red card,train,evet,2508000,visible,home,2539290-2546285;2546285-2550742
-europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,2,07:09,Red card,train,hayır,429652,visible,away,456973-464428;464428-470840;470840-480342
+europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 B. Monchengladbach 1 - 1 Juventus,2,07:09,Red card,train,evet,429652,visible,away,456973-464428;464428-470840;470840-480342
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Benfica 2 - 1 Galatasaray,2,39:36,Yellow->red card,val,evet,2376000,visible,home,2331128-2337483;2337483-2343532;2343532-2348633
 europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Shakhtar Donetsk 4 - 0 Malmo FF,2,44:02,Yellow->red card,test,hayır,2642845,visible,away,2669367-2734003
 europe_uefa-champions-league/2015-2016/2015-11-04 - 22-45 Lyon 0 - 2 Zenit Petersburg,2,26:52,Yellow->red card,train,evet,1612025,visible,home,1641241-1646298;1646298-1653042;1653042-1714591
@@ -39,15 +39,15 @@ europe_uefa-champions-league/2016-2017/2016-10-19 - 21-45 Barcelona 4 - 0 Manche
 europe_uefa-champions-league/2016-2017/2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid,2,15:15,Yellow->red card,test,evet,915000,visible,home,940993-948426;948426-1056681
 europe_uefa-champions-league/2016-2017/2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich,2,38:26,Yellow->red card,train,hayır,2306960,visible,away,2273831-2287558;2302371-2311006;2331425-2344918
 france_ligue-1/2014-2015/2015-04-05 - 22-00 Marseille 2 - 3 Paris SG,2,52:01,Yellow->red card,train,hayır,3121000,visible,home,
-france_ligue-1/2016-2017/2016-09-23 - 21-45 Toulouse 2 - 0 Paris SG,2,00:56,Yellow->red card,train,hayır,56555,visible,away,89354-171753
+france_ligue-1/2016-2017/2016-09-23 - 21-45 Toulouse 2 - 0 Paris SG,2,00:56,Yellow->red card,train,evet,56555,visible,away,89354-171753
 france_ligue-1/2016-2017/2017-04-30 - 22-00 Nice 3 - 1 Paris SG,2,44:34,Red card,train,hayır,2674745,visible,away,2703374-2740172;2748835-2838251
 france_ligue-1/2016-2017/2017-04-30 - 22-00 Nice 3 - 1 Paris SG,2,47:57,Red card,train,hayır,2877661,visible,away,2927491-2933491
-germany_bundesliga/2014-2015/2015-02-21 - 17-30 Paderborn 0 - 6 Bayern Munich,2,16:47,Red card,train,hayır,1007000,visible,home,1032660-1038995;1038995-1043998
+germany_bundesliga/2014-2015/2015-02-21 - 17-30 Paderborn 0 - 6 Bayern Munich,2,16:47,Red card,train,evet,1007000,visible,home,1032660-1038995;1038995-1043998
 germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg,1,12:11,Red card,test,evet,731482,visible,home,697770-709702;767834-779242;779242-787848
 germany_bundesliga/2015-2016/2015-08-22 - 16-30 Hoffenheim 1 - 2 Bayern Munich,2,26:57,Yellow->red card,,hayır,1617840,visible,away,1649601-1668069
 germany_bundesliga/2016-2017/2016-09-17 - 16-30 Dortmund 6 - 0 Darmstadt,2,11:40,Yellow->red card,train,evet,700373,visible,away,734116-737098
-germany_bundesliga/2016-2017/2016-10-14 - 21-30 Dortmund 1 - 1 Hertha Berlin,2,38:08,Red card,train,hayır,2288440,visible,home,2317793-2369489;2377115-2384016
-germany_bundesliga/2016-2017/2016-10-14 - 21-30 Dortmund 1 - 1 Hertha Berlin,2,44:28,Red card,train,hayır,2668800,visible,away,2682662-2689351;2689351-2696673
+germany_bundesliga/2016-2017/2016-10-14 - 21-30 Dortmund 1 - 1 Hertha Berlin,2,38:08,Red card,train,evet,2288440,visible,home,2317793-2369489;2377115-2384016
+germany_bundesliga/2016-2017/2016-10-14 - 21-30 Dortmund 1 - 1 Hertha Berlin,2,44:28,Red card,train,evet,2668800,visible,away,2682662-2689351;2689351-2696673
 germany_bundesliga/2016-2017/2016-12-10 - 17-30 FC Koln 1 - 1 Dortmund,2,48:12,Yellow->red card,train,evet,2892000,visible,home,2909310-2915310
 germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund,1,40:18,Yellow->red card,test,evet,2418767,visible,home,2448173-2459425;2459425-2500206
 germany_bundesliga/2016-2017/2017-01-21 - 17-30 SV Werder Bremen 1 - 2 Dortmund,1,38:24,Red card,,hayır,2304192,visible,home,2348081-2353930;2353930-2362280;2362280-2375005
@@ -58,12 +58,12 @@ italy_serie-a/2014-2015/2015-05-10 - 21-45 Lazio 1 - 2 Inter,2,15:18,Red card,,h
 italy_serie-a/2014-2015/2015-05-17 - 13-30 Sassuolo 3 - 2 AC Milan,2,11:35,Yellow->red card,,hayır,695120,visible,away,668150-716671;722874-732781;732781-787909
 italy_serie-a/2014-2015/2015-05-17 - 13-30 Sassuolo 3 - 2 AC Milan,2,49:16,Red card,,hayır,2956519,visible,away,2962886-2968886
 italy_serie-a/2015-2016/2015-09-20 - 16-00 Genoa 0 - 2 Juventus,1,43:00,Yellow->red card,,hayır,2580755,visible,home,2596083-2599416
-italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan,2,46:52,Yellow->red card,train,hayır,2812701,visible,home,2843114-2846538;2860260-2871182
+italy_serie-a/2015-2016/2015-09-22 - 21-45 Udinese 2 - 3 AC Milan,2,46:52,Yellow->red card,train,evet,2812701,visible,home,2843114-2846538;2860260-2871182
 italy_serie-a/2015-2016/2015-09-27 - 21-45 Inter 1 - 4 Fiorentina,1,30:47,Red card,,hayır,1847891,visible,home,1874469-1880879;1880879-2123549
 italy_serie-a/2016-2017/2016-08-27 - 21-45 Napoli 4 - 2 AC Milan,2,29:45,Yellow->red card,,hayır,1785720,visible,away,1835177-1842562;1842562-1853422
 italy_serie-a/2016-2017/2016-08-27 - 21-45 Napoli 4 - 2 AC Milan,2,41:55,Yellow->red card,,hayır,2515499,visible,away,2539421-2543701;2547745-2552541
 italy_serie-a/2016-2017/2016-09-17 - 21-45 Napoli 3 - 1 Bologna,2,35:02,Red card,train,evet,2102000,visible,away,2135954-2145692;2145692-2155158;2155158-2380292
-italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,1,30:41,Red card,train,hayır,1841498,visible,away,1865975-1873945;1873945-1998208
+italy_serie-a/2016-2017/2016-10-23 - 16-00 Crotone 1 - 2 Napoli,1,30:41,Red card,train,evet,1841498,visible,away,1865975-1873945;1873945-1998208
 italy_serie-a/2016-2017/2016-10-25 - 21-45 Genoa 3 - 0 AC Milan,2,10:46,Red card,train,evet,646196,visible,away,670253-683414;683414-907438
 italy_serie-a/2016-2017/2016-12-04 - 17-00 Lazio 0 - 2 AS Roma,2,20:54,Red card,,hayır,1254293,visible,home,
 italy_serie-a/2016-2017/2017-01-08 - 20-00 AC Milan 1 - 0 Cagliari,2,48:19,Red card,train,evet,2899780,visible,away,2927802-2931846;2931846-2935816;2935816-2941291
