@@ -160,3 +160,12 @@ def test_cli(tmp_path, capsys):
         retrieval.main(["--parcalar", str(out), "--tur", "dive", "--karar", "offence_yellow"]) == 0
     )
     assert "Disiplin" in capsys.readouterr().out
+
+
+def test_oneri_elle_oynama_kapsam_disi():
+    d = _dizin()
+    # Kapsam dışı tahmin: karar "faul değil" olsa bile elle oynama maddesi önerilir
+    tahmin = {"tur": "challenge", "kural_tur": "handball", "karar": "no_offence"}
+    oneriler = retrieval.oner(d, tahmin)
+    assert oneriler and oneriler[0].article == "Kural 12 › 1. Direkt serbest vuruş"
+    assert "el veya kol" in oneriler[0].text

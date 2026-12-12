@@ -16,7 +16,10 @@ eğitim ve analiz aynı kuralı kullanır.
 Kullanım::
 
     python -m faul_analizi.data.dagilim --in-dir data/processed/mvfoul \
-        --rapor docs/sinif-dagilimi.md
+        --rapor docs/sinif-dagilimi.md --ek labels/ek_olaylar.jsonl
+
+``--ek`` verilirse rapora "MVFoul + ek" bölümü eklenir: eklemeden önceki ve sonraki
+sayılar yan yana (#39). ``independent`` olaylar sayılmaz; eğitime de girmezler.
 """
 
 from __future__ import annotations
@@ -228,6 +231,82 @@ def build_report(events_by_split: Mapping[str, list[Mapping[str, Any]]]) -> str:
     return "\n".join(line for line in lines if line is not None) + "\n"
 
 
+def ek_olaylar_oku(paths: Sequence[Path]) -> dict[str, list[dict[str, Any]]]:
+    """Ek olay dosyalarını bölümlere ayırır; ``independent`` ve MVFoul kaynaklıları atar."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for path in paths:
+        if not Path(path).exists():
+            continue
+        for ev in read_jsonl(Path(path)):
+            split = ev.get("split")
+            if split in SPLIT_ORDER and ev.get("source") != "mvfoul":
+                out.setdefault(split, []).append(ev)
+    return out
+
+
+def _yan_yana(
+    title: str,
+    classes: Sequence[str],
+    once: Mapping[str, Counter],
+    ek: Mapping[str, Counter],
+) -> list[str]:
+    splits = [s for s in SPLIT_ORDER if s in once or s in ek]
+    lines = [f"### {title}", ""]
+    lines.append("| Sınıf | " + " | ".join(f"{s}: MVFoul | +ek | toplam" for s in splits) + " |")
+    lines.append("|---|" + "---:|---:|---:|" * len(splits))
+    allc = [c for c in classes] + sorted(
+        {c for d in (once, ek) for s in splits for c in d.get(s, {})} - set(classes)
+    )
+    for c in allc:
+        vals = [(once.get(s, Counter()).get(c, 0), ek.get(s, Counter()).get(c, 0)) for s in splits]
+        if not any(a or b for a, b in vals):
+            continue
+        cells = " | ".join(f"{a} | {b} | {a + b}" for a, b in vals)
+        lines.append(f"| {TR.get(c, c)} | {cells} |")
+    tot = [
+        (sum(once.get(s, Counter()).values()), sum(ek.get(s, Counter()).values())) for s in splits
+    ]
+    lines.append(
+        "| **Toplam** | " + " | ".join(f"**{a}** | **{b}** | **{a + b}**" for a, b in tot) + " |"
+    )
+    return lines + [""]
+
+
+def build_ek_report(
+    mvfoul: Mapping[str, list[Mapping[str, Any]]], ek: Mapping[str, list[Mapping[str, Any]]]
+) -> str:
+    """ "MVFoul + ek" bölümü: eklemeden önceki ve sonraki sayılar yan yana."""
+
+    def say(e, key, only_vars=False):
+        return {
+            s: count([x for x in v if not only_vars or vars_offence_severity(x)], key)
+            for s, v in e.items()
+        }
+
+    def off(x):
+        return x["label"]["offence"]
+
+    def act(x):
+        return x["label"].get("action", "-")
+
+    n_ek = sum(len(v) for v in ek.values())
+    lines = [
+        "## MVFoul + ek veri",
+        "",
+        f"Ek olay sayısı (bağımsız test hariç): {n_ek}. Kaynak: `labels/ek_olaylar.jsonl`.",
+        "",
+    ]
+    lines += _yan_yana("Faul kararı", OFFENCE_CLASSES, say(mvfoul, off), say(ek, off))
+    lines += _yan_yana(
+        "VARS eğitim etiketi (4 sınıf)",
+        VARS_CLASSES,
+        say(mvfoul, vars_offence_severity, True),
+        say(ek, vars_offence_severity, True),
+    )
+    lines += _yan_yana("Müdahale türü", ACTION_CLASSES, say(mvfoul, act), say(ek, act))
+    return "\n".join(lines) + "\n"
+
+
 def write_subsets(
     events_by_split: Mapping[str, list[Mapping[str, Any]]], out_dir: Path
 ) -> dict[str, int]:
@@ -245,6 +324,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--in-dir", type=Path, default=Path("data/processed/mvfoul"))
     p.add_argument("--rapor", type=Path, default=Path("docs/sinif-dagilimi.md"))
     p.add_argument("--alt-kume-dir", type=Path, default=None)
+    p.add_argument(
+        "--ek",
+        type=Path,
+        action="append",
+        default=[],
+        help="Ek olay dosyası (ör. labels/ek_olaylar.jsonl); birden çok verilebilir",
+    )
     args = p.parse_args(argv)
 
     events_by_split = {}
@@ -260,7 +346,12 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     args.rapor.parent.mkdir(parents=True, exist_ok=True)
-    args.rapor.write_text(build_report(events_by_split), encoding="utf-8", newline="\n")
+    rapor = build_report(events_by_split)
+    if args.ek:
+        ek = ek_olaylar_oku(args.ek)
+        rapor += "\n" + build_ek_report(events_by_split, ek)
+        print(f"Ek olay: {sum(len(v) for v in ek.values())}")
+    args.rapor.write_text(rapor, encoding="utf-8", newline="\n")
     print(f"Rapor: {args.rapor}")
     sub_dir = args.alt_kume_dir or (args.in_dir / "alt_kumeler")
     for name, n in write_subsets(events_by_split, sub_dir).items():

@@ -4,7 +4,7 @@ Kullanım::
 
     python -m faul_analizi.data.denetim                       # varsayılan dosyalar
     python -m faul_analizi.data.denetim --data-dir data --rapor docs/veri-denetimi.md
-    python -m faul_analizi.data.denetim --girdi labels/internet_pozisyonlar.jsonl
+    python -m faul_analizi.data.denetim --girdi labels/ek_olaylar.jsonl
 
 Varsayılan girdi: ``data/processed/mvfoul/{train,val,test}.jsonl`` (varsa) ve
 ``labels/*.jsonl``. Herhangi bir hata varsa çıkış kodu 1'dir; uyarılar kodu değiştirmez.
@@ -13,7 +13,9 @@ Denetimler:
 
 1. Her satır geçerli JSON ve şemaya uyuyor mu (``validate_event``).
 2. ``event_id`` tüm dosyalarda tekil mi.
-3. Dosya adı bölümle uyumlu mu (``train.jsonl`` içinde yalnızca ``split: train``).
+3. Dosya adı bölümle uyumlu mu (``train.jsonl`` içinde yalnızca ``split: train``;
+   ``labels/`` altında yalnızca ``independent``). İstisna: ``labels/ek_olaylar.jsonl``
+   uygulamayla eklenen veridir, her bölümden olay içerebilir (çoğu ``train``).
 4. Aynı ``group_id`` (maç) birden fazla bölümde mi (sızıntı).
 5. Aynı video yolu birden fazla bölümde mi (sızıntı).
 6. Bağımsız test seti (``independent``) MVFoul'dan ayrı mı: kaynağı ``mvfoul`` olamaz,
@@ -60,10 +62,19 @@ class Sonuc:
         self.uyarilar[tur].append(mesaj)
 
 
+EK_OLAYLAR = "ek_olaylar.jsonl"
+
+
 def _beklenen_bolum(path: Path) -> str | None:
-    """``train.jsonl`` → ``train``; ``labels/`` altındaki dosyalar → ``independent``."""
+    """``train.jsonl`` → ``train``; ``labels/`` altındaki dosyalar → ``independent``.
+
+    ``labels/ek_olaylar.jsonl`` için beklenen bölüm yoktur (``None``): eklenen veri
+    eğitime de girer. Maç sızıntısı denetimi (4) bu dosya için de geçerlidir.
+    """
     if path.stem in SPLITS:
         return path.stem
+    if path.name == EK_OLAYLAR:
+        return None
     if path.parent.name == "labels":
         return "independent"
     return None
@@ -193,6 +204,10 @@ def varsayilan_girdiler(kok: Path = Path(".")) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows konsolu (cp1254) ✓ / ✗ işaretlerini yazamıyor; çıktıyı UTF-8'e çevir
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description="Olay dosyalarını denetler (şema, sızıntı)")
     p.add_argument("--girdi", type=Path, nargs="+", default=None)
     p.add_argument("--data-dir", type=Path, default=None, help="videoların kökü (isteğe bağlı)")

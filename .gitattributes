@@ -30,3 +30,6 @@
 *.docx binary
 *.xlsx binary
 *.pptx binary
+
+# Uygulamayla eklenen ortak etiket dosyası: eşzamanlı eklemeler birleşirken iki taraf da korunur
+labels/ek_olaylar.jsonl merge=union

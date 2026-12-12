@@ -1,0 +1,42 @@
+# İP-2: dengeli örneklemeli ve erken durdurmalı deney (#40)
+# İlk tam eğitim (tohum 0): en iyi epoch 5, kırmızı kart 0/5 → kısa eğitim + dengeli örnekleme
+# Çalıştırma: python -m faul_analizi.training.train --config configs/dengeli_vars.yaml
+experiment: vars_dengeli_mvit_v2_s
+seeds: [0, 1, 2]
+
+data:
+  root: ${DATA_DIR}                    # .env içindeki DATA_DIR (varsayılan: data)
+  events: ${DATA_DIR}/processed/mvfoul # convert_mvfoul çıktısı: {train,val,test}.jsonl
+  # subset: mudahale                   # alt küme: alt_kumeler/<ad>_{train,val,test}.jsonl
+  extra_events: [labels/ek_olaylar.jsonl]  # MVFoul'un üstüne eklenenler (#39); independent girmez
+  num_views: 2                         # eğitimde rastgele seçilen açı sayısı (VARS)
+  max_views: 4                         # değerlendirmede kullanılan en fazla açı
+  frames_per_clip: 16
+  start_frame: 63                      # 25 fps klipte faul anı ~75. kare
+  end_frame: 87
+  size: 224
+
+model:
+  backbone: mvit_v2_s
+  pretrained: true                     # Kinetics-400 ağırlıkları
+  pooling: attention                   # max | mean | attention
+
+train:
+  epochs: 15
+  batch_size: 2                        # 8 GB VRAM için
+  grad_accum: 3                        # etkin batch 6 (VARS)
+  eval_batch_size: 1                   # 4 açıda bellek 7,7 / 8 GB idi; pay için 1
+  lr: 5.0e-5
+  weight_decay: 1.0e-3
+  warmup_steps: 100
+  class_weights: false                 # dengeli örnekleme açıkken kapalı (çift düzeltme olmasın)
+  sampler: balanced                    # none | balanced (#40; açılırsa class_weights: false önerilir)
+  sampler_power: 0.5
+  patience: 5                          # >0: bu kadar epoch iyileşme yoksa dur
+  amp: true                            # karma duyarlık (CUDA)
+  num_workers: 4
+  device: auto                         # auto | cuda | mps | cpu
+
+eval:
+  metrics: [balanced_accuracy]
+  output_dir: outputs

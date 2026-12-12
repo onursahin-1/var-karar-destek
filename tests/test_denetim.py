@@ -78,7 +78,8 @@ def test_depodaki_etiketler_gecerli():
     assert paths
     s = denetim.denetle(paths)
     assert s.basarili, dict(s.hatalar)
-    assert set(s.bolumler) == {"independent"}
+    # ek_olaylar.jsonl eğitime de girer (SoccerNet-v2 olayı maçının MVFoul bölümüne gider)
+    assert set(s.bolumler) <= {"independent", "train", "val", "test"}
 
 
 def test_cli(tmp_path):
@@ -86,3 +87,30 @@ def test_cli(tmp_path):
     out = tmp_path / "rapor.md"
     assert denetim.main(["--girdi", str(f), "--rapor", str(out)]) == 0
     assert "Veri denetimi" in out.read_text(encoding="utf-8")
+
+
+def test_ek_olaylar_egitim_icerebilir(tmp_path):
+    """Uygulamayla eklenen veri (labels/ek_olaylar.jsonl) eğitime girebilir."""
+    ek = _yaz(
+        tmp_path / "labels" / "ek_olaylar.jsonl",
+        [
+            _ev("e1", "train", "mvfoul_game_x", source="soccernet_v2"),
+            _ev("e2", "independent", "tff", source="internet"),
+        ],
+    )
+    s = denetim.denetle([ek])
+    assert s.basarili, dict(s.hatalar)
+
+
+def test_diger_etiket_dosyasi_yalnizca_bagimsiz(tmp_path):
+    diger = _yaz(tmp_path / "labels" / "baska.jsonl", [_ev("e1", "train", "g1", source="internet")])
+    assert "bölüm" in denetim.denetle([diger]).hatalar
+
+
+def test_ek_olay_mvfoul_ile_ayni_mac_farkli_bolum_sizinti(tmp_path):
+    test = _yaz(tmp_path / "test.jsonl", [_ev("m1", "test", "mvfoul_game_x")])
+    ek = _yaz(
+        tmp_path / "labels" / "ek_olaylar.jsonl",
+        [_ev("e1", "train", "mvfoul_game_x", source="soccernet_v2")],
+    )
+    assert "sızıntı (maç)" in denetim.denetle([test, ek]).hatalar

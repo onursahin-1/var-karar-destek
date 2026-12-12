@@ -6,6 +6,8 @@ seeds: [0, 1, 2]
 data:
   root: ${DATA_DIR}                    # .env içindeki DATA_DIR (varsayılan: data)
   events: ${DATA_DIR}/processed/mvfoul # convert_mvfoul çıktısı: {train,val,test}.jsonl
+  # subset: mudahale                   # alt küme: alt_kumeler/<ad>_{train,val,test}.jsonl
+  extra_events: [labels/ek_olaylar.jsonl]  # MVFoul'un üstüne eklenenler (#39); independent girmez
   num_views: 2                         # eğitimde rastgele seçilen açı sayısı (VARS)
   max_views: 4                         # değerlendirmede kullanılan en fazla açı
   frames_per_clip: 16
@@ -27,6 +29,9 @@ train:
   weight_decay: 1.0e-3
   warmup_steps: 100
   class_weights: true                  # faul / faul değil dengesizliği için (#7)
+  sampler: none                        # none | balanced (#40; açılırsa class_weights: false önerilir)
+  sampler_power: 0.5
+  patience: 0                          # >0: bu kadar epoch iyileşme yoksa dur
   amp: true                            # karma duyarlık (CUDA)
   num_workers: 4
   device: auto                         # auto | cuda | mps | cpu

@@ -1,0 +1,41 @@
+# İP-2: kayarak + ayakta müdahale alt kümesiyle VARS temel modeli
+# Alt kümeler: python -m faul_analizi.data.dagilim --in-dir data/processed/mvfoul
+# Çalıştırma: python -m faul_analizi.training.train --config configs/mudahale_vars.yaml
+experiment: vars_baseline_mvit_v2_s_mudahale
+seeds: [0, 1, 2]
+
+data:
+  root: ${DATA_DIR}
+  events: ${DATA_DIR}/processed/mvfoul
+  subset: mudahale                     # alt_kumeler/mudahale_{train,val,test}.jsonl
+  extra_events: [labels/ek_olaylar.jsonl]  # MVFoul'un üstüne eklenenler (#39); independent girmez
+  num_views: 2
+  max_views: 4
+  frames_per_clip: 16
+  start_frame: 63
+  end_frame: 87
+  size: 224
+
+model:
+  backbone: mvit_v2_s
+  pretrained: true
+  pooling: attention
+
+train:
+  epochs: 30
+  batch_size: 2
+  grad_accum: 3
+  eval_batch_size: 1
+  lr: 5.0e-5
+  weight_decay: 1.0e-3
+  warmup_steps: 100
+  class_weights: true                  # tür başlığında yalnızca 2 sınıf dolu; boş sınıflar 0 ağırlık
+  sampler: none                        # none | balanced (#40; açılırsa class_weights: false önerilir)
+  sampler_power: 0.5
+  amp: true
+  num_workers: 4
+  device: auto
+
+eval:
+  metrics: [balanced_accuracy]
+  output_dir: outputs
