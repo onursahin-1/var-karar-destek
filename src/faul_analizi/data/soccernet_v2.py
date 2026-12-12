@@ -5,7 +5,8 @@
 1. **Aday listeleri** (``adaylar``): SoccerNet-v2 ``Labels-v2.json`` damgalarından konu başına
    CSV yazar (``labels/adaylar/<konu>.csv``). Listelerde video yok, yalnızca zaman bilgisi
    var; depoya girer. MVFoul ek açıklamaları verilirse her satıra maçın MVFoul bölümü
-   (``mvfoul_split``) ve aynı maçta ±10 sn içinde bir MVFoul olayı olup olmadığı
+   (``mvfoul_split``) ve aynı maçta ±10 sn içinde (kart damgalarında faul damgadan önce
+   geldiği için 60 sn öncesinden 10 sn sonrasına kadar) bir MVFoul olayı olup olmadığı
    (``mvfoul_yakin``) yazılır; ``evet`` olan satırlar MVFoul'da zaten var, atlanır.
    ``Labels-cameras.json`` varsa damgaya bağlı tekrar görüntülerinin aralıkları
    (``tekrarlar``) da yazılır.
@@ -166,9 +167,16 @@ class MVFoulDizini:
             if o.konum_ms is not None:
                 self.zamanlar[o.mac].append((o.yari, o.konum_ms))
 
-    def yakin_mi(self, mac: str, yari: int, konum_ms: int) -> bool:
+    def yakin_mi(self, mac: str, yari: int, konum_ms: int, once_ms: int | None = None) -> bool:
+        """Aynı maçta (yarı biliniyorsa aynı yarıda) yakın bir MVFoul olayı var mı.
+
+        Pencere ``[konum - once_ms, konum + yakin_ms]``; ``once_ms`` verilmezse simetrik
+        (±``yakin_ms``). Kart damgaları faulden sonra gelir (çoğu zaman 10–60 sn), bu yüzden
+        kartlarda ``once_ms=KART_GERI_MS`` kullanılır; yoksa aynı faul kopya sayılmaz.
+        """
+        geri = self.yakin_ms if once_ms is None else max(once_ms, self.yakin_ms)
         return any(
-            (y is None or y == yari) and abs(t - konum_ms) <= self.yakin_ms
+            (y is None or y == yari) and konum_ms - geri <= t <= konum_ms + self.yakin_ms
             for y, t in self.zamanlar.get(mac, [])
         )
 
@@ -259,7 +267,15 @@ def adaylar(
                 "etiket": a["label"],
                 "mvfoul_split": mvfoul.split.get(mac, "") if mvfoul else "",
                 "mvfoul_yakin": (
-                    ("evet" if mvfoul.yakin_mi(mac, yari, konum) else "hayır") if mvfoul else ""
+                    (
+                        "evet"
+                        if mvfoul.yakin_mi(
+                            mac, yari, konum, KART_GERI_MS if "card" in a["label"] else None
+                        )
+                        else "hayır"
+                    )
+                    if mvfoul
+                    else ""
                 ),
                 "konum_ms": str(konum),
                 "gorunurluk": str(a.get("visibility", "")),

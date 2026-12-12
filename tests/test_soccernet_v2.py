@@ -158,3 +158,13 @@ def test_yari_damgalardan_cikarilir():
     ]
     assert sn.yari_cikar(olaylar, _etiketler()) == 1
     assert [o.yari for o in olaylar] == [2, None]
+
+
+def test_kart_damgasinda_once_gelen_faul_yakin_sayilir():
+    """Kart damgası faulden sonra gelir: 60 sn öncesine kadar MVFoul olayı kopya sayılır."""
+    d = sn.MVFoulDizini([sn.MVFoulOlay(MAC, "train", 100_000, 1)])
+    assert not d.yakin_mi(MAC, 1, 114_600)  # simetrik ±10 sn: kaçırır
+    assert d.yakin_mi(MAC, 1, 114_600, once_ms=sn.KART_GERI_MS)
+    assert d.yakin_mi(MAC, 1, 160_000, once_ms=sn.KART_GERI_MS)
+    assert not d.yakin_mi(MAC, 1, 161_000, once_ms=sn.KART_GERI_MS)
+    assert not d.yakin_mi(MAC, 1, 85_000, once_ms=sn.KART_GERI_MS)  # sonrası hâlâ 10 sn
