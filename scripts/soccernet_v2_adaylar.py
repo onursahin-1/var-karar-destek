@@ -6,7 +6,8 @@ kendini atma ayıklanır). Listelerde video yok, yalnızca maç, yarı ve zaman 
 
 Sütunlar: ``mac, yari, zaman, etiket, mvfoul_split, mvfoul_yakin, konum_ms, gorunurluk,
 takim, tekrarlar``. ``mvfoul_yakin = evet`` olan satırlar MVFoul'da zaten var (aynı maçta
-±10 sn), atlanır. ``tekrarlar``: damgaya bağlı tekrar görüntülerinin ``baş-son`` ms
+±10 sn; kart damgalarında faul önce geldiği için 60 sn öncesinden 10 sn sonrasına kadar),
+atlanır. ``tekrarlar``: damgaya bağlı tekrar görüntülerinin ``baş-son`` ms
 aralıkları (``Labels-cameras.json``'dan); ``klip_kes.py --tekrar`` bunları ikinci, üçüncü
 açı olarak keser.
 

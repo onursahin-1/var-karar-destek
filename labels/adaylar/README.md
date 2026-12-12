@@ -18,7 +18,7 @@ maç, yarı ve zaman var. Üretim: `python scripts/soccernet_v2_adaylar.py --ind
 | `yari`, `zaman` | 1 / 2, yarı içinde `dk:sn` |
 | `etiket` | SoccerNet-v2 damgası |
 | `mvfoul_split` | Maç MVFoul'daysa bölümü (`train` / `val` / `test`); boşsa maç MVFoul'da yok |
-| `mvfoul_yakin` | Aynı maçta ±10 sn içinde MVFoul olayı varsa `evet`: **bu satırı atla**, MVFoul'da zaten var |
+| `mvfoul_yakin` | Aynı maçta ±10 sn içinde (kart damgalarında 60 sn öncesinden 10 sn sonrasına kadar) MVFoul olayı varsa `evet`: **bu satırı atla**, MVFoul'da zaten var |
 | `konum_ms` | Yarı videosundaki konum (ms) |
 | `gorunurluk` | `visible` / `not shown` (olay yayında görünmüyor olabilir) |
 | `takim` | `home` / `away` |
