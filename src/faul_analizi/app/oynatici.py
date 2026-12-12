@@ -185,7 +185,7 @@ class Inceleme(QMainWindow):
         self.speed.setCurrentIndex(2)
         self.speed.currentIndexChanged.connect(self._apply_speed)
         self.align = QCheckBox("Temasa hizala (H)")
-        self.align.toggled.connect(self._recompute_offsets)
+        self.align.toggled.connect(self._on_align)
         for w in (
             b_open,
             b_add,
@@ -492,6 +492,19 @@ class Inceleme(QMainWindow):
                 self.statusBar().showMessage("Hizalama için en az iki açıda T işaretleyin.", 5000)
             else:
                 self.statusBar().showMessage("Açılar temas anına hizalandı.", 3000)
+
+    def _on_align(self, checked: bool) -> None:
+        """H / "Temasa hizala": açılar hizalanır ve hepsi temas anına gider."""
+        self._recompute_offsets()
+        m = self.master
+        if not checked or not m or not self._linked():
+            return
+        self.pause()
+        hedef = m.marks.contact_ms
+        if hedef is None:  # seçili açıda T yoksa ilk işaretli açının temasına git
+            ilk = next(p for p in self.panes if p.marks.contact_ms is not None)
+            hedef = ilk.marks.contact_ms - self.offsets[ilk.index] + self.offsets[m.index]
+        self._seek_all(hedef)
 
     def _slider_released(self) -> None:
         self._slider_dragging = False
