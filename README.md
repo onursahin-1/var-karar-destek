@@ -108,8 +108,9 @@ faul-analizi data/internet/aci1.mp4 data/internet/aci2.mp4
 | B / T / S | Seçili açıda başlangıç / temas / son |
 | H | Açıları temas anına hizala |
 | Ctrl+S / Ctrl+N | Kaydet / yeni pozisyon |
+| Ctrl+E | Kayıtlı olayı aç ve düzenle |
 
-Kayıtlar `labels/internet_pozisyonlar.jsonl` dosyasına eklenir. Videoları `data/internet/` altına koyun;
+Kayıtlar `labels/ek_olaylar.jsonl` dosyasına eklenir (varsayılan: eğitim; Ctrl+E ile kayıtlı olay açılıp düzenlenir). Videoları `data/` altına koyun (SoccerNet-v2 klipleri `data/soccernet_v2/<maç>/`);
 böylece dosyaya kişisel klasör yolu değil, `internet/klip.mp4` gibi göreli yol yazılır.
 
 ## Veri
