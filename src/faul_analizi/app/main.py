@@ -3,7 +3,7 @@
 Kullanım::
 
     faul-analizi                     # boş pencere, Ctrl+O ile video aç
-    faul-analizi aci1.mp4 aci2.mp4   # açıları doğrudan aç (en fazla 3)
+    faul-analizi aci1.mp4 aci2.mp4   # açıları doğrudan aç (en fazla 4)
 
 Kısayollar için ``faul_analizi.app.oynatici`` modülüne bakın.
 """

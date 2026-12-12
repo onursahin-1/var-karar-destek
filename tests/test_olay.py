@@ -192,7 +192,7 @@ def test_soccernet_kimligi_klipten_ve_guncelleme(tmp_path):
     d = _sn_draft(data)
     grup, bolum = olay.resolve_source("soccernet_v2", d.views, data, {"x": "train"})
     ev = olay.build_event(d, data, source="soccernet_v2", split=bolum, group_id=grup, now=NOW)
-    assert ev["event_id"] == f"{grup}_1_12_34_75"  # klip + temas karesi (3000 ms, 25 fps)
+    assert ev["event_id"] == f"{grup}_1_12_34"  # yalnızca klipten
     assert ev["views"][0]["path"].startswith("soccernet_v2/england_epl/")
     assert olay.upsert_event(ev, out) is False  # eklendi
     diger = olay.build_event(_draft(tmp_path), data, now=NOW)
@@ -224,7 +224,8 @@ def test_ayni_mac_farkli_bolum_uyarisi(tmp_path):
     assert olay.split_conflict(a, [a]) is None
 
 
-def test_ayni_klipten_iki_pozisyon_ayri_kayit(tmp_path):
+def test_ayni_klip_yeniden_isaretlenince_guncellenir(tmp_path):
+    """SoccerNet-v2 klibinde T farklı karede işaretlenirse yeni satır açılmaz (#53 review)."""
     data = tmp_path / "data"
     out = tmp_path / "ek.jsonl"
     d = _sn_draft(data)
@@ -232,10 +233,23 @@ def test_ayni_klipten_iki_pozisyon_ayri_kayit(tmp_path):
     ev1 = olay.build_event(d, data, source="soccernet_v2", split=bolum, group_id=grup, now=NOW)
     d.views[0].mark("T", 9000)
     ev2 = olay.build_event(d, data, source="soccernet_v2", split=bolum, group_id=grup, now=NOW)
-    assert ev1["event_id"] != ev2["event_id"]
+    assert ev1["event_id"] == ev2["event_id"]
     olay.upsert_event(ev1, out)
-    olay.upsert_event(ev2, out)
-    assert len(olay.read_events(out)) == 2
+    assert olay.upsert_event(ev2, out) is True
+    assert len(olay.read_events(out)) == 1
+
+
+def test_dort_aci_kaydedilir(tmp_path):
+    data = tmp_path / "data"
+    d = _sn_draft(data)
+    for i in range(3):
+        v = olay.ViewMarks(path=d.views[0].path.with_name(f"1_12-34_aci{i + 2}.mp4"), fps=25)
+        v.mark("T", 3000)
+        d.views.append(v)
+    assert olay.MAX_VIEWS == 4
+    ev = olay.build_event(d, data, source="soccernet_v2", group_id="g", now=NOW)
+    assert len(ev["views"]) == 4
+    assert validate_event(ev) == []
 
 
 def test_ayni_saniyede_iki_internet_pozisyonu_ayri(tmp_path):

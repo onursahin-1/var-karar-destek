@@ -3,7 +3,7 @@
 Kısayollar:
     Boşluk        oynat / duraklat
     ← / →         bir kare geri / ileri   (Shift ile 1 saniye)
-    1 / 2 / 3     açı seç
+    1 / 2 / 3 / 4 açı seç
     B / T / S     seçili açıda başlangıç / temas / son işaretle
     H             temas anına hizalamayı aç / kapat
     Ctrl+O        video aç   ·   Ctrl+S  kaydet   ·   Ctrl+N  yeni pozisyon
@@ -127,7 +127,7 @@ class Inceleme(QMainWindow):
 
         self.grid_host = QWidget()
         self.grid = QGridLayout(self.grid_host)
-        self.placeholder = QLabel("Video açmak için Ctrl+O (en fazla 3 açı).")
+        self.placeholder = QLabel(f"Video açmak için Ctrl+O (en fazla {olay.MAX_VIEWS} açı).")
         self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.grid.addWidget(self.placeholder, 0, 0)
 
@@ -327,7 +327,7 @@ class Inceleme(QMainWindow):
     def open_videos(self) -> None:
         start = self.settings.value("last_dir", str(olay.default_data_dir()), str)
         files, _ = QFileDialog.getOpenFileNames(
-            self, "Açıları seçin (en fazla 3)", start, VIDEO_FILTER
+            self, f"Açıları seçin (en fazla {olay.MAX_VIEWS})", start, VIDEO_FILTER
         )
         if not files:
             return
