@@ -8,8 +8,8 @@ Kullanım::
 ``--satir``: CSV'deki veri satırı, 1'den başlar (başlık sayılmaz; tablo programında
 görünen satır numarasının bir eksiği). Çıktı:
 ``data/soccernet_v2/<maç>/<yarı>_<dk-sn>_aci1.mp4`` (damga −3 / +2 sn). ``--tekrar`` ile
-tekrar görüntüleri ``_aci2``, ``_aci3`` olarak eklenir; inceleme aracında tek dosya açınca
-diğer açılar da açılır.
+tekrar görüntüleri ``_aci2``, ``_aci3`` olarak eklenir (her biri en fazla ``--tekrar-sn``
+saniye, varsayılan 15); inceleme aracında tek dosya açınca diğer açılar da açılır.
 
 Maç videosu ``data/SoccerNet/<maç>/<yarı>_720p.mkv`` (yoksa ``_224p.mkv``) aranır.
 ``--indir`` yalnızca bu maçın bu yarısını indirir; Hugging Face'te
@@ -34,6 +34,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--once", type=float, default=3.0, help="damgadan önce (sn)")
     p.add_argument("--sonra", type=float, default=2.0, help="damgadan sonra (sn)")
     p.add_argument("--tekrar", action="store_true", help="tekrar görüntülerini de kes")
+    p.add_argument(
+        "--tekrar-sn",
+        type=float,
+        default=sn.TEKRAR_EN_UZUN_MS / 1000,
+        help="her tekrar parçasından en fazla kaç sn kesilsin (varsayılan 15)",
+    )
     p.add_argument("--indir", action="store_true", help="maç videosu yoksa indir")
     p.add_argument("--cozunurluk", default="720p", choices=["720p", "224p"])
     args = p.parse_args(argv)
@@ -58,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
             once_ms=int(args.once * 1000),
             sonra_ms=int(args.sonra * 1000),
             tekrar=args.tekrar,
+            tekrar_en_uzun_ms=int(args.tekrar_sn * 1000),
             indir=args.indir,
             cozunurluk=args.cozunurluk,
         )

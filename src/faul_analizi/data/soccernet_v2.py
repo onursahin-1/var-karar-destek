@@ -41,6 +41,9 @@ KONULAR: dict[str, tuple[str, ...]] = {
 KART_GERI_MS = 60_000
 #: Tekrar görüntüsü damgadan en geç bu kadar sonra başlamalı (daha geç olanlar devre arası özetleri)
 TEKRAR_ILERI_MS = 90_000
+#: Her tekrar parçasından kesilecek en uzun süre. Yayın tekrarlarının çoğu 6 sn'den uzun;
+#: faul tekrarın sonlarına denk gelebilir. Eğitim yalnızca temas çevresini okur.
+TEKRAR_EN_UZUN_MS = 15_000
 SUTUNLAR = [
     "mac",
     "yari",
@@ -384,7 +387,7 @@ def satir_kes(
     once_ms: int = 3000,
     sonra_ms: int = 2000,
     tekrar: bool = False,
-    tekrar_en_uzun_ms: int = 6000,
+    tekrar_en_uzun_ms: int = TEKRAR_EN_UZUN_MS,
     indir: bool = False,
     cozunurluk: str = "720p",
 ) -> list[Path]:
