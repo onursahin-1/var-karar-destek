@@ -114,3 +114,54 @@ def test_ek_olay_mvfoul_ile_ayni_mac_farkli_bolum_sizinti(tmp_path):
         [_ev("e1", "train", "mvfoul_game_x", source="soccernet_v2")],
     )
     assert "sızıntı (maç)" in denetim.denetle([test, ek]).hatalar
+
+
+def _mvfoul(root: Path, split_klasor: str, url: str, timestamp_ms: int, game_time: str = ""):
+    d = root / split_klasor
+    d.mkdir(parents=True, exist_ok=True)
+    action = {"UrlLocal": url, "Clips": [{"Timestamp": timestamp_ms}]}
+    if game_time:
+        action["gameTime"] = game_time
+    (d / "annotations.json").write_text(json.dumps({"Actions": {"0": action}}), encoding="utf-8")
+
+
+MAC = "england_epl/2014-2015/2015-02-21 - 18-00 Chelsea 1 - 1 Burnley"
+
+
+def _sn(eid, klip, split="train"):
+    ev = _ev(eid, split, "mvfoul_game_x", path=f"soccernet_v2/{MAC}/{klip}", source="soccernet_v2")
+    return ev
+
+
+def test_klip_konumu():
+    assert denetim.klip_konumu(f"soccernet_v2/{MAC}/2_13-10_aci1.mp4") == (MAC, 2, 790_000)
+    assert denetim.klip_konumu("internet/x.mp4") is None
+
+
+def test_mvfoul_kopyasi_ve_bolum(tmp_path):
+    mv = tmp_path / "mvfouls"
+    _mvfoul(mv, "test", MAC.replace("/", "\\"), 795_000, "2 - 13:15")
+    ek = _yaz(
+        tmp_path / "labels" / "ek_olaylar.jsonl",
+        [_sn("k", "2_13-10_aci1.mp4", "test"), _sn("b", "1_40-00_aci1.mp4", "train")],
+    )
+    s = denetim.denetle([ek], mvfoul_root=mv)
+    assert len(s.hatalar["kopya"]) == 1  # 2. yarı 13:10, MVFoul 13:15
+    assert len(s.hatalar["bölüm (MVFoul)"]) == 1  # maç MVFoul'da test, olay train
+
+
+def test_kopya_yoksa_gecer_ve_mvfoul_yoksa_uyari(tmp_path):
+    mv = tmp_path / "mvfouls"
+    _mvfoul(mv, "train", MAC, 795_000, "1 - 13:15")
+    ek = _yaz(tmp_path / "labels" / "ek_olaylar.jsonl", [_sn("a", "2_13-10_aci1.mp4")])
+    assert denetim.denetle([ek], mvfoul_root=mv).basarili  # farklı yarı
+    s = denetim.denetle([ek], mvfoul_root=tmp_path / "yok")
+    assert s.basarili and "kopya denetimi" in s.uyarilar
+
+
+def test_ek_olaylar_arasinda_olasi_kopya(tmp_path):
+    ek = _yaz(
+        tmp_path / "labels" / "ek_olaylar.jsonl",
+        [_sn("a", "1_10-00_aci1.mp4"), _sn("b", "1_10-05_aci1.mp4")],
+    )
+    assert "olası kopya" in denetim.denetle([ek]).uyarilar
