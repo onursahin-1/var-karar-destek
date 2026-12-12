@@ -178,3 +178,11 @@ def test_yari_damgalardan_cikarilir():
     ]
     assert sn.yari_cikar(olaylar, _etiketler()) == 1
     assert [o.yari for o in olaylar] == [2, None]
+
+
+def test_yakin_mi_geri_pencere_ve_kart_adaylari():
+    d = sn.MVFoulDizini([sn.MVFoulOlay(MAC, "train", 100_000, 1)])
+    assert not d.yakin_mi(MAC, 1, 140_000)
+    assert d.yakin_mi(MAC, 1, 140_000, once_ms=sn.KART_GERI_MS)  # kart 40 sn sonra
+    assert not d.yakin_mi(MAC, 1, 80_000, once_ms=sn.KART_GERI_MS)  # sonrası yine ±10 sn
+    assert sn.kart_mi("Yellow->red card") and sn.kart_mi("Red card") and not sn.kart_mi("Foul")
