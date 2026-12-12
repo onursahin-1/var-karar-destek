@@ -31,6 +31,7 @@ train:
   class_weights: true                  # faul / faul değil dengesizliği için (#7)
   sampler: none                        # none | balanced (#40; açılırsa class_weights: false önerilir)
   sampler_power: 0.5
+  patience: 0                          # >0: bu kadar epoch iyileşme yoksa dur
   amp: true                            # karma duyarlık (CUDA)
   num_workers: 4
   device: auto                         # auto | cuda | mps | cpu

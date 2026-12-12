@@ -105,3 +105,11 @@ def test_sinif_raporu():
     assert 0 <= lo <= hi <= 1
     bos = sinif_raporu([0, 1], [0, 1], 3)
     assert bos["n"] == 0 and bos["duyarlilik"] is None and bos["kesinlik"] is None
+
+
+def test_erken_dur():
+    from faul_analizi.training.train import erken_dur
+
+    assert not erken_dur(10, 5, None) and not erken_dur(10, 5, 0)
+    assert not erken_dur(9, 5, 5)
+    assert erken_dur(10, 5, 5)
