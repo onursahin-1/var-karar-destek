@@ -74,7 +74,7 @@ def mcnemar(
             "p_value": min(1.0, 2 * tail),
             "method": "exact",
         }
-    stat = (abs(b - c) - 1) ** 2 / n
+    stat = max(0, abs(b - c) - 1) ** 2 / n  # b = c iken düzeltme eksiye düşmesin (p = 1)
     p = math.erfc(math.sqrt(stat / 2))  # ki-kare (sd = 1) kuyruk olasılığı
     return {"b": b, "c": c, "statistic": float(stat), "p_value": float(p), "method": "chi2"}
 

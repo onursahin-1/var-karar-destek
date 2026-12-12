@@ -74,3 +74,15 @@ def test_mcnemar_chi2_and_identical():
     assert r["p_value"] < 0.001
     same = mcnemar(y, a, a)
     assert same["p_value"] == 1.0
+
+
+def test_mcnemar_chi2_equal_discordant():
+    # b = c = 20: iki model arasında fark yok → istatistik 0, p = 1.
+    y = np.zeros(100, dtype=int)
+    a = y.copy()
+    b = y.copy()
+    b[:20] = 1
+    a[20:40] = 1
+    r = mcnemar(y, a, b)
+    assert (r["b"], r["c"], r["method"]) == (20, 20, "chi2")
+    assert (r["statistic"], r["p_value"]) == (0.0, 1.0)
