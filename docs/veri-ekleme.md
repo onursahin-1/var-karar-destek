@@ -85,6 +85,12 @@ faul-analizi
 2. Her açıda **B** (başlangıç), **T** (temas) ve **S** (son) işaretle. Kareler arasında ← / → ile, Shift basılıyken 1 sn atlayarak ilerlenir.
 3. **H** ile açıları temas anına hizala ve kontrol et.
 
+**SoccerNet-v2 adaylarını sırayla izlemek için:** **Aday listesi aç…** ile `labels/adaylar/<konu>.csv` dosyasını seç. Klibi kesilmiş adaylar sırayla açılır:
+- **Faul mü?** ve **Şiddet** hakemin kararıyla gelir. Şiddet, faulden sonraki 60 sn içinde aynı takıma gösterilen karttır.
+- Maç bilgisi ve not da hazır gelir.
+- Konun olan pozisyonda türü seç, faulün göründüğü **her açıda T** işaretle ve kaydet; uygulama sıradakine geçer. Değilse **PgDn** ile geç, **PgUp** ile geri dön.
+- Kalınan yer hatırlanır; kaydedilmiş klipte "✓ bu klip kayıtlı" yazar.
+
 ### 4.3 Etiketi gir
 
 | Alan | Nasıl doldurulur |
