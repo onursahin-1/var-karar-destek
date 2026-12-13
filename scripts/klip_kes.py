@@ -55,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{row['mac']} | {row['yari']}. yarı {row['zaman']} | {row['etiket']}")
     if row.get("mvfoul_yakin") == "evet":
         print("Uyarı: bu pozisyon MVFoul'da zaten var (±10 sn); eklemeyin.")
+    if row.get("vurus_ms") and row["vurus_ms"] == row["konum_ms"]:
+        print("Uyarı: faul anı bulunamadı, zaman vuruş anı. --once ile daha geriden kesin.")
     if row.get("mvfoul_split") == "test":
         print("Not: maç MVFoul'da test bölümünde; inceleme aracı klibi teste koyar.")
     try:

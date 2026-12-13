@@ -84,6 +84,36 @@ def test_adaylar_konulara_gore_ve_mvfoul_isaretleri(tmp_path):
     assert faul[0]["mvfoul_split"] == "" and faul[0]["tekrarlar"] == "410000-414000;414000-420000"
 
 
+def _vurus_etiketleri(*anns):
+    return {MAC: {"annotations": [{**_ann(e, 1, ms), "team": t} for e, ms, t in anns]}}
+
+
+def test_vurus_satiri_faul_anini_tasir():
+    etiketler = _vurus_etiketleri(
+        ("Foul", 300_000, "home"),
+        ("Foul", 379_000, "home"),
+        ("Yellow card", 400_000, "home"),
+        ("Penalty", 425_000, "away"),
+        ("Penalty", 450_000, "away"),  # tekrarlanan vuruş, aynı faul
+    )
+    dizin = sn.MVFoulDizini([sn.MVFoulOlay(MAC, "train", 380_000, 1)])
+    rows = sn.adaylar(etiketler, "elle_oynama", dizin)
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["zaman"], r["konum_ms"], r["vurus_ms"]) == ("06:19", "379000", "425000")
+    assert r["etiket"] == "Penalty" and r["takim"] == "away"
+    assert r["mvfoul_yakin"] == "evet"
+
+
+def test_vurus_faulu_bulunamazsa_vurus_ani_kalir():
+    # Son faul aynı takımın: bağlanmaz, ama MVFoul yakınlığı geriye doğru aranır.
+    etiketler = _vurus_etiketleri(("Foul", 379_000, "away"), ("Direct free-kick", 425_000, "away"))
+    dizin = sn.MVFoulDizini([sn.MVFoulOlay(MAC, "train", 379_000, 1)])
+    (r,) = sn.adaylar(etiketler, "elle_oynama", dizin)
+    assert r["konum_ms"] == r["vurus_ms"] == "425000"
+    assert r["mvfoul_yakin"] == "evet"
+
+
 def test_yari_bilinirse_diger_yari_yakin_sayilmaz():
     d = sn.MVFoulDizini([sn.MVFoulOlay(MAC, "train", 100_000, 1)])
     assert d.yakin_mi(MAC, 1, 105_000)

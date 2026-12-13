@@ -23,6 +23,14 @@ maç, yarı ve zaman var. Üretim: `python scripts/soccernet_v2_adaylar.py --ind
 | `gorunurluk` | `visible` / `not shown` (olay yayında görünmüyor olabilir) |
 | `takim` | `home` / `away` |
 | `tekrarlar` | Damgaya bağlı tekrar görüntüleri, `baş-son` ms, `;` ile ayrılmış |
+| `vurus_ms` | Yalnızca `elle_oynama.csv`: vuruşun kullanıldığı an (ms) |
+
+`elle_oynama.csv`'de `Penalty` ve `Direct free-kick` damgaları faulü değil **vuruşu** gösterir.
+Bu yüzden `zaman`, `konum_ms`, `gorunurluk`, `tekrarlar` ve `mvfoul_yakin` vuruşa yol açan faule
+göre yazılır: aynı yarıda vuruştan önceki 150 sn içindeki son `Foul` damgası, rakip takıma ait
+olması şartıyla. `takim` vuruşu kullanan takımdır. Faul bulunamayan satırlarda `konum_ms` ile
+`vurus_ms` aynıdır; faulü videoda elle aramak gerekir. Listede elle oynama olmayan fauller de
+vardır, bunlar ayıklanır.
 
 ## Klip kesme
 

@@ -8,7 +8,9 @@
    (``mvfoul_split``) ve aynı maçta ±10 sn içinde bir MVFoul olayı olup olmadığı
    (``mvfoul_yakin``) yazılır; ``evet`` olan satırlar MVFoul'da zaten var, atlanır.
    ``Labels-cameras.json`` varsa damgaya bağlı tekrar görüntülerinin aralıkları
-   (``tekrarlar``) da yazılır.
+   (``tekrarlar``) da yazılır. ``Penalty`` ve ``Direct free-kick`` damgaları vuruş
+   anıdır; bu satırlarda zaman, vuruşa yol açan faulün anıdır (``vurulan_faul``), vuruş
+   anı ``vurus_ms`` sütununda kalır.
 
 2. **Klip kesme** (``kes``): bir aday satırı için maç videosunun damga −3 / +2 sn aralığını
    ``data/soccernet_v2/<maç>/<yarı>_<dk-sn>_aci1.mp4`` olarak keser. ``--tekrar`` ile
@@ -39,6 +41,10 @@ KONULAR: dict[str, tuple[str, ...]] = {
 }
 #: Kart damgası faulden sonra verilir: tekrar görüntüsü bu kadar önceki bir olaya bağlı olabilir
 KART_GERI_MS = 60_000
+#: Vuruş damgaları: olayın kendisi değil, faulden sonra kullanılan vuruş
+VURUSLAR = ("Penalty", "Direct free-kick")
+#: Vuruşa yol açan faul en çok bu kadar önce aranır (ortanca: penaltı 63 sn, serbest vuruş 47 sn)
+VURUS_GERI_MS = 150_000
 #: Tekrar görüntüsü damgadan en geç bu kadar sonra başlamalı (daha geç olanlar devre arası özetleri)
 TEKRAR_ILERI_MS = 90_000
 #: Her tekrar parçasından kesilecek en uzun süre. Yayın tekrarlarının çoğu 6 sn'den uzun;
@@ -56,6 +62,8 @@ SUTUNLAR = [
     "takim",
     "tekrarlar",
 ]
+#: Yalnızca vuruş damgası içeren listelerde (``elle_oynama``) yazılan ek sütun
+VURUS_SUTUNU = "vurus_ms"
 MVFOUL_SPLIT = {"train": "train", "valid": "val", "test": "test"}
 SOCCERNET_V2_DIR = "soccernet_v2"
 VIDEO_ADLARI = ("{yari}_720p.mkv", "{yari}_224p.mkv", "{yari}_HQ.mkv", "{yari}.mkv")
@@ -251,21 +259,60 @@ def bagli_tekrarlar(
     return sorted(set(secilen))[:en_fazla]
 
 
+def vurulan_faul(
+    annotations: Iterable[Mapping[str, Any]], vurus: Mapping[str, Any]
+) -> Mapping[str, Any] | None:
+    """Vuruşa yol açan faul damgası: aynı yarıda vuruştan önceki son ``Foul``.
+
+    Faul en çok ``VURUS_GERI_MS`` önce olmalı ve vuruşu kullanan takımın rakibi yapmış
+    olmalı; takım bilgisi uymuyorsa yanlış faule bağlamamak için ``None`` döner.
+    """
+    yari, konum = _yari_konum(vurus)
+    son, son_konum = None, -1
+    for a in annotations:
+        if a.get("label") != "Foul":
+            continue
+        f_yari, f_konum = _yari_konum(a)
+        if f_yari == yari and konum - VURUS_GERI_MS <= f_konum < konum and f_konum > son_konum:
+            son, son_konum = a, f_konum
+    if son is None or son.get("team") == vurus.get("team"):
+        return None
+    return son
+
+
 def adaylar(
     etiketler: Mapping[str, Mapping[str, Any]],
     konu: str,
     mvfoul: MVFoulDizini | None = None,
     kameralar: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
-    """Konunun aday satırları (maç, yarı, zamana göre sıralı)."""
+    """Konunun aday satırları (maç, yarı, zamana göre sıralı).
+
+    Vuruş damgalarında satırın zamanı, görünürlüğü ve tekrarları vuruşa yol açan faule
+    aittir. Faul bulunamazsa vuruş anı kalır (``konum_ms == vurus_ms``) ve MVFoul yakınlığı
+    ``VURUS_GERI_MS`` öncesine kadar aranır. Aynı faule bağlı ikinci vuruş (ör. tekrarlanan
+    penaltı) yazılmaz.
+    """
     hedef = set(KONULAR[konu])
     rows = []
     for mac, data in etiketler.items():
         tekrar = tekrar_araliklari((kameralar or {}).get(mac))
+        yazilan_fauller: set[tuple[int, int]] = set()
         for a in data.get("annotations", []):
             if a.get("label") not in hedef:
                 continue
             yari, konum = _yari_konum(a)
+            olay, geri, vurus = a, KART_GERI_MS if kart_mi(a["label"]) else None, None
+            if a["label"] in VURUSLAR:
+                vurus = konum
+                faul = vurulan_faul(data.get("annotations", []), a)
+                if faul is None:
+                    geri = VURUS_GERI_MS
+                else:
+                    olay, konum = faul, _yari_konum(faul)[1]
+                    if (yari, konum) in yazilan_fauller:
+                        continue
+                    yazilan_fauller.add((yari, konum))
             row = {
                 "mac": mac,
                 "yari": str(yari),
@@ -273,23 +320,19 @@ def adaylar(
                 "etiket": a["label"],
                 "mvfoul_split": mvfoul.split.get(mac, "") if mvfoul else "",
                 "mvfoul_yakin": (
-                    (
-                        "evet"
-                        if mvfoul.yakin_mi(
-                            mac, yari, konum, KART_GERI_MS if kart_mi(a["label"]) else None
-                        )
-                        else "hayır"
-                    )
+                    ("evet" if mvfoul.yakin_mi(mac, yari, konum, geri) else "hayır")
                     if mvfoul
                     else ""
                 ),
                 "konum_ms": str(konum),
-                "gorunurluk": str(a.get("visibility", "")),
+                "gorunurluk": str(olay.get("visibility", "")),
                 "takim": str(a.get("team", "")),
                 "tekrarlar": ";".join(
-                    f"{b}-{s}" for b, s in bagli_tekrarlar(tekrar, yari, konum, a["label"])
+                    f"{b}-{s}" for b, s in bagli_tekrarlar(tekrar, yari, konum, olay["label"])
                 ),
             }
+            if vurus is not None:
+                row[VURUS_SUTUNU] = str(vurus)
             rows.append(row)
     rows.sort(key=lambda r: (r["mac"], int(r["yari"]), int(r["konum_ms"])))
     return rows
@@ -298,7 +341,8 @@ def adaylar(
 def csv_yaz(rows: list[dict[str, str]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=SUTUNLAR, lineterminator="\n")
+        ek = [VURUS_SUTUNU] if any(VURUS_SUTUNU in r for r in rows) else []
+        w = csv.DictWriter(f, fieldnames=SUTUNLAR + ek, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
