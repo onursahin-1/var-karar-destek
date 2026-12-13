@@ -93,7 +93,7 @@ gerçek belirsizlik biraz daha büyük olabilir.
 - *c*: A yanlış, B doğru
 
 b + c < 25 ise kesin binom testi, değilse süreklilik düzeltmeli ki-kare kullanılır:
-χ² = (|b − c| − 1)² / (b + c), 1 serbestlik derecesi. p-değeri iki yönlüdür; p < 0,05 ise fark
+χ² = max(0, |b − c| − 1)² / (b + c), 1 serbestlik derecesi; b = c ise p = 1. p-değeri iki yönlüdür; p < 0,05 ise fark
 anlamlı kabul edilir.
 
 - b, c ve p birlikte yazılır.
