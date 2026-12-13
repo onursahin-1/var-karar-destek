@@ -8,6 +8,7 @@ Kısayollar:
     H             temas anına hizalamayı aç / kapat
     Ctrl+O        video aç   ·   Ctrl+S  kaydet   ·   Ctrl+N  yeni pozisyon
     Ctrl+E        kayıtlı olayı aç ve düzenle
+    PgDn / PgUp   aday listesinde sıradaki (geç) / önceki aday
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from faul_analizi.app import aday as aday_mod
 from faul_analizi.app import olay
 
 VIDEO_FILTER = "Videolar (*.mp4 *.mkv *.avi *.mov *.webm);;Tüm dosyalar (*)"
@@ -124,6 +126,9 @@ class Inceleme(QMainWindow):
         self._slider_dragging = False
         self.editing_id: str | None = None  # düzenlenen kayıtlı olay
         self._mvfoul_splits: dict[str, str] = {}
+        self.adaylar: list[aday_mod.Aday] = []  # açık aday listesi
+        self.aday_i = -1
+        self.aday_dosya: Path | None = None
 
         self.grid_host = QWidget()
         self.grid = QGridLayout(self.grid_host)
@@ -285,6 +290,29 @@ class Inceleme(QMainWindow):
         v.addWidget(b_new)
         v.addWidget(b_open)
         v.addWidget(self.edit_label)
+
+        aday_kutu = QGroupBox("Aday listesi (SoccerNet-v2)")
+        av = QVBoxLayout(aday_kutu)
+        b_aday = QPushButton("Aday listesi aç…")
+        b_aday.setToolTip(
+            "labels/adaylar/<konu>.csv: klibi kesilmiş adaylar sırayla açılır; faul ve "
+            "hakemin kartı hazır gelir. Türü seçip kaydedin ya da PgDn ile geçin."
+        )
+        b_aday.clicked.connect(self.open_candidates)
+        nav = QHBoxLayout()
+        b_onceki = QPushButton("◀ Önceki (PgUp)")
+        b_onceki.clicked.connect(lambda: self.goto_candidate(self.aday_i - 1))
+        b_sonraki = QPushButton("Geç / sıradaki (PgDn) ▶")
+        b_sonraki.clicked.connect(lambda: self.goto_candidate(self.aday_i + 1))
+        nav.addWidget(b_onceki)
+        nav.addWidget(b_sonraki)
+        self.aday_label = QLabel("Liste açık değil.")
+        self.aday_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.aday_label.setWordWrap(True)
+        av.addWidget(b_aday)
+        av.addLayout(nav)
+        av.addWidget(self.aday_label)
+        v.addWidget(aday_kutu)
         self.count_label = QLabel()
         v.addWidget(self.count_label)
         v.addStretch(1)
@@ -322,6 +350,8 @@ class Inceleme(QMainWindow):
         sc(QKeySequence.StandardKey.Save, self.save)
         sc(QKeySequence.StandardKey.New, self.new_event)
         sc("Ctrl+E", self.open_saved)
+        sc(Qt.Key.Key_PageDown, lambda: self.goto_candidate(self.aday_i + 1))
+        sc(Qt.Key.Key_PageUp, lambda: self.goto_candidate(self.aday_i - 1))
 
     # ---------- video ----------
     def open_videos(self) -> None:
@@ -601,7 +631,8 @@ class Inceleme(QMainWindow):
         # Yeni kayıttan sonra düzenleme moduna geçilmez ve işaretler temizlenir: aynı
         # videodaki sıradaki pozisyon temiz başlar ve yeni satır olur. Ctrl+E ile
         # açılan olay ise kaydedildikten sonra da düzenlenebilir.
-        if self.editing_id is None:
+        yeni = self.editing_id is None
+        if yeni:
             self._clear_marks()
         self._update_count()
         where = {
@@ -619,6 +650,8 @@ class Inceleme(QMainWindow):
             + ("" if updated else " · işaretler temizlendi, sıradaki pozisyonu işaretleyin"),
             10000,
         )
+        if yeni and self.adaylar and self.aday_i >= 0:
+            self.goto_candidate(self.aday_i + 1, f"Kaydedildi: {event['event_id']}. ")
 
     def _clear_marks(self) -> None:
         self.align.setChecked(False)
@@ -679,6 +712,75 @@ class Inceleme(QMainWindow):
             self.e_annotator.setText(draft.annotator)
         self._set_editing(event["event_id"])
         self.statusBar().showMessage("Kayıtlı olay açıldı. Düzeltip Ctrl+S ile kaydedin.", 6000)
+
+    # ---------- aday listesi ----------
+    def open_candidates(self) -> None:
+        start = self.settings.value(
+            "aday_dosya", str(olay.default_labels_file().parent / "adaylar"), str
+        )
+        path, _ = QFileDialog.getOpenFileName(self, "Aday listesi", start, "Aday listesi (*.csv)")
+        if not path:
+            return
+        try:
+            adaylar = aday_mod.aday_listesi(Path(path), olay.default_data_dir())
+        except (OSError, KeyError, ValueError) as exc:
+            QMessageBox.critical(self, "Okunamadı", f"{path}: {exc}")
+            return
+        if not adaylar:
+            QMessageBox.information(
+                self,
+                "Klip yok",
+                "Bu listenin hiçbir adayının klibi kesilmemiş.\n"
+                "Önce scripts/klip_kes.py ile klipleri kesin (docs/veri-ekleme.md).",
+            )
+            return
+        self.adaylar, self.aday_dosya = adaylar, Path(path)
+        self.settings.setValue("aday_dosya", path)
+        sira = self.settings.value(f"aday_sira/{Path(path).name}", 0, int)
+        self.goto_candidate(min(max(0, sira), len(adaylar) - 1))
+
+    def goto_candidate(self, i: int, onek: str = "") -> None:
+        if not self.adaylar:
+            self.statusBar().showMessage("Önce aday listesi açın.", 4000)
+            return
+        if not 0 <= i < len(self.adaylar):
+            self.statusBar().showMessage(
+                onek + ("Listenin sonu." if i >= len(self.adaylar) else "Listenin başı."), 6000
+            )
+            return
+        a = self.adaylar[i]
+        self.aday_i = i
+        self.settings.setValue(f"aday_sira/{self.aday_dosya.name}", i)
+        self.new_event()
+        self.load_videos(olay.sibling_angles(a.klip))
+        self._set_combo(self.c_offence, "offence")  # hakem faul vermiş (damga)
+        self._set_combo(self.c_severity, a.siddet)
+        self._set_combo(self.c_source, "soccernet_v2")
+        info = a.source_info
+        self.e_match.setText(info["match"])
+        self.e_comp.setText(info["competition"])
+        self.e_date.setText(info["date"])
+        self.e_minute.setText(info["minute"])
+        self.e_notes.setPlainText(a.not_metni(self.aday_dosya.stem))
+        try:
+            kayitli = aday_mod.kaydedilmis_klipler(
+                olay.read_events(Path(self.e_out.text().strip() or olay.default_labels_file()))
+            )
+        except (OSError, ValueError):
+            kayitli = set()
+        durum = (
+            " · ✓ bu klip kayıtlı"
+            if aday_mod.klip_anahtari(a, olay.default_data_dir()) in kayitli
+            else ""
+        )
+        kart = {"no_card": "kart yok", "yellow": "sarı", "red": "kırmızı"}[a.siddet]
+        self.aday_label.setText(
+            f"Aday {i + 1}/{len(self.adaylar)} · {info['match']} · {info['minute']}\n"
+            f"Hakem: faul, {kart}{durum}"
+        )
+        self.statusBar().showMessage(
+            onek + "Türü seçip T'leri işaretleyin ve kaydedin; değilse PgDn ile geçin.", 8000
+        )
 
     def new_event(self) -> None:
         self._set_editing(None)
